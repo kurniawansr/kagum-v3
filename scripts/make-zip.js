@@ -18,6 +18,12 @@ if (fs.existsSync(distDir)) {
   fs.cpSync(distDir, tempBuildDir, { recursive: true });
 }
 
+// Hapus folder screenshot internal AI Studio agar tidak ikut masuk ke paket rilis cPanel
+const aiStudioAssetsDir = path.join(tempBuildDir, 'assets', 'aistudio');
+if (fs.existsSync(aiStudioAssetsDir)) {
+  fs.rmSync(aiStudioAssetsDir, { recursive: true, force: true });
+}
+
 // Copy public assets if needed (index.php, api.php, update.php, .htaccess, schema.sql)
 const extraFiles = ['index.php', 'api.php', 'update.php', '.htaccess', 'schema.sql', 'favicon.svg', 'favicon.jpg', 'logo.jpg'];
 for (const file of extraFiles) {

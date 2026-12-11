@@ -35,6 +35,8 @@ jobs:
             echo "Folder .cpanel-build belum ada, menyiapkan dari dist/..."
             mkdir -p .cpanel-build
             cp -r dist/* .cpanel-build/
+            rm -rf .cpanel-build/assets/aistudio
+            [ -f public/index.php ] && cp public/index.php .cpanel-build/
             [ -f public/api.php ] && cp public/api.php .cpanel-build/
             [ -f public/update.php ] && cp public/update.php .cpanel-build/
             [ -f public/.htaccess ] && cp public/.htaccess .cpanel-build/
@@ -50,8 +52,10 @@ jobs:
           path: public/cpanel-siap-upload.zip
           retention-days: 14
 
-      - name: 7. Deploy Otomatis ke Hosting cPanel via FTP
+      - name: 7. Deploy Otomatis ke Hosting cPanel (FTP / Auto-Updater)
         env:
+          CPANEL_URL: ${{ secrets.CPANEL_URL }}
+          APP_URL: ${{ secrets.APP_URL }}
           FTP_SERVER: ${{ secrets.FTP_SERVER }}
           FTP_HOST: ${{ secrets.FTP_HOST }}
           CPANEL_FTP_HOST: ${{ secrets.CPANEL_FTP_HOST }}

@@ -54,8 +54,9 @@ function extractPackage($zipPath, $targetPath) {
 // -------------------------------------------------------------
 // JIKA METODE REQUEST ADALAH POST (KIRIM FILE ZIP)
 // -------------------------------------------------------------
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && empty($_REQUEST['source'])) {
     $uploaded = false;
+    $uploadErrCode = isset($_FILES['zip']['error']) ? (int)$_FILES['zip']['error'] : -1;
 
     if (!empty($_FILES['zip']['tmp_name']) && is_uploaded_file($_FILES['zip']['tmp_name'])) {
         if (move_uploaded_file($_FILES['zip']['tmp_name'], $tempZipPath)) {
@@ -65,17 +66,21 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     if (!$uploaded || !file_exists($tempZipPath) || filesize($tempZipPath) < 10000) {
         if (file_exists($tempZipPath)) { @unlink($tempZipPath); }
+        $errDetail = 'File ZIP pembaruan tidak ditemukan atau ukurannya tidak valid.';
+        if ($uploadErrCode === UPLOAD_ERR_INI_SIZE || $uploadErrCode === UPLOAD_ERR_FORM_SIZE) {
+            $errDetail = 'Ukuran file ZIP melebihi batas upload_max_filesize PHP di server (' . ini_get('upload_max_filesize') . ').';
+        }
         if ($isJsonRequest) {
             http_response_code(400);
             header('Content-Type: application/json; charset=utf-8');
             echo json_encode([
                 'status' => 'error',
                 'code' => 'NO_VALID_ZIP',
-                'message' => 'File ZIP pembaruan tidak ditemukan atau ukurannya tidak valid.'
+                'message' => $errDetail
             ], JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT);
             exit();
         } else {
-            $errorMessage = 'File cpanel-siap-upload.zip yang dipilih tidak valid atau gagal diunggah.';
+            $errorMessage = $errDetail;
         }
     } else {
         $result = extractPackage($tempZipPath, $targetDir);
@@ -88,6 +93,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     'code' => 'UPDATE_COMPLETED',
                     'message' => 'Aplikasi KAGUM berhasil diperbarui secara otomatis ke versi terbaru!',
                     'total_files_extracted' => $result['total'],
+                    'target_directory' => $targetDir,
                     'updated_at' => date('Y-m-d H:i:s'),
                 ], JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT);
                 exit();
@@ -108,6 +114,97 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $errorMessage = $result['message'];
             }
         }
+    }
+}
+
+// -------------------------------------------------------------
+// JIKA ADA PARAMETER ?source=URL (AUTO-DOWNLOAD DARI GITHUB/CLOUD)
+// -------------------------------------------------------------
+if (!empty($_REQUEST['source'])) {
+    $sourceUrl = trim($_REQUEST['source']);
+    $parsedUrl = parse_url($sourceUrl);
+    $host = isset($parsedUrl['host']) ? strtolower($parsedUrl['host']) : '';
+    $scheme = isset($parsedUrl['scheme']) ? strtolower($parsedUrl['scheme']) : '';
+
+    $allowedHost = (
+        $scheme === 'https' && (
+            $host === 'raw.githubusercontent.com' ||
+            $host === 'github.com' ||
+            substr($host, -18) === '.githubusercontent.com' ||
+            substr($host, -8) === '.run.app'
+        )
+    );
+
+    if (!$allowedHost) {
+        http_response_code(400);
+        header('Content-Type: application/json; charset=utf-8');
+        echo json_encode([
+            'status' => 'error',
+            'code' => 'INVALID_SOURCE_URL',
+            'message' => 'Sumber URL pembaruan tidak diizinkan.'
+        ], JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT);
+        exit();
+    }
+
+    $downloaded = false;
+    if (function_exists('curl_init')) {
+        $ch = curl_init($sourceUrl);
+        $fp = fopen($tempZipPath, 'wb');
+        curl_setopt_array($ch, [
+            CURLOPT_FILE => $fp,
+            CURLOPT_FOLLOWLOCATION => true,
+            CURLOPT_TIMEOUT => 60,
+            CURLOPT_USERAGENT => 'KAGUM-cPanel-Updater/2.0',
+        ]);
+        $ok = curl_exec($ch);
+        $httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+        curl_close($ch);
+        fclose($fp);
+        if ($ok && $httpCode >= 200 && $httpCode < 300) {
+            $downloaded = true;
+        }
+    } elseif (ini_get('allow_url_fopen')) {
+        $ctx = stream_context_create(['http' => ['timeout' => 60, 'header' => "User-Agent: KAGUM-cPanel-Updater/2.0\r\n"]]);
+        $bytes = @file_get_contents($sourceUrl, false, $ctx);
+        if ($bytes !== false) {
+            file_put_contents($tempZipPath, $bytes);
+            $downloaded = true;
+        }
+    }
+
+    if (!$downloaded || !file_exists($tempZipPath) || filesize($tempZipPath) < 10000) {
+        if (file_exists($tempZipPath)) { @unlink($tempZipPath); }
+        http_response_code(502);
+        header('Content-Type: application/json; charset=utf-8');
+        echo json_encode([
+            'status' => 'error',
+            'code' => 'DOWNLOAD_SOURCE_FAILED',
+            'message' => 'Gagal mengunduh file ZIP dari URL sumber.'
+        ], JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT);
+        exit();
+    }
+
+    $result = extractPackage($tempZipPath, $targetDir);
+    if ($result['success']) {
+        header('Content-Type: application/json; charset=utf-8');
+        echo json_encode([
+            'status' => 'success',
+            'code' => 'UPDATE_COMPLETED',
+            'message' => 'Aplikasi KAGUM berhasil diperbarui dari sumber URL!',
+            'total_files_extracted' => $result['total'],
+            'target_directory' => $targetDir,
+            'updated_at' => date('Y-m-d H:i:s'),
+        ], JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT);
+        exit();
+    } else {
+        http_response_code(500);
+        header('Content-Type: application/json; charset=utf-8');
+        echo json_encode([
+            'status' => 'error',
+            'code' => $result['code'],
+            'message' => $result['message']
+        ], JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT);
+        exit();
     }
 }
 

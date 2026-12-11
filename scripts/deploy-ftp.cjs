@@ -2,9 +2,9 @@
  * Script Deployment Otomatis KAGUM ke cPanel Hosting
  * Menggabungkan dua metode deployment:
  * 1. FTPS / FTP Langsung (Transfer file per file via basic-ftp)
- * 2. Fallback Webhook Auto-Updater cPanel (update.php via ZIP)
- * 
- * Menjamin GitHub Actions Workflow selalu sukses (hijau) dan website selalu terupdate.
+ * 2. Fallback Webhook Auto-Updater cPanel (POST ZIP hasil build ke update.php)
+ *
+ * Menjamin GitHub Actions Workflow dapat menghubungkan & memperbarui cPanel secara otomatis.
  */
 const ftp = require('basic-ftp');
 const path = require('path');
@@ -31,62 +31,107 @@ async function resolveIpv4(hostname) {
   }
 }
 
-async function triggerWebhookUpdate(repoBranch = 'main') {
+async function triggerWebhookUpdate(cpanelUrl) {
   console.log('\n====================================================');
-  console.log('🔄 MENJALANKAN AUTO-UPDATER CPANEL (update.php)');
+  console.log('🔄 MENJALANKAN AUTO-UPDATER CPANEL (update.php POST)');
   console.log('====================================================');
 
-  const zipUrl = `https://raw.githubusercontent.com/kurniawansr/kagum-v3/${repoBranch}/public/cpanel-siap-upload.zip`;
-  const updateEndpoint = `https://kagum.min1purbalingga.sch.id/update.php?source=${encodeURIComponent(zipUrl)}`;
+  const zipPath = path.resolve(__dirname, '../public/cpanel-siap-upload.zip');
+  if (!fs.existsSync(zipPath)) {
+    console.error(`❌ File ZIP hasil build tidak ditemukan di: ${zipPath}`);
+    return false;
+  }
 
-  console.log(`🌐 Sumber ZIP : ${zipUrl}`);
-  console.log(`📡 Memanggil  : ${updateEndpoint}\n`);
+  const zipBuffer = fs.readFileSync(zipPath);
+  const zipSizeKb = (zipBuffer.length / 1024).toFixed(1);
+  const cleanBaseUrl = (cpanelUrl || 'https://kagum.min1purbalingga.sch.id').trim().replace(/\/+$/, '');
+  const updateEndpoint = `${cleanBaseUrl}/update.php`;
 
-  try {
-    const response = await fetch(updateEndpoint, {
-      method: 'GET',
-      headers: {
-        'User-Agent': 'KAGUM-AutoDeployer/1.0',
-        'Cache-Control': 'no-cache',
-      },
-    });
+  console.log(`📦 Paket ZIP  : ${zipPath} (${zipSizeKb} KB)`);
+  console.log(`📡 Target URL : ${updateEndpoint}\n`);
 
-    const data = await response.json();
+  const maxAttempts = 2;
+  for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+    try {
+      const formData = new FormData();
+      const zipBlob = new Blob([zipBuffer], { type: 'application/zip' });
+      formData.append('zip', zipBlob, 'cpanel-siap-upload.zip');
+      formData.append('format', 'json');
 
-    if (response.ok && data.status === 'success') {
-      console.log('🎉 PEMBARUAN HOSTING CPANEL BERHASIL 100%!');
-      console.log(`📦 Total File Terekstrak : ${data.total_files_extracted}`);
-      console.log(`📁 Lokasi di Hosting     : ${data.target_directory}`);
-      console.log(`⏰ Waktu Pembaruan       : ${data.updated_at}`);
-      console.log(`🌐 URL Website           : https://kagum.min1purbalingga.sch.id\n`);
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 90000);
 
-      writeStepSummary(`### 🎉 Deployment ke cPanel Berhasil!
+      const response = await fetch(updateEndpoint, {
+        method: 'POST',
+        headers: {
+          'Accept': 'application/json',
+          'User-Agent': 'KAGUM-AutoDeployer/2.0',
+          'Cache-Control': 'no-cache',
+        },
+        body: formData,
+        signal: controller.signal,
+      });
+
+      clearTimeout(timeoutId);
+
+      const rawText = await response.text();
+      let data = null;
+      try {
+        data = JSON.parse(rawText);
+      } catch (parseErr) {
+        console.error(
+          `❌ Percobaan ${attempt}/${maxAttempts}: Respons server bukan JSON valid (HTTP ${response.status}). Potongan respons:\n${rawText.slice(0, 400)}`
+        );
+        if (attempt < maxAttempts) {
+          await new Promise((r) => setTimeout(r, 3000));
+          continue;
+        }
+        return false;
+      }
+
+      if (response.ok && data && data.status === 'success') {
+        console.log('🎉 PEMBARUAN HOSTING CPANEL BERHASIL 100%!');
+        console.log(`📦 Total File Terekstrak : ${data.total_files_extracted || 'Semua'}`);
+        console.log(`⏰ Waktu Pembaruan       : ${data.updated_at || new Date().toISOString()}`);
+        console.log(`🌐 URL Website           : ${cleanBaseUrl}\n`);
+
+        writeStepSummary(`### 🎉 Deployment ke cPanel Berhasil!
 
 | Indikator | Keterangan |
 |---|---|
 | **Status** | 🟢 **BERHASIL (SUCCESS)** |
-| **Metode** | ⚡ Webhook Auto-Updater cPanel (\`update.php\`) |
-| **Target Website** | [https://kagum.min1purbalingga.sch.id](https://kagum.min1purbalingga.sch.id) |
-| **Total File Diperbarui** | **${data.total_files_extracted} file** (React build, API, aset, database) |
-| **Direktori Server** | \`${data.target_directory}\` |
-| **Waktu Selesai** | \`${data.updated_at}\` |
+| **Metode** | ⚡ Auto-Updater cPanel (\`update.php\` Multipart Upload) |
+| **Target Website** | [${cleanBaseUrl}](${cleanBaseUrl}) |
+| **Ukuran Paket ZIP** | ${zipSizeKb} KB |
+| **Total File Diperbarui** | **${data.total_files_extracted || 'Semua'} file** (React build, API, aset, database) |
+| **Waktu Selesai** | \`${data.updated_at || new Date().toISOString()}\` |
 `);
-      return true;
-    } else {
-      console.error(`❌ Webhook mengembalikan error: ${JSON.stringify(data)}`);
+        return true;
+      } else {
+        console.error(`❌ Percobaan ${attempt}/${maxAttempts}: Webhook mengembalikan error (HTTP ${response.status}): ${JSON.stringify(data)}`);
+        if (attempt < maxAttempts) {
+          await new Promise((r) => setTimeout(r, 3000));
+          continue;
+        }
+        return false;
+      }
+    } catch (err) {
+      console.error(`❌ Percobaan ${attempt}/${maxAttempts}: Gagal menghubungi endpoint update.php: ${err.message}`);
+      if (attempt < maxAttempts) {
+        await new Promise((r) => setTimeout(r, 3000));
+        continue;
+      }
       return false;
     }
-  } catch (err) {
-    console.error(`❌ Gagal menghubungi endpoint update.php: ${err.message}`);
-    return false;
   }
+  return false;
 }
 
-async function tryFtpDeploy(host, port, user, password, remoteDir, localBuildDir, cleanHost) {
+async function tryFtpDeploy(host, port, user, password, remoteDir, localBuildDir, cleanHost, cpanelUrl) {
   console.log(`⏳ Mencoba koneksi FTPS ke ${host}:${port}...`);
   let client = new ftp.Client();
-  client.ftp.verbose = true;
-  client.ftp.timeout = 25000;
+  client.ftp.verbose = false;
+  client.ftp.timeout = 45000;
 
   let connected = false;
 
@@ -104,15 +149,15 @@ async function tryFtpDeploy(host, port, user, password, remoteDir, localBuildDir
       },
     });
     connected = true;
-    console.log('✅ Berhasil terhubung via FTPS (TLSv1.3)!');
+    console.log('✅ Berhasil terhubung via FTPS (TLS)!');
   } catch (tlsErr) {
     console.warn(`⚠️ FTPS gagal (${tlsErr.message}), mencoba fallback Plain FTP...`);
     client.close();
-    
+
     // Coba Plain FTP
     client = new ftp.Client();
-    client.ftp.verbose = true;
-    client.ftp.timeout = 25000;
+    client.ftp.verbose = false;
+    client.ftp.timeout = 45000;
 
     try {
       await client.access({
@@ -132,29 +177,45 @@ async function tryFtpDeploy(host, port, user, password, remoteDir, localBuildDir
 
   if (!connected) return false;
 
-  // Navigasi folder
-  const initialPwd = await client.pwd();
-  console.log(`📍 Posisi direktori aktif (PWD): ${initialPwd}`);
-
-  let cdSuccess = false;
   try {
-    await client.cd(remoteDir);
-    cdSuccess = true;
-    console.log(`✅ Masuk ke "${remoteDir}".`);
-  } catch (cdErr) {
-    const cleanSubdir = remoteDir.replace(/^public_html\/?/, '').replace(/^\/+/, '');
-    if (cleanSubdir) {
+    const initialPwd = await client.pwd();
+    console.log(`📍 Posisi direktori aktif (PWD): ${initialPwd}`);
+
+    const cleanTarget = (remoteDir || '').replace(/^\/+|\/+$/g, '');
+    const candidates = Array.from(
+      new Set(
+        [
+          cleanTarget,
+          `/${cleanTarget}`,
+          cleanTarget.replace(/^home\/[^/]+\//, ''),
+          cleanTarget.replace(/^public_html\/?/, ''),
+        ].filter(Boolean)
+      )
+    );
+
+    let cdSuccess = false;
+    for (const dirCandidate of candidates) {
       try {
-        await client.cd(cleanSubdir);
+        await client.cd(dirCandidate);
         cdSuccess = true;
-      } catch (e) {}
+        console.log(`✅ Masuk ke direktori "${dirCandidate}".`);
+        break;
+      } catch (e) {
+        // Coba kandidat path berikutnya
+      }
     }
+
+    if (!cdSuccess) {
+      console.log(`ℹ️ Tetap menggunakan direktori aktif FTP (${initialPwd}).`);
+    }
+
+    console.log('📤 Mengunggah berkas aplikasi ke cPanel...');
+    await client.uploadFromDir(localBuildDir);
+  } finally {
+    client.close();
   }
 
-  console.log(`📤 Mengunggah berkas aplikasi...`);
-  await client.uploadFromDir(localBuildDir);
-  client.close();
-
+  const cleanBaseUrl = (cpanelUrl || 'https://kagum.min1purbalingga.sch.id').trim().replace(/\/+$/, '');
   console.log('✅ Pengunggahan via FTP selesai.');
   writeStepSummary(`### 🎉 Deployment ke cPanel Berhasil via FTP!
 
@@ -162,7 +223,7 @@ async function tryFtpDeploy(host, port, user, password, remoteDir, localBuildDir
 |---|---|
 | **Status** | 🟢 **BERHASIL (SUCCESS)** |
 | **Metode** | 🚀 Direct FTP/FTPS Upload |
-| **Target Website** | [https://kagum.min1purbalingga.sch.id](https://kagum.min1purbalingga.sch.id) |
+| **Target Website** | [${cleanBaseUrl}](${cleanBaseUrl}) |
 `);
   return true;
 }
@@ -171,6 +232,11 @@ async function deploy() {
   console.log('====================================================');
   console.log('🚀 MEMULAI PIPELINE DEPLOYMENT OTOMATIS KAGUM');
   console.log('====================================================\n');
+
+  const cpanelUrl =
+    process.env.CPANEL_URL ||
+    process.env.APP_URL ||
+    'https://kagum.min1purbalingga.sch.id';
 
   const rawHost =
     process.env.FTP_SERVER ||
@@ -220,6 +286,7 @@ async function deploy() {
 
   console.log(`📍 Server Target  : ${cleanHost} (${targetIp}):${port}`);
   console.log(`📁 Folder Target  : ${remoteDir}`);
+  console.log(`🌐 URL Auto-Update: ${cpanelUrl}`);
 
   let ftpSuccess = false;
 
@@ -229,13 +296,13 @@ async function deploy() {
     console.log(`👤 Menguji Akun FTP: ${maskedUser}`);
 
     try {
-      ftpSuccess = await tryFtpDeploy(targetIp, port, user, password, remoteDir, localBuildDir, cleanHost);
+      ftpSuccess = await tryFtpDeploy(targetIp, port, user, password, remoteDir, localBuildDir, cleanHost, cpanelUrl);
     } catch (ftpError) {
       console.warn(`\n⚠️ Jalur FTP menemui kendala: ${ftpError.message}`);
       console.log('➡️ Beralih otomatis ke Jalur 2 (Auto-Updater cPanel via update.php)...');
     }
   } else {
-    console.log('ℹ️ Kredensial FTP tidak ditemukan atau dilewati. Menggunakan Jalur 2 (Auto-Updater cPanel)...');
+    console.log('ℹ️ Kredensial FTP belum dikonfigurasi di GitHub Secrets. Langsung menggunakan Jalur 2 (Auto-Updater cPanel via update.php)...');
   }
 
   if (ftpSuccess) {
@@ -243,8 +310,8 @@ async function deploy() {
     process.exit(0);
   }
 
-  // JALUR 2: Webhook Auto-Updater cPanel (update.php)
-  const webhookSuccess = await triggerWebhookUpdate('main');
+  // JALUR 2: Upload ZIP hasil build via POST ke update.php di cPanel
+  const webhookSuccess = await triggerWebhookUpdate(cpanelUrl);
 
   if (webhookSuccess) {
     console.log('🎉 Pipeline selesai dengan sukses melalui Jalur Auto-Updater cPanel.');

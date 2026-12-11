@@ -77,13 +77,28 @@ export const AbsensiSiswaView: React.FC = () => {
   // Helper to compute attendance report data for PDF, Excel, and preview
   const getAttendanceReportData = () => {
     const daysInMonth = getDaysInMonth(monthYear, selectedMonth);
-    const effectiveDaysCount = monthEff.effectiveDays > 0 ? monthEff.effectiveDays : daysInMonth;
 
     // Ambil tanggal lokal hari ini (YYYY-MM-DD)
     const now = new Date();
     const todayStr = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
 
-    // 1. Hitung hari efektif yang sudah berjalan (elapsed) di bulan ini
+    // 1. Hitung total hari efektif di bulan yang dipilih (bukan hari Minggu dan bukan Libur Resmi Kalender)
+    let effectiveDaysCount = 0;
+    for (let d = 1; d <= daysInMonth; d++) {
+      const dayStr = String(d).padStart(2, '0');
+      const monthStr = String(selectedMonth + 1).padStart(2, '0');
+      const dateFormatted = `${monthYear}-${monthStr}-${dayStr}`;
+      const dateObj = new Date(monthYear, selectedMonth, d);
+      const isSunday = dateObj.getDay() === 0;
+      const holidayEvt = (calendarEvents || []).find(
+        (e) => e && e.type === 'libur' && isDateInEventRange(dateFormatted, e)
+      );
+      if (!isSunday && !holidayEvt) {
+        effectiveDaysCount++;
+      }
+    }
+
+    // 2. Hitung hari efektif yang sudah berjalan (elapsed) di bulan ini
     let elapsedEffectiveDays = 0;
     for (let d = 1; d <= daysInMonth; d++) {
       const dayStr = String(d).padStart(2, '0');
@@ -96,13 +111,10 @@ export const AbsensiSiswaView: React.FC = () => {
       const holidayEvt = (calendarEvents || []).find(
         (e) => e && e.type === 'libur' && isDateInEventRange(dateFormatted, e)
       );
-      const agendaEvt = (calendarEvents || []).find(
-        (e) => e && e.type === 'agenda' && isDateInEventRange(dateFormatted, e)
-      );
 
-      const isNonEffective = isSunday || !!holidayEvt || !!agendaEvt;
+      const isHoliday = isSunday || !!holidayEvt;
 
-      if (!isNonEffective) {
+      if (!isHoliday) {
         // Tanggal dianggap belum berjalan jika di masa depan dibanding hari ini / tanggal cetak
         const isFuture = dateFormatted > todayStr || (printDate && dateFormatted > printDate);
         const isTodayDate = dateFormatted === todayStr;
@@ -121,6 +133,7 @@ export const AbsensiSiswaView: React.FC = () => {
     let totalAlfaAll = 0;
 
     // Pembagi persentase kehadiran: gunakan hari efektif berjalan jika di tengah bulan berjalan
+    // Jika bulan masa depan (misal Desember saat ini masih November), divisor adalah effectiveDaysCount agar % = 0%
     const divisorDays = elapsedEffectiveDays > 0
       ? elapsedEffectiveDays
       : (effectiveDaysCount > 0 ? effectiveDaysCount : daysInMonth);
@@ -144,11 +157,8 @@ export const AbsensiSiswaView: React.FC = () => {
         const holidayEvt = (calendarEvents || []).find(
           (e) => e && e.type === 'libur' && isDateInEventRange(dateFormatted, e)
         );
-        const agendaEvt = (calendarEvents || []).find(
-          (e) => e && e.type === 'agenda' && isDateInEventRange(dateFormatted, e)
-        );
 
-        const isNonEffective = isSunday || !!holidayEvt || !!agendaEvt;
+        const isHoliday = isSunday || !!holidayEvt;
 
         const rec = (attendanceRecords || []).find(
           (r) => r && r.studentId === st.id && r.date === dateFormatted
@@ -157,8 +167,8 @@ export const AbsensiSiswaView: React.FC = () => {
         const isFuture = dateFormatted > todayStr || (printDate && dateFormatted > printDate);
         const isTodayDate = dateFormatted === todayStr;
 
-        if (isNonEffective) {
-          // Hari tidak efektif (Minggu, Libur Kalender, Agenda) selalu diberi simbol '-'
+        if (isHoliday) {
+          // Hanya hari libur resmi (Minggu & Libur Kalender) yang diberi simbol '-'
           dateCells.push('-');
         } else if (rec) {
           // Data absensi tercatat riil oleh guru
@@ -176,7 +186,8 @@ export const AbsensiSiswaView: React.FC = () => {
             aCount++;
           }
         } else if (isFuture) {
-          // Tanggal di masa depan (belum terjadi): kosongkan (jangan diisi '.')
+          // Tanggal efektif di masa depan (belum terjadi, termasuk bulan depan seperti Desember):
+          // WAJIB KOSONG (jangan diisi '-' ataupun '.')
           dateCells.push('');
         } else if (isTodayDate) {
           // Hari ini, namun guru belum menginput absensi: kosongkan sampai guru mengisi absensi
@@ -535,8 +546,8 @@ export const AbsensiSiswaView: React.FC = () => {
           <div>
             <label className="block text-[11px] font-semibold text-slate-700 mb-1">Hari Efektif Belajar</label>
             <div className="px-3 py-1.5 border border-emerald-200 bg-emerald-50 text-emerald-800 font-extrabold rounded-lg flex items-center justify-between">
-              <span>{monthEff.effectiveDays} Hari Efektif</span>
-              {reportData.elapsedEffectiveDays < monthEff.effectiveDays && (
+              <span>{reportData.effectiveDaysCount} Hari Efektif</span>
+              {reportData.elapsedEffectiveDays < reportData.effectiveDaysCount && (
                 <span className="text-[10px] font-semibold text-emerald-700 bg-emerald-200/60 px-1.5 py-0.5 rounded">
                   {reportData.elapsedEffectiveDays} Berjalan
                 </span>
