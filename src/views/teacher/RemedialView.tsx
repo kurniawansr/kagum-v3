@@ -144,11 +144,11 @@ export const RemedialView: React.FC = () => {
       <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-slate-100">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center font-bold">
+            <div className="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-700 flex items-center justify-center font-bold">
               <Award className="w-5 h-5" />
             </div>
             <div>
-              <h2 className="text-lg font-bold text-slate-800">Program Remedial & Pengayaan ({currentClass})</h2>
+              <h2 className="text-lg font-bold text-slate-900">Program Remedial & Pengayaan ({currentClass})</h2>
               <p className="text-xs text-slate-500">
                 Otomatis menjaring siswa dengan nilai di bawah KKTP untuk diberikan pendampingan dan tes ulang
               </p>
@@ -169,9 +169,9 @@ export const RemedialView: React.FC = () => {
 
             <button
               onClick={handleExportExcel}
-              className="flex items-center gap-1.5 px-3 py-2 bg-teal-50 hover:bg-teal-100 text-teal-800 border border-teal-200 font-semibold text-xs rounded-xl transition-colors"
+              className="flex items-center gap-1.5 px-3 py-2 bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-200 font-semibold text-xs rounded-xl transition-colors"
             >
-              <FileSpreadsheet className="w-4 h-4 text-teal-600" />
+              <FileSpreadsheet className="w-4 h-4 text-sky-600" />
               Excel
             </button>
 
@@ -240,7 +240,7 @@ export const RemedialView: React.FC = () => {
 
           <button
             onClick={handleSaveRemedial}
-            className="flex items-center gap-2 px-5 py-2 bg-emerald-800 hover:bg-emerald-900 text-white font-extrabold text-xs rounded-xl shadow-md transition-colors"
+            className="flex items-center gap-2 px-5 py-2 bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-xs rounded-xl shadow-xs transition-colors"
           >
             <Save className="w-4 h-4" />
             Simpan Nilai Remedial
@@ -254,7 +254,7 @@ export const RemedialView: React.FC = () => {
               <th className="p-3">NISN</th>
               <th className="p-3">Nama Lengkap Siswa</th>
               <th className="p-3 text-center text-rose-700 bg-rose-50">Nilai Awal (&lt; KKTP)</th>
-              <th className="p-3 text-center text-emerald-800 bg-emerald-50">Nilai Remedial</th>
+              <th className="p-3 text-center text-indigo-800 bg-indigo-50">Nilai Remedial</th>
               <th className="p-3 text-center">Status Ketuntasan</th>
             </tr>
           </thead>
@@ -269,11 +269,11 @@ export const RemedialView: React.FC = () => {
 
                 return (
                   <tr key={st.id} className="hover:bg-slate-50 transition-colors">
-                    <td className="p-3 text-center text-slate-500 font-medium">{idx + 1}</td>
-                    <td className="p-3 font-mono text-slate-700 font-semibold">{st.nisn}</td>
+                    <td className="p-3 text-center text-slate-500 font-medium tabular-nums">{idx + 1}</td>
+                    <td className="p-3 font-mono tabular-nums text-slate-700 font-semibold">{st.nisn}</td>
                     <td className="p-3 font-bold text-slate-800">{st.name}</td>
-                    <td className="p-3 text-center font-bold text-rose-700 bg-rose-50/50">{initScore}</td>
-                    <td className="p-3 text-center bg-emerald-50/50">
+                    <td className="p-3 text-center font-bold text-rose-700 bg-rose-50/50 tabular-nums">{initScore}</td>
+                    <td className="p-3 text-center bg-indigo-50/40">
                       <input
                         type="number"
                         min={0}
@@ -286,7 +286,7 @@ export const RemedialView: React.FC = () => {
                             [st.id]: val === '' ? '' : Math.min(100, Math.max(0, parseInt(val, 10) || 0)),
                           });
                         }}
-                        className="w-20 px-2 py-1 border border-slate-200 rounded-lg text-center font-bold text-emerald-800 bg-white"
+                        className="w-20 px-2 py-1 border border-slate-200 rounded-lg text-center font-bold text-indigo-700 bg-white tabular-nums focus:outline-none focus:ring-2 focus:ring-indigo-600"
                       />
                     </td>
                     <td className="p-3 text-center">

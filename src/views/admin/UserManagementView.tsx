@@ -294,12 +294,12 @@ export const UserManagementView: React.FC = () => {
             </div>
           </div>
 
-          <div className="p-3.5 bg-emerald-50/70 border border-emerald-200/80 rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="p-3.5 bg-sky-50/70 border border-sky-200/80 rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div className="flex items-start gap-2.5">
-              <FileSpreadsheet className="w-5 h-5 text-emerald-700 shrink-0 mt-0.5" />
+              <FileSpreadsheet className="w-5 h-5 text-sky-600 shrink-0 mt-0.5" />
               <div>
-                <p className="text-xs font-bold text-emerald-950">Impor Massal Guru (Excel/CSV)</p>
-                <p className="text-[11px] text-emerald-800 leading-tight mt-0.5">
+                <p className="text-xs font-bold text-sky-950">Impor Massal Guru (Excel/CSV)</p>
+                <p className="text-[11px] text-sky-800 leading-tight mt-0.5">
                   Unduh template resmi, isi data guru, lalu unggah file.
                 </p>
               </div>
@@ -311,11 +311,11 @@ export const UserManagementView: React.FC = () => {
                 className="px-2.5 py-1.5 bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 text-[11px] font-bold rounded-xl shadow-2xs transition-all cursor-pointer flex items-center gap-1"
                 title="Unduh Template Excel"
               >
-                <Download className="w-3.5 h-3.5 text-emerald-600" />
+                <Download className="w-3.5 h-3.5 text-sky-600" />
                 Template
               </button>
 
-              <label className="px-2.5 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold rounded-xl shadow-2xs transition-all cursor-pointer flex items-center gap-1">
+              <label className="px-2.5 py-1.5 bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-bold rounded-xl shadow-2xs transition-all cursor-pointer flex items-center gap-1">
                 <Upload className="w-3.5 h-3.5" />
                 Impor Excel
                 <input
@@ -508,7 +508,7 @@ export const UserManagementView: React.FC = () => {
                   <td className="p-3 text-slate-600">
                     {usr.birthPlace || usr.birthDate ? (usr.birthPlace || '') + (usr.birthDate ? ` (${usr.birthDate})` : '') : '-'}
                   </td>
-                  <td className="p-3 font-medium text-emerald-700">{usr.kelas}</td>
+                  <td className="p-3 font-semibold text-indigo-700">{usr.kelas}</td>
                   <td className="p-3 text-slate-600">{usr.email}</td>
                   <td className="p-3">
                     <span className="font-mono bg-amber-50 text-amber-800 border border-amber-200 px-2 py-1 rounded text-[11px] font-semibold">

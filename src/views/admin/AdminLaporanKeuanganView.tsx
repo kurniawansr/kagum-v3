@@ -114,7 +114,7 @@ export const AdminLaporanKeuanganView: React.FC = () => {
       <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-slate-100">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center font-bold">
+            <div className="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center font-bold">
               <Coins className="w-5 h-5" />
             </div>
             <div>
@@ -139,9 +139,9 @@ export const AdminLaporanKeuanganView: React.FC = () => {
 
             <button
               onClick={handleExportExcel}
-              className="flex items-center gap-1.5 px-3 py-2 bg-teal-50 hover:bg-teal-100 text-teal-800 border border-teal-200 font-semibold text-xs rounded-xl transition-colors"
+              className="flex items-center gap-1.5 px-3 py-2 bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-200 font-semibold text-xs rounded-xl transition-colors cursor-pointer"
             >
-              <FileSpreadsheet className="w-4 h-4 text-teal-600" />
+              <FileSpreadsheet className="w-4 h-4 text-sky-600" />
               Excel
             </button>
 
@@ -160,8 +160,8 @@ export const AdminLaporanKeuanganView: React.FC = () => {
           <div className="flex bg-white rounded-lg p-1 border border-slate-200 text-xs font-semibold">
             <button
               onClick={() => setActiveTab('dansos')}
-              className={`flex items-center gap-1.5 px-4 py-1.5 rounded-md transition-all ${
-                activeTab === 'dansos' ? 'bg-amber-700 text-white shadow-xs' : 'text-slate-600 hover:text-slate-900'
+              className={`flex items-center gap-1.5 px-4 py-1.5 rounded-md transition-all cursor-pointer ${
+                activeTab === 'dansos' ? 'bg-indigo-600 text-white shadow-xs' : 'text-slate-600 hover:text-slate-900'
               }`}
             >
               <HeartHandshake className="w-4 h-4" />
@@ -169,8 +169,8 @@ export const AdminLaporanKeuanganView: React.FC = () => {
             </button>
             <button
               onClick={() => setActiveTab('syahriyah')}
-              className={`flex items-center gap-1.5 px-4 py-1.5 rounded-md transition-all ${
-                activeTab === 'syahriyah' ? 'bg-amber-700 text-white shadow-xs' : 'text-slate-600 hover:text-slate-900'
+              className={`flex items-center gap-1.5 px-4 py-1.5 rounded-md transition-all cursor-pointer ${
+                activeTab === 'syahriyah' ? 'bg-indigo-600 text-white shadow-xs' : 'text-slate-600 hover:text-slate-900'
               }`}
             >
               <Coins className="w-4 h-4" />
@@ -239,7 +239,7 @@ export const AdminLaporanKeuanganView: React.FC = () => {
                     <td className="p-3 text-center">
                       <button
                         onClick={() => setDetailModal(c.kelasName)}
-                        className="inline-flex items-center gap-1 px-3 py-1 bg-amber-100 hover:bg-amber-200 text-amber-900 font-semibold rounded-lg text-xs"
+                        className="inline-flex items-center gap-1 px-3 py-1 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 font-semibold rounded-lg text-xs cursor-pointer"
                       >
                         <Eye className="w-3.5 h-3.5" />
                         Rincian
@@ -259,7 +259,7 @@ export const AdminLaporanKeuanganView: React.FC = () => {
                     <td className="p-3 text-center">
                       <button
                         onClick={() => setDetailModal(c.kelasName)}
-                        className="inline-flex items-center gap-1 px-3 py-1 bg-amber-100 hover:bg-amber-200 text-amber-900 font-semibold rounded-lg text-xs"
+                        className="inline-flex items-center gap-1 px-3 py-1 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 font-semibold rounded-lg text-xs cursor-pointer"
                       >
                         <Eye className="w-3.5 h-3.5" />
                         Rincian

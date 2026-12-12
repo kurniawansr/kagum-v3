@@ -559,7 +559,7 @@ export const IuranSumbanganView: React.FC = () => {
     <div className="space-y-6">
       {/* Toast Alert */}
       {toastMessage && (
-        <div className="fixed top-6 right-6 z-50 flex items-center gap-3 bg-emerald-900 text-white px-5 py-3 rounded-2xl shadow-xl border border-emerald-700 animate-in fade-in slide-in-from-top-4">
+        <div className="fixed top-6 right-6 z-50 flex items-center gap-3 bg-slate-900 text-white px-5 py-3 rounded-2xl shadow-xl border border-slate-700 animate-in fade-in slide-in-from-top-4">
           <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0" />
           <span className="text-xs font-semibold">{toastMessage}</span>
         </div>
@@ -569,15 +569,13 @@ export const IuranSumbanganView: React.FC = () => {
       <div className="bg-white rounded-3xl border border-slate-200/80 p-6 shadow-xs">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 border-b border-slate-100">
           <div className="flex items-center gap-3.5">
-            <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-teal-700 to-emerald-600 text-white flex items-center justify-center font-bold shadow-md shadow-teal-700/20">
+            <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-indigo-600 to-sky-600 text-white flex items-center justify-center font-bold shadow-md shadow-indigo-600/20">
               <Wallet className="w-6 h-6" />
             </div>
             <div>
               <div className="flex items-center gap-2">
                 <h2 className="text-xl font-black text-slate-800 tracking-tight">Iuran & Sumbangan Kegiatan</h2>
-                <span className="px-2.5 py-0.5 bg-teal-100 text-teal-800 text-[11px] font-black rounded-full uppercase tracking-wider">
-                  {currentClass}
-                </span>
+                <span className="text-xs font-bold text-indigo-700">· {currentClass}</span>
               </div>
               <p className="text-xs text-slate-500 mt-0.5">
                 Manajemen pencatatan penerimaan siswa, arus pengeluaran kegiatan, dan laporan kas transparan.
@@ -600,7 +598,7 @@ export const IuranSumbanganView: React.FC = () => {
 
             <button
               onClick={handleOpenAddCategory}
-              className="flex items-center gap-1.5 px-4 py-2 bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs rounded-xl transition-all shadow-sm shadow-emerald-700/20 cursor-pointer"
+              className="flex items-center gap-1.5 px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs rounded-xl transition-all shadow-sm shadow-indigo-600/20 cursor-pointer"
             >
               <Plus className="w-4 h-4" />
               Buat Iuran / Sumbangan
@@ -608,9 +606,9 @@ export const IuranSumbanganView: React.FC = () => {
 
             <button
               onClick={handleExportExcel}
-              className="flex items-center gap-1.5 px-3.5 py-2 bg-teal-50 hover:bg-teal-100 text-teal-800 border border-teal-200/80 font-bold text-xs rounded-xl transition-colors cursor-pointer"
+              className="flex items-center gap-1.5 px-3.5 py-2 bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-200/80 font-bold text-xs rounded-xl transition-colors cursor-pointer"
             >
-              <FileSpreadsheet className="w-4 h-4 text-teal-600" />
+              <FileSpreadsheet className="w-4 h-4 text-sky-600" />
               Excel
             </button>
 
@@ -628,12 +626,9 @@ export const IuranSumbanganView: React.FC = () => {
         <div className="mt-5">
           <div className="flex items-center justify-between mb-2.5">
             <label className="text-[11px] font-black text-slate-500 uppercase tracking-wider flex items-center gap-1.5">
-              <ListFilter className="w-3.5 h-3.5 text-teal-600" />
+              <ListFilter className="w-3.5 h-3.5 text-indigo-600" />
               Pilih Program Iuran / Sumbangan Aktif:
             </label>
-            <span className="text-[11px] text-slate-400 font-medium">
-              Tersimpan permanen di database
-            </span>
           </div>
 
           <div className="flex flex-wrap items-center gap-2.5">
@@ -644,7 +639,7 @@ export const IuranSumbanganView: React.FC = () => {
                   key={cat.id}
                   className={`group flex items-center gap-2 pl-3.5 pr-2 py-2 rounded-2xl text-xs font-bold border transition-all ${
                     isSelected
-                      ? 'bg-gradient-to-r from-teal-800 to-emerald-800 text-white border-teal-800 shadow-md shadow-teal-900/10'
+                      ? 'bg-gradient-to-r from-slate-900 to-indigo-900 text-white border-indigo-900 shadow-md shadow-indigo-950/15'
                       : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100 hover:border-slate-300'
                   }`}
                 >
@@ -661,8 +656,8 @@ export const IuranSumbanganView: React.FC = () => {
                         isSelected
                           ? 'bg-white/20 text-white'
                           : cat.type === 'Iuran'
-                          ? 'bg-teal-100 text-teal-800'
-                          : 'bg-amber-100 text-amber-800'
+                          ? 'bg-indigo-100 text-indigo-800'
+                          : 'bg-sky-100 text-sky-800'
                       }`}
                     >
                       {cat.type}
@@ -699,25 +694,25 @@ export const IuranSumbanganView: React.FC = () => {
       {/* DASHBOARD METRIK & EXECUTIVE CARDS */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {/* Card 1: Dana Masuk */}
-        <div className="bg-gradient-to-br from-emerald-50 to-teal-50/50 rounded-3xl border border-emerald-200/80 p-5 shadow-xs relative overflow-hidden">
+        <div className="bg-gradient-to-br from-indigo-50 to-sky-50/50 rounded-3xl border border-indigo-200/80 p-5 shadow-xs relative overflow-hidden">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-bold text-emerald-800 uppercase tracking-wider">Total Dana Masuk</span>
-            <div className="w-8 h-8 rounded-xl bg-emerald-600/10 text-emerald-700 flex items-center justify-center">
+            <span className="text-xs font-bold text-indigo-900 uppercase tracking-wider">Total Dana Masuk</span>
+            <div className="w-8 h-8 rounded-xl bg-indigo-600/10 text-indigo-700 flex items-center justify-center">
               <ArrowDownRight className="w-4 h-4" />
             </div>
           </div>
           <div className="mt-2">
-            <div className="text-2xl font-black text-emerald-950">
+            <div className="text-2xl font-black text-indigo-950 tabular-nums">
               Rp {metrics.totalCollected.toLocaleString('id-ID')}
             </div>
-            <div className="flex items-center justify-between text-xs text-emerald-700 mt-2 font-semibold">
+            <div className="flex items-center justify-between text-xs text-indigo-700 mt-2 font-semibold tabular-nums">
               <span>{metrics.paidCount} dari {metrics.totalStudents} siswa lunas</span>
               <span className="font-black">{metrics.percentage}%</span>
             </div>
             {/* Progress Bar */}
-            <div className="w-full bg-emerald-200/60 rounded-full h-2 mt-1.5 overflow-hidden">
+            <div className="w-full bg-indigo-200/60 rounded-full h-2 mt-1.5 overflow-hidden">
               <div
-                className="bg-emerald-600 h-full rounded-full transition-all duration-500"
+                className="bg-indigo-600 h-full rounded-full transition-all duration-500"
                 style={{ width: `${metrics.percentage}%` }}
               />
             </div>
@@ -728,19 +723,19 @@ export const IuranSumbanganView: React.FC = () => {
         <div className="bg-white rounded-3xl border border-slate-200 p-5 shadow-xs">
           <div className="flex items-center justify-between">
             <span className="text-xs font-bold text-slate-500 uppercase tracking-wider">Partisipasi Siswa</span>
-            <div className="w-8 h-8 rounded-xl bg-teal-50 text-teal-700 flex items-center justify-center">
+            <div className="w-8 h-8 rounded-xl bg-sky-50 text-sky-700 flex items-center justify-center">
               <Users className="w-4 h-4" />
             </div>
           </div>
           <div className="mt-2">
-            <div className="text-2xl font-black text-slate-800">
+            <div className="text-2xl font-black text-slate-800 tabular-nums">
               {metrics.paidCount} <span className="text-sm font-semibold text-slate-400">/ {metrics.totalStudents} Siswa</span>
             </div>
-            <div className="flex items-center gap-2 mt-2">
+            <div className="flex items-center gap-2 mt-2 tabular-nums">
               <span className="px-2 py-0.5 bg-emerald-100 text-emerald-800 text-[11px] font-bold rounded-md">
                 {metrics.paidCount} Lunas
               </span>
-              <span className="px-2 py-0.5 bg-amber-100 text-amber-800 text-[11px] font-bold rounded-md">
+              <span className="px-2 py-0.5 bg-slate-100 text-slate-700 text-[11px] font-bold rounded-md">
                 {metrics.unpaidCount} Belum
               </span>
             </div>
@@ -756,10 +751,10 @@ export const IuranSumbanganView: React.FC = () => {
             </div>
           </div>
           <div className="mt-2">
-            <div className="text-2xl font-black text-rose-900">
+            <div className="text-2xl font-black text-rose-900 tabular-nums">
               Rp {metrics.totalExpense.toLocaleString('id-ID')}
             </div>
-            <p className="text-xs text-slate-500 mt-2 font-medium">
+            <p className="text-xs text-slate-500 mt-2 font-medium tabular-nums">
               {activeExpenses.length} transaksi belanja kegiatan
             </p>
           </div>
@@ -774,20 +769,20 @@ export const IuranSumbanganView: React.FC = () => {
             </div>
           </div>
           <div className="mt-2">
-            <div className={`text-2xl font-black ${metrics.balance >= 0 ? 'text-teal-800' : 'text-rose-600'}`}>
+            <div className={`text-2xl font-black tabular-nums ${metrics.balance >= 0 ? 'text-indigo-700' : 'text-rose-600'}`}>
               Rp {metrics.balance.toLocaleString('id-ID')}
             </div>
             <div className="flex items-center gap-1.5 mt-2">
               <span
                 className={`px-2 py-0.5 rounded-md text-[11px] font-bold ${
                   metrics.balance > 0
-                    ? 'bg-teal-100 text-teal-800'
+                    ? 'bg-emerald-100 text-emerald-800'
                     : metrics.balance === 0
                     ? 'bg-slate-100 text-slate-600'
                     : 'bg-rose-100 text-rose-700'
                 }`}
               >
-                {metrics.balance > 0 ? '● Surplus Kas' : metrics.balance === 0 ? '● Seimbang' : '● Defisit'}
+                {metrics.balance > 0 ? 'Surplus Kas' : metrics.balance === 0 ? 'Seimbang' : 'Defisit'}
               </span>
             </div>
           </div>
@@ -801,7 +796,7 @@ export const IuranSumbanganView: React.FC = () => {
             onClick={() => setActiveTab('setoran')}
             className={`flex items-center gap-2 px-5 py-3 border-b-2 font-black text-xs transition-all cursor-pointer ${
               activeTab === 'setoran'
-                ? 'border-teal-700 text-teal-800 bg-white rounded-t-2xl shadow-xs'
+                ? 'border-indigo-600 text-indigo-700 bg-white rounded-t-2xl shadow-xs'
                 : 'border-transparent text-slate-500 hover:text-slate-800'
             }`}
           >
@@ -813,7 +808,7 @@ export const IuranSumbanganView: React.FC = () => {
             onClick={() => setActiveTab('pengeluaran')}
             className={`flex items-center gap-2 px-5 py-3 border-b-2 font-black text-xs transition-all cursor-pointer ${
               activeTab === 'pengeluaran'
-                ? 'border-teal-700 text-teal-800 bg-white rounded-t-2xl shadow-xs'
+                ? 'border-indigo-600 text-indigo-700 bg-white rounded-t-2xl shadow-xs'
                 : 'border-transparent text-slate-500 hover:text-slate-800'
             }`}
           >
@@ -825,11 +820,11 @@ export const IuranSumbanganView: React.FC = () => {
             onClick={() => setActiveTab('rekap')}
             className={`flex items-center gap-2 px-5 py-3 border-b-2 font-black text-xs transition-all cursor-pointer ${
               activeTab === 'rekap'
-                ? 'border-teal-700 text-teal-800 bg-white rounded-t-2xl shadow-xs'
+                ? 'border-indigo-600 text-indigo-700 bg-white rounded-t-2xl shadow-xs'
                 : 'border-transparent text-slate-500 hover:text-slate-800'
             }`}
           >
-            <Receipt className="w-4 h-4 text-teal-600" />
+            <Receipt className="w-4 h-4 text-indigo-600" />
             Rekap & Rincian Kas
           </button>
         </div>
@@ -838,17 +833,17 @@ export const IuranSumbanganView: React.FC = () => {
         {activeTab === 'setoran' && (
           <div className="p-5 space-y-4">
             {/* TOOLBAR EFISIENSI TINGGI (AKSI CEPAT 1-KLIK & MASSAL) */}
-            <div className="bg-gradient-to-r from-teal-50/80 via-emerald-50/60 to-slate-50 p-4 rounded-2xl border border-teal-200/80 space-y-3">
+            <div className="bg-indigo-50/70 p-4 rounded-2xl border border-indigo-200/80 space-y-3">
               <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
                 <div className="flex items-center gap-2">
-                  <div className="w-8 h-8 rounded-xl bg-teal-700 text-white flex items-center justify-center font-bold shadow-xs">
+                  <div className="w-8 h-8 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-bold shadow-xs">
                     <Zap className="w-4 h-4" />
                   </div>
                   <div>
-                    <h4 className="text-xs font-black text-teal-950 uppercase tracking-wider">
+                    <h4 className="text-xs font-black text-indigo-950 uppercase tracking-wider">
                       Toolbar Aksi Cepat (Hemat Waktu)
                     </h4>
-                    <p className="text-[11px] text-teal-800">
+                    <p className="text-[11px] text-indigo-700">
                       Tandai lunas banyak siswa sekaligus tanpa mengetik tanggal dan nominal berulang kali
                     </p>
                   </div>
@@ -857,36 +852,36 @@ export const IuranSumbanganView: React.FC = () => {
                 {/* Tombol "Tandai Lunas Semua yang Belum" */}
                 <button
                   onClick={handleMarkAllUnpaidAsPaid}
-                  className="flex items-center justify-center gap-2 px-4 py-2 bg-emerald-700 hover:bg-emerald-800 text-white font-extrabold text-xs rounded-xl shadow-sm transition-all cursor-pointer"
+                  className="flex items-center justify-center gap-2 px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-xs rounded-xl shadow-sm transition-all cursor-pointer"
                 >
-                  <Sparkles className="w-4 h-4 text-amber-300" />
+                  <Sparkles className="w-4 h-4 text-sky-200" />
                   Tandai Lunas Semua Siswa yang Belum ({metrics.unpaidCount})
                 </button>
               </div>
 
               {/* Setelan Massal untuk Siswa yang Dicentang */}
-              <div className="pt-2 border-t border-teal-200/60 flex flex-wrap items-center justify-between gap-3">
+              <div className="pt-2 border-t border-indigo-200/60 flex flex-wrap items-center justify-between gap-3">
                 <div className="flex flex-wrap items-center gap-3">
                   <div className="flex items-center gap-1.5 text-xs font-bold text-slate-700">
-                    <Calendar className="w-3.5 h-3.5 text-teal-700" />
+                    <Calendar className="w-3.5 h-3.5 text-indigo-600" />
                     <span>Tgl Setor:</span>
                     <input
                       type="date"
                       value={batchDate}
                       onChange={(e) => setBatchDate(e.target.value)}
-                      className="px-2.5 py-1 bg-white border border-slate-300 rounded-lg font-bold text-xs text-slate-800 focus:outline-teal-600"
+                      className="px-2.5 py-1 bg-white border border-slate-300 rounded-lg font-bold text-xs text-slate-800 focus:outline-indigo-600"
                     />
                   </div>
 
                   <div className="flex items-center gap-1.5 text-xs font-bold text-slate-700">
-                    <DollarSign className="w-3.5 h-3.5 text-teal-700" />
+                    <DollarSign className="w-3.5 h-3.5 text-indigo-600" />
                     <span>Nominal:</span>
                     <input
                       type="number"
                       step={1000}
                       value={batchNominal}
                       onChange={(e) => setBatchNominal(parseInt(e.target.value, 10) || 0)}
-                      className="w-28 px-2.5 py-1 bg-white border border-slate-300 rounded-lg font-black text-xs text-teal-900 text-right focus:outline-teal-600"
+                      className="w-28 px-2.5 py-1 bg-white border border-slate-300 rounded-lg font-black text-xs tabular-nums text-indigo-950 text-right focus:outline-indigo-600"
                     />
                   </div>
 
@@ -895,7 +890,7 @@ export const IuranSumbanganView: React.FC = () => {
                     disabled={selectedStudentIds.length === 0}
                     className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl font-black text-xs transition-all ${
                       selectedStudentIds.length > 0
-                        ? 'bg-teal-800 hover:bg-teal-900 text-white shadow-xs cursor-pointer'
+                        ? 'bg-slate-900 hover:bg-slate-800 text-white shadow-xs cursor-pointer'
                         : 'bg-slate-200 text-slate-400 cursor-not-allowed'
                     }`}
                   >
@@ -921,7 +916,7 @@ export const IuranSumbanganView: React.FC = () => {
                   placeholder="Cari nama atau NISN siswa..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full pl-9 pr-3 py-1.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold text-slate-800 focus:outline-teal-600 focus:bg-white"
+                  className="w-full pl-9 pr-3 py-1.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold text-slate-800 focus:outline-indigo-600 focus:bg-white"
                 />
               </div>
 
@@ -929,7 +924,7 @@ export const IuranSumbanganView: React.FC = () => {
                 <span className="text-[11px] font-bold text-slate-500">Filter:</span>
                 <button
                   onClick={() => setStatusFilter('all')}
-                  className={`px-3 py-1 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+                  className={`px-3 py-1 rounded-lg text-xs font-bold transition-all cursor-pointer tabular-nums ${
                     statusFilter === 'all'
                       ? 'bg-slate-800 text-white'
                       : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
@@ -939,7 +934,7 @@ export const IuranSumbanganView: React.FC = () => {
                 </button>
                 <button
                   onClick={() => setStatusFilter('paid')}
-                  className={`px-3 py-1 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+                  className={`px-3 py-1 rounded-lg text-xs font-bold transition-all cursor-pointer tabular-nums ${
                     statusFilter === 'paid'
                       ? 'bg-emerald-700 text-white'
                       : 'bg-emerald-50 text-emerald-800 hover:bg-emerald-100'
@@ -949,10 +944,10 @@ export const IuranSumbanganView: React.FC = () => {
                 </button>
                 <button
                   onClick={() => setStatusFilter('unpaid')}
-                  className={`px-3 py-1 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+                  className={`px-3 py-1 rounded-lg text-xs font-bold transition-all cursor-pointer tabular-nums ${
                     statusFilter === 'unpaid'
-                      ? 'bg-amber-600 text-white'
-                      : 'bg-amber-50 text-amber-800 hover:bg-amber-100'
+                      ? 'bg-indigo-600 text-white'
+                      : 'bg-indigo-50 text-indigo-800 hover:bg-indigo-100'
                   }`}
                 >
                   Belum ({metrics.unpaidCount})
@@ -968,11 +963,11 @@ export const IuranSumbanganView: React.FC = () => {
                     <th className="p-3 w-10 text-center">
                       <button
                         onClick={handleToggleSelectAll}
-                        className="cursor-pointer text-slate-600 hover:text-teal-700 flex items-center justify-center"
+                        className="cursor-pointer text-slate-600 hover:text-indigo-700 flex items-center justify-center"
                         title={selectedStudentIds.length === filteredStudents.length ? 'Batalkan Semua' : 'Pilih Semua'}
                       >
                         {selectedStudentIds.length > 0 && selectedStudentIds.length === filteredStudents.length ? (
-                          <CheckSquare className="w-4 h-4 text-teal-700" />
+                          <CheckSquare className="w-4 h-4 text-indigo-600" />
                         ) : (
                           <Square className="w-4 h-4 text-slate-400" />
                         )}
@@ -1005,8 +1000,8 @@ export const IuranSumbanganView: React.FC = () => {
                       return (
                         <tr
                           key={st.id}
-                          className={`hover:bg-teal-50/40 transition-colors ${
-                            isSelected ? 'bg-teal-50/70 font-semibold' : ''
+                          className={`hover:bg-indigo-50/40 transition-colors ${
+                            isSelected ? 'bg-indigo-50/70 font-semibold' : ''
                           }`}
                         >
                           <td className="p-3 text-center">
@@ -1015,18 +1010,18 @@ export const IuranSumbanganView: React.FC = () => {
                               className="cursor-pointer flex items-center justify-center"
                             >
                               {isSelected ? (
-                                <CheckSquare className="w-4 h-4 text-teal-700" />
+                                <CheckSquare className="w-4 h-4 text-indigo-600" />
                               ) : (
                                 <Square className="w-4 h-4 text-slate-300 hover:text-slate-500" />
                               )}
                             </button>
                           </td>
-                          <td className="p-3 text-center text-slate-400 text-[11px] font-bold">{idx + 1}</td>
-                          <td className="p-3 font-mono text-slate-500 text-[11px]">{st.nisn}</td>
+                          <td className="p-3 text-center text-slate-400 text-[11px] font-bold tabular-nums">{idx + 1}</td>
+                          <td className="p-3 font-mono text-slate-500 text-[11px] tabular-nums">{st.nisn}</td>
                           <td className="p-3 font-bold text-slate-800">
                             {st.name}
                             {st.parentWa && (
-                              <span className="block text-[10px] text-slate-400 font-normal">
+                              <span className="block text-[10px] text-slate-400 font-normal font-mono tabular-nums">
                                 WA: {st.parentWa}
                               </span>
                             )}
@@ -1042,7 +1037,7 @@ export const IuranSumbanganView: React.FC = () => {
                                   e.target.value
                                 )
                               }
-                              className="w-32 px-2 py-1 border border-slate-200 rounded-lg text-center font-semibold text-slate-800 bg-white focus:outline-teal-600"
+                              className="w-32 px-2 py-1 border border-slate-200 rounded-lg text-center font-semibold text-slate-800 bg-white focus:outline-indigo-600"
                             />
                           </td>
                           <td className="p-3 text-right">
@@ -1058,7 +1053,7 @@ export const IuranSumbanganView: React.FC = () => {
                                   currentDate || new Date().toISOString().split('T')[0]
                                 )
                               }
-                              className="w-32 px-2.5 py-1 border border-slate-200 rounded-lg text-right font-black text-teal-900 bg-white focus:outline-teal-600"
+                              className="w-32 px-2.5 py-1 border border-slate-200 rounded-lg text-right font-black tabular-nums text-indigo-950 bg-white focus:outline-indigo-600"
                             />
                           </td>
                           <td className="p-3 text-center">
@@ -1095,7 +1090,7 @@ export const IuranSumbanganView: React.FC = () => {
                                   </button>
                                   <button
                                     onClick={() => handleOpenReceipt(st)}
-                                    className="p-1.5 text-teal-700 hover:bg-teal-100 rounded-lg transition-colors cursor-pointer"
+                                    className="p-1.5 text-indigo-700 hover:bg-indigo-100 rounded-lg transition-colors cursor-pointer"
                                     title="Cetak Kwitansi Mini"
                                   >
                                     <Receipt className="w-4 h-4" />
@@ -1167,13 +1162,13 @@ export const IuranSumbanganView: React.FC = () => {
                   ) : (
                     activeExpenses.map((exp, idx) => (
                       <tr key={exp.id} className="hover:bg-slate-50 transition-colors">
-                        <td className="p-3 text-center text-slate-400 font-bold">{idx + 1}</td>
-                        <td className="p-3 text-center font-semibold text-slate-700">
+                        <td className="p-3 text-center text-slate-400 font-bold tabular-nums">{idx + 1}</td>
+                        <td className="p-3 text-center font-semibold text-slate-700 tabular-nums">
                           {exp.date ? exp.date.split('-').reverse().join('/') : '-'}
                         </td>
                         <td className="p-3 font-bold text-slate-800">{exp.title}</td>
                         <td className="p-3 text-slate-500 italic">{exp.note || '-'}</td>
-                        <td className="p-3 text-right font-black text-rose-700">
+                        <td className="p-3 text-right font-black text-rose-700 tabular-nums">
                           Rp {exp.amount.toLocaleString('id-ID')}
                         </td>
                         <td className="p-3 text-center">
@@ -1194,7 +1189,7 @@ export const IuranSumbanganView: React.FC = () => {
                     <td colSpan={4} className="p-3 text-right uppercase tracking-wider text-[11px]">
                       Total Pengeluaran Realisasi:
                     </td>
-                    <td className="p-3 text-right text-rose-700 text-sm">
+                    <td className="p-3 text-right text-rose-700 text-sm tabular-nums">
                       Rp {metrics.totalExpense.toLocaleString('id-ID')}
                     </td>
                     <td></td>
@@ -1214,32 +1209,32 @@ export const IuranSumbanganView: React.FC = () => {
               </h3>
 
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                <div className="p-4 bg-emerald-100/60 rounded-xl border border-emerald-200">
-                  <span className="text-[11px] font-bold text-emerald-900 uppercase">1. Total Pemasukan Siswa</span>
-                  <div className="text-xl font-black text-emerald-950 mt-1">
+                <div className="p-4 bg-indigo-50/80 rounded-xl border border-indigo-200">
+                  <span className="text-[11px] font-bold text-indigo-900 uppercase">1. Total Pemasukan Siswa</span>
+                  <div className="text-xl font-black text-indigo-950 mt-1 tabular-nums">
                     Rp {metrics.totalCollected.toLocaleString('id-ID')}
                   </div>
-                  <span className="text-xs text-emerald-800 font-semibold">
+                  <span className="text-xs text-indigo-700 font-semibold tabular-nums">
                     {metrics.paidCount} siswa telah menyetor
                   </span>
                 </div>
 
                 <div className="p-4 bg-rose-100/60 rounded-xl border border-rose-200">
                   <span className="text-[11px] font-bold text-rose-900 uppercase">2. Total Pengeluaran Kegiatan</span>
-                  <div className="text-xl font-black text-rose-950 mt-1">
+                  <div className="text-xl font-black text-rose-950 mt-1 tabular-nums">
                     Rp {metrics.totalExpense.toLocaleString('id-ID')}
                   </div>
-                  <span className="text-xs text-rose-800 font-semibold">
+                  <span className="text-xs text-rose-800 font-semibold tabular-nums">
                     {activeExpenses.length} rincian pengeluaran
                   </span>
                 </div>
 
-                <div className="p-4 bg-teal-100/60 rounded-xl border border-teal-200">
-                  <span className="text-[11px] font-bold text-teal-900 uppercase">3. Sisa Saldo Akhir</span>
-                  <div className="text-xl font-black text-teal-950 mt-1">
+                <div className="p-4 bg-sky-50/80 rounded-xl border border-sky-200">
+                  <span className="text-[11px] font-bold text-sky-900 uppercase">3. Sisa Saldo Akhir</span>
+                  <div className="text-xl font-black text-sky-950 mt-1 tabular-nums">
                     Rp {metrics.balance.toLocaleString('id-ID')}
                   </div>
-                  <span className="text-xs text-teal-800 font-semibold">
+                  <span className="text-xs text-sky-800 font-semibold">
                     {metrics.balance >= 0 ? 'Kas Surplus / Siap Disimpan' : 'Defisit (Perlu Penyesuaian)'}
                   </span>
                 </div>
@@ -1248,9 +1243,9 @@ export const IuranSumbanganView: React.FC = () => {
               <div className="pt-2 flex justify-end gap-2">
                 <button
                   onClick={handleExportPdf}
-                  className="flex items-center gap-1.5 px-4 py-2 bg-teal-800 hover:bg-teal-900 text-white font-bold text-xs rounded-xl shadow-xs transition-colors cursor-pointer"
+                  className="flex items-center gap-1.5 px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs rounded-xl shadow-xs transition-colors cursor-pointer"
                 >
-                  <FileText className="w-4 h-4 text-emerald-300" />
+                  <FileText className="w-4 h-4 text-sky-200" />
                   Unduh Laporan Lengkap (PDF)
                 </button>
               </div>
@@ -1285,7 +1280,7 @@ export const IuranSumbanganView: React.FC = () => {
                   value={catName}
                   onChange={(e) => setCatName(e.target.value)}
                   placeholder="Contoh: Iuran Kas Kelas 1A, Sumbangan PHBI Maulid Nabi"
-                  className="w-full px-3 py-2 border border-slate-200 rounded-xl font-bold text-slate-800 focus:outline-teal-600"
+                  className="w-full px-3 py-2 border border-slate-200 rounded-xl font-bold text-slate-800 focus:outline-indigo-600"
                   required
                 />
               </div>
@@ -1296,7 +1291,7 @@ export const IuranSumbanganView: React.FC = () => {
                   <select
                     value={catType}
                     onChange={(e) => setCatType(e.target.value as any)}
-                    className="w-full px-3 py-2 border border-slate-200 rounded-xl font-bold text-slate-800 bg-white focus:outline-teal-600"
+                    className="w-full px-3 py-2 border border-slate-200 rounded-xl font-bold text-slate-800 bg-white focus:outline-indigo-600"
                   >
                     <option value="Iuran">Iuran (Kegiatan/Kas)</option>
                     <option value="Sumbangan">Sumbangan (Sukarela/Sosial)</option>
@@ -1308,7 +1303,7 @@ export const IuranSumbanganView: React.FC = () => {
                   <select
                     value={catNature}
                     onChange={(e) => setCatNature(e.target.value as any)}
-                    className="w-full px-3 py-2 border border-slate-200 rounded-xl font-bold text-slate-800 bg-white focus:outline-teal-600"
+                    className="w-full px-3 py-2 border border-slate-200 rounded-xl font-bold text-slate-800 bg-white focus:outline-indigo-600"
                   >
                     <option value="Ditentukan">Ditentukan (Tarif Pasti)</option>
                     <option value="Seikhlasnya">Seikhlasnya (Bebas)</option>
@@ -1325,7 +1320,7 @@ export const IuranSumbanganView: React.FC = () => {
                   step={1000}
                   value={catNominal}
                   onChange={(e) => setCatNominal(parseInt(e.target.value, 10) || 0)}
-                  className="w-full px-3 py-2 border border-slate-200 rounded-xl font-black text-teal-900 focus:outline-teal-600"
+                  className="w-full px-3 py-2 border border-slate-200 rounded-xl font-black tabular-nums text-indigo-950 focus:outline-indigo-600"
                 />
               </div>
 
@@ -1336,7 +1331,7 @@ export const IuranSumbanganView: React.FC = () => {
                   value={catDesc}
                   onChange={(e) => setCatDesc(e.target.value)}
                   placeholder="Catatan tambahan keperluan dana kegiatan..."
-                  className="w-full px-3 py-2 border border-slate-200 rounded-xl text-slate-700 focus:outline-teal-600"
+                  className="w-full px-3 py-2 border border-slate-200 rounded-xl text-slate-700 focus:outline-indigo-600"
                 />
               </div>
 
@@ -1350,7 +1345,7 @@ export const IuranSumbanganView: React.FC = () => {
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2 bg-teal-800 hover:bg-teal-900 text-white font-bold rounded-xl shadow-xs cursor-pointer"
+                  className="px-5 py-2 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl shadow-xs cursor-pointer"
                 >
                   {editingCategoryId ? 'Simpan Perubahan' : 'Buat Program'}
                 </button>
@@ -1387,7 +1382,7 @@ export const IuranSumbanganView: React.FC = () => {
                   value={expTitle}
                   onChange={(e) => setExpTitle(e.target.value)}
                   placeholder="Misal: Konsumsi Snack Siswa, Banner Acara, dll."
-                  className="w-full px-3 py-2 border border-slate-200 rounded-xl font-bold text-slate-800 focus:outline-teal-600"
+                  className="w-full px-3 py-2 border border-slate-200 rounded-xl font-bold text-slate-800 focus:outline-indigo-600"
                   required
                 />
               </div>
@@ -1399,7 +1394,7 @@ export const IuranSumbanganView: React.FC = () => {
                     type="date"
                     value={expDate}
                     onChange={(e) => setExpDate(e.target.value)}
-                    className="w-full px-3 py-2 border border-slate-200 rounded-xl font-semibold text-slate-800 focus:outline-teal-600"
+                    className="w-full px-3 py-2 border border-slate-200 rounded-xl font-semibold text-slate-800 focus:outline-indigo-600"
                     required
                   />
                 </div>
@@ -1414,7 +1409,7 @@ export const IuranSumbanganView: React.FC = () => {
                     value={expAmount || ''}
                     placeholder="0"
                     onChange={(e) => setExpAmount(parseInt(e.target.value, 10) || 0)}
-                    className="w-full px-3 py-2 border border-slate-200 rounded-xl font-black text-rose-700 focus:outline-teal-600"
+                    className="w-full px-3 py-2 border border-slate-200 rounded-xl font-black tabular-nums text-rose-700 focus:outline-indigo-600"
                     required
                   />
                 </div>
@@ -1427,7 +1422,7 @@ export const IuranSumbanganView: React.FC = () => {
                   value={expNote}
                   onChange={(e) => setExpNote(e.target.value)}
                   placeholder="Misal: Nota No. 04 Toko Berkah"
-                  className="w-full px-3 py-2 border border-slate-200 rounded-xl text-slate-700 focus:outline-teal-600"
+                  className="w-full px-3 py-2 border border-slate-200 rounded-xl text-slate-700 focus:outline-indigo-600"
                 />
               </div>
 
@@ -1457,7 +1452,7 @@ export const IuranSumbanganView: React.FC = () => {
           <div className="bg-white rounded-3xl border border-slate-200 max-w-lg w-full p-6 shadow-2xl animate-in zoom-in-95">
             <div className="flex items-center justify-between pb-3 border-b border-slate-200">
               <span className="font-extrabold text-xs text-slate-500 uppercase tracking-wider flex items-center gap-1.5">
-                <Receipt className="w-4 h-4 text-teal-700" />
+                <Receipt className="w-4 h-4 text-indigo-600" />
                 Pratinjau Kwitansi / Tanda Terima Mini
               </span>
               <button
@@ -1469,7 +1464,7 @@ export const IuranSumbanganView: React.FC = () => {
             </div>
 
             {/* Template Kwitansi Fisik */}
-            <div className="mt-4 p-5 bg-gradient-to-br from-amber-50/40 via-white to-teal-50/30 border-2 border-dashed border-teal-700/40 rounded-2xl space-y-3 font-sans text-xs">
+            <div className="mt-4 p-5 bg-gradient-to-br from-slate-50/60 via-white to-indigo-50/40 border-2 border-dashed border-indigo-300 rounded-2xl space-y-3 font-sans text-xs">
               <div className="text-center border-b border-slate-200 pb-2">
                 <h4 className="font-black text-slate-800 text-sm tracking-wide">
                   {schoolProfile.namaMadrasah.toUpperCase()}
@@ -1477,7 +1472,7 @@ export const IuranSumbanganView: React.FC = () => {
                 <p className="text-[10px] text-slate-500">
                   {schoolProfile.alamatMadrasah}
                 </p>
-                <div className="mt-1 inline-block px-3 py-0.5 bg-teal-800 text-white font-black text-[10px] rounded-full uppercase tracking-wider">
+                <div className="mt-1 inline-block px-3 py-0.5 bg-indigo-700 text-white font-black text-[10px] rounded-full uppercase tracking-wider">
                   Tanda Terima Setoran
                 </div>
               </div>
@@ -1489,13 +1484,13 @@ export const IuranSumbanganView: React.FC = () => {
                 </div>
                 <div className="flex">
                   <span className="w-28 font-semibold text-slate-500">NISN / Kelas</span>
-                  <span className="font-semibold text-slate-700">
+                  <span className="font-semibold text-slate-700 font-mono tabular-nums">
                     : {receiptStudent.student.nisn} ({currentClass})
                   </span>
                 </div>
                 <div className="flex">
                   <span className="w-28 font-semibold text-slate-500">Untuk Pembayaran</span>
-                  <span className="font-bold text-teal-900">: {activeCategory.name}</span>
+                  <span className="font-bold text-indigo-900">: {activeCategory.name}</span>
                 </div>
                 <div className="flex">
                   <span className="w-28 font-semibold text-slate-500">Terbilang</span>
@@ -1508,13 +1503,13 @@ export const IuranSumbanganView: React.FC = () => {
               <div className="pt-2 flex items-end justify-between border-t border-slate-200">
                 <div className="p-2.5 bg-emerald-50 border border-emerald-200 rounded-xl">
                   <span className="text-[10px] text-emerald-800 font-bold block">JUMLAH SETORAN:</span>
-                  <span className="text-base font-black text-emerald-950">
+                  <span className="text-base font-black text-emerald-950 tabular-nums">
                     Rp {receiptStudent.payment.amount.toLocaleString('id-ID')}
                   </span>
                 </div>
 
                 <div className="text-center text-[10px]">
-                  <p className="text-slate-500">
+                  <p className="text-slate-500 tabular-nums">
                     Purbalingga,{' '}
                     {receiptStudent.payment.date
                       ? receiptStudent.payment.date.split('-').reverse().join('/')
@@ -1539,7 +1534,7 @@ export const IuranSumbanganView: React.FC = () => {
                 onClick={() => {
                   window.print();
                 }}
-                className="flex items-center gap-1.5 px-4 py-2 bg-teal-800 hover:bg-teal-900 text-white font-bold rounded-xl shadow-xs cursor-pointer text-xs"
+                className="flex items-center gap-1.5 px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl shadow-xs cursor-pointer text-xs"
               >
                 <Printer className="w-4 h-4" />
                 Cetak Bukti Fisik

@@ -187,7 +187,7 @@ $db_pass = '${dbPass}';
       <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs">
         <div className="flex flex-wrap items-center justify-between pb-4 border-b border-slate-100 gap-4">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-teal-50 text-teal-700 flex items-center justify-center font-bold">
+            <div className="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center font-bold">
               <Database className="w-5 h-5" />
             </div>
             <div>
@@ -226,7 +226,7 @@ $db_pass = '${dbPass}';
         <div className="mt-6">
           {testing ? (
             <div className="p-6 bg-slate-50 border border-slate-200 rounded-2xl flex items-center justify-center gap-3 text-slate-600 text-xs">
-              <RefreshCw className="w-5 h-5 animate-spin text-teal-600" />
+              <RefreshCw className="w-5 h-5 animate-spin text-indigo-600" />
               <span>Menghubungi endpoint api.php ({currentApiTarget}) untuk verifikasi database...</span>
             </div>
           ) : testResult?.status === 'success' && testResult.connected ? (
@@ -457,7 +457,7 @@ $db_pass = '${dbPass}';
       <div className="flex border-b border-slate-200 gap-2">
         <button
           onClick={() => setActiveTab('diagnosis')}
-          className={`px-4 py-2.5 text-xs font-bold border-b-2 transition-colors cursor-pointer flex items-center gap-2 ${activeTab === 'diagnosis' ? 'border-teal-600 text-teal-700 bg-teal-50/50 rounded-t-xl' : 'border-transparent text-slate-500 hover:text-slate-700'}`}
+          className={`px-4 py-2.5 text-xs font-bold border-b-2 transition-colors cursor-pointer flex items-center gap-2 ${activeTab === 'diagnosis' ? 'border-indigo-600 text-indigo-700 bg-indigo-50/50 rounded-t-xl' : 'border-transparent text-slate-500 hover:text-slate-700'}`}
         >
           <HelpCircle className="w-4 h-4" />
           4 Penyebab Belum Terhubung di PHP 8.1 / 8.2 & Solusinya
@@ -465,7 +465,7 @@ $db_pass = '${dbPass}';
 
         <button
           onClick={() => setActiveTab('credentials')}
-          className={`px-4 py-2.5 text-xs font-bold border-b-2 transition-colors cursor-pointer flex items-center gap-2 ${activeTab === 'credentials' ? 'border-teal-600 text-teal-700 bg-teal-50/50 rounded-t-xl' : 'border-transparent text-slate-500 hover:text-slate-700'}`}
+          className={`px-4 py-2.5 text-xs font-bold border-b-2 transition-colors cursor-pointer flex items-center gap-2 ${activeTab === 'credentials' ? 'border-indigo-600 text-indigo-700 bg-indigo-50/50 rounded-t-xl' : 'border-transparent text-slate-500 hover:text-slate-700'}`}
         >
           <KeyRound className="w-4 h-4" />
           Cek & Sesuaikan Kredensial Database MySQL
@@ -473,7 +473,7 @@ $db_pass = '${dbPass}';
 
         <button
           onClick={() => setActiveTab('guide')}
-          className={`px-4 py-2.5 text-xs font-bold border-b-2 transition-colors cursor-pointer flex items-center gap-2 ${activeTab === 'guide' ? 'border-teal-600 text-teal-700 bg-teal-50/50 rounded-t-xl' : 'border-transparent text-slate-500 hover:text-slate-700'}`}
+          className={`px-4 py-2.5 text-xs font-bold border-b-2 transition-colors cursor-pointer flex items-center gap-2 ${activeTab === 'guide' ? 'border-indigo-600 text-indigo-700 bg-indigo-50/50 rounded-t-xl' : 'border-transparent text-slate-500 hover:text-slate-700'}`}
         >
           <Terminal className="w-4 h-4" />
           Langkah Deploy ke cPanel
@@ -506,7 +506,7 @@ $db_pass = '${dbPass}';
           {/* Card 2 */}
           <div className="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs space-y-3">
             <div className="flex items-center gap-2.5">
-              <div className="w-8 h-8 rounded-xl bg-teal-100 text-teal-800 font-bold flex items-center justify-center text-xs">
+              <div className="w-8 h-8 rounded-xl bg-sky-100 text-sky-800 font-bold flex items-center justify-center text-xs">
                 2
               </div>
               <h4 className="text-xs font-bold text-slate-800">
@@ -516,7 +516,7 @@ $db_pass = '${dbPass}';
             <p className="text-[11px] text-slate-600 leading-relaxed">
               Di cPanel, ketika Anda mengganti versi PHP (misal dari 7.4 ke 8.1/8.2), set ekstensi PHP akan di-reset ke konfigurasi default. Terkadang ekstensi MySQL belum aktif.
             </p>
-            <div className="p-3 bg-teal-50/80 border border-teal-200 rounded-xl text-[11px] text-teal-900 space-y-1">
+            <div className="p-3 bg-sky-50/80 border border-sky-200 rounded-xl text-[11px] text-sky-900 space-y-1">
               <strong>Solusi:</strong>
               <div>1. Masuk ke cPanel &rarr; menu <strong>Select PHP Version</strong>.</div>
               <div>2. Klik tab <strong>Extensions</strong>.</div>
@@ -640,7 +640,7 @@ $db_pass = '${dbPass}';
             <button
               onClick={handleTestCustomCredentials}
               disabled={testing}
-              className="px-4 py-2 bg-teal-700 hover:bg-teal-800 disabled:opacity-50 text-white font-bold text-xs rounded-xl transition-colors cursor-pointer flex items-center gap-1.5"
+              className="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 disabled:opacity-50 text-white font-bold text-xs rounded-xl transition-colors cursor-pointer flex items-center gap-1.5"
             >
               <RefreshCw className={`w-3.5 h-3.5 ${testing ? 'animate-spin' : ''}`} />
               Uji Kredensial Ini ke Server

@@ -628,7 +628,7 @@ export const KebiasaanHebatView: React.FC = () => {
           ) : feedbackMsg.type === 'error' ? (
             <AlertCircle className="w-5 h-5 text-rose-200" />
           ) : (
-            <Sparkles className="w-5 h-5 text-amber-300" />
+            <Sparkles className="w-5 h-5 text-sky-300" />
           )}
           <span>{feedbackMsg.text}</span>
         </div>
@@ -638,20 +638,15 @@ export const KebiasaanHebatView: React.FC = () => {
       <div className="bg-white rounded-2xl border border-slate-200 p-5 md:p-6 shadow-xs">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-slate-100">
           <div className="flex items-center gap-3">
-            <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-pink-500 to-rose-600 text-white flex items-center justify-center font-bold shadow-md shrink-0">
+            <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-indigo-600 to-sky-600 text-white flex items-center justify-center font-bold shadow-md shadow-indigo-600/20 shrink-0">
               <Heart className="w-6 h-6" />
             </div>
             <div>
-              <div className="flex items-center gap-2">
-                <h2 className="text-lg md:text-xl font-black text-slate-900 tracking-tight">
-                  7 Kebiasaan Anak Indonesia Hebat
-                </h2>
-                <span className="text-[10px] font-extrabold uppercase bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-md">
-                  Touch-Friendly
-                </span>
-              </div>
+              <h2 className="text-lg md:text-xl font-black text-slate-900 tracking-tight">
+                7 Kebiasaan Anak Indonesia Hebat
+              </h2>
               <p className="text-xs text-slate-500 mt-0.5">
-                Pengisian mudah & ramah sentuhan jempol untuk guru Madrasah Ibtidaiyah
+                Pengisian cepat &amp; ramah sentuhan jari untuk guru Madrasah Ibtidaiyah · {currentClass}
               </p>
             </div>
           </div>
@@ -670,9 +665,9 @@ export const KebiasaanHebatView: React.FC = () => {
 
             <button
               onClick={handleExportExcel}
-              className="flex items-center gap-1.5 px-3.5 py-2 bg-teal-50 hover:bg-teal-100 text-teal-800 border border-teal-200 font-bold text-xs rounded-xl transition-all cursor-pointer shadow-2xs"
+              className="flex items-center gap-1.5 px-3.5 py-2 bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-200 font-bold text-xs rounded-xl transition-all cursor-pointer shadow-2xs"
             >
-              <FileSpreadsheet className="w-4 h-4 text-teal-600" />
+              <FileSpreadsheet className="w-4 h-4 text-sky-600" />
               Excel
             </button>
 
@@ -692,11 +687,11 @@ export const KebiasaanHebatView: React.FC = () => {
             onClick={() => setActiveMode('daily_touch')}
             className={`flex-1 min-w-[160px] py-2.5 px-4 rounded-xl text-xs font-black flex items-center justify-center gap-2 transition-all cursor-pointer ${
               activeMode === 'daily_touch'
-                ? 'bg-emerald-600 text-white shadow-sm'
+                ? 'bg-indigo-600 text-white shadow-sm'
                 : 'text-slate-600 hover:text-slate-900 hover:bg-white/60'
             }`}
           >
-            <Sparkles className="w-4 h-4 text-amber-300" />
+            <Sparkles className={`w-4 h-4 ${activeMode === 'daily_touch' ? 'text-sky-200' : 'text-indigo-500'}`} />
             <span>Mode Harian (Ramah Jari)</span>
           </button>
 
@@ -704,7 +699,7 @@ export const KebiasaanHebatView: React.FC = () => {
             onClick={() => setActiveMode('monthly_table')}
             className={`flex-1 min-w-[160px] py-2.5 px-4 rounded-xl text-xs font-black flex items-center justify-center gap-2 transition-all cursor-pointer ${
               activeMode === 'monthly_table'
-                ? 'bg-emerald-600 text-white shadow-sm'
+                ? 'bg-indigo-600 text-white shadow-sm'
                 : 'text-slate-600 hover:text-slate-900 hover:bg-white/60'
             }`}
           >
@@ -716,11 +711,11 @@ export const KebiasaanHebatView: React.FC = () => {
             onClick={() => setActiveMode('ai_whatsapp')}
             className={`flex-1 min-w-[160px] py-2.5 px-4 rounded-xl text-xs font-black flex items-center justify-center gap-2 transition-all cursor-pointer ${
               activeMode === 'ai_whatsapp'
-                ? 'bg-emerald-600 text-white shadow-sm'
+                ? 'bg-indigo-600 text-white shadow-sm'
                 : 'text-slate-600 hover:text-slate-900 hover:bg-white/60'
             }`}
           >
-            <MessageSquare className="w-4 h-4 text-teal-300" />
+            <MessageSquare className={`w-4 h-4 ${activeMode === 'ai_whatsapp' ? 'text-sky-200' : 'text-indigo-500'}`} />
             <span>Laporan AI WhatsApp</span>
           </button>
         </div>
@@ -737,13 +732,13 @@ export const KebiasaanHebatView: React.FC = () => {
             </button>
 
             <div className="flex-1 md:w-80">
-              <label className="block text-[10px] font-extrabold uppercase text-slate-400 mb-1">
+              <label className="block text-[10px] font-extrabold uppercase text-slate-400 mb-1 tabular-nums">
                 Pilih Siswa ({currentStudentIdx + 1} dari {myStudents.length})
               </label>
               <select
                 value={selectedStudentId}
                 onChange={(e) => setSelectedStudentId(e.target.value)}
-                className="w-full px-3 py-2 border border-slate-300 rounded-xl bg-white font-bold text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500 cursor-pointer shadow-2xs"
+                className="w-full px-3 py-2 border border-slate-300 rounded-xl bg-white font-bold text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-600 cursor-pointer shadow-2xs"
               >
                 {myStudents.map((st, i) => (
                   <option key={st.id} value={st.id}>
@@ -762,15 +757,12 @@ export const KebiasaanHebatView: React.FC = () => {
             </button>
           </div>
 
-          {/* Quick Profile Pill */}
+          {/* Quick Profile Metadata */}
           {selectedStudent && (
             <div className="flex items-center gap-2 px-3 py-1.5 bg-white rounded-xl border border-slate-200 text-xs w-full md:w-auto justify-between md:justify-start">
-              <span className="text-slate-500 font-medium">Status Siswa:</span>
-              <span className="font-extrabold text-emerald-800 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-lg">
-                {currentClass}
-              </span>
-              <span className="text-slate-400">·</span>
-              <span className="text-slate-600 font-mono text-[11px]">
+              <span className="font-bold text-indigo-700">{currentClass}</span>
+              <span className="text-slate-300">·</span>
+              <span className="text-slate-600 font-mono text-[11px] tabular-nums">
                 {selectedStudent.parentWa ? `WA: ${selectedStudent.parentWa}` : 'Belum ada WA'}
               </span>
             </div>
@@ -800,7 +792,7 @@ export const KebiasaanHebatView: React.FC = () => {
                   onClick={handleSetToday}
                   className={`px-4 py-2.5 rounded-xl font-extrabold text-xs transition-all cursor-pointer active:scale-95 shadow-2xs ${
                     selectedDate === todayDateStr
-                      ? 'bg-emerald-600 text-white shadow-emerald-600/20'
+                      ? 'bg-indigo-600 text-white shadow-indigo-600/20'
                       : 'bg-white border border-slate-300 text-slate-800 hover:bg-slate-50'
                   }`}
                 >
@@ -818,7 +810,7 @@ export const KebiasaanHebatView: React.FC = () => {
 
               {/* Date Display and Picker */}
               <div className="flex items-center gap-2 w-full sm:w-auto justify-end">
-                <Calendar className="w-4 h-4 text-emerald-600" />
+                <Calendar className="w-4 h-4 text-indigo-600" />
                 <span className="text-xs font-black text-slate-900 tracking-tight">
                   {formatIndonesianDate(selectedDate)}
                 </span>
@@ -835,13 +827,19 @@ export const KebiasaanHebatView: React.FC = () => {
             <div className="mt-4 pt-4 border-t border-slate-100 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
               {/* Progress Count */}
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-center font-black text-sm text-emerald-800 shrink-0">
+                <div
+                  className={`w-10 h-10 rounded-xl border flex items-center justify-center font-black text-sm tabular-nums shrink-0 ${
+                    todayFulfilledCount === 7
+                      ? 'bg-emerald-50 border-emerald-200 text-emerald-800'
+                      : 'bg-indigo-50 border-indigo-200 text-indigo-900'
+                  }`}
+                >
                   {todayFulfilledCount}/7
                 </div>
                 <div>
                   <div className="text-xs font-extrabold text-slate-800">
                     {todayFulfilledCount === 7
-                      ? '🌟 Sempurna! Semua 7 Kebiasaan Terpenuhi'
+                      ? 'Sempurna! Semua 7 Kebiasaan Terpenuhi'
                       : todayFulfilledCount >= 4
                       ? 'Cukup Baik (Sebagian Besar Terpenuhi)'
                       : 'Belum Terisi / Perlu Penilaian'}
@@ -866,19 +864,19 @@ export const KebiasaanHebatView: React.FC = () => {
                 <button
                   onClick={handleMarkAllStudentsCompleteToday}
                   title="Tandai seluruh siswa di kelas tertib hari ini"
-                  className="px-4 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-extrabold text-xs flex items-center justify-center gap-1.5 transition-all cursor-pointer active:scale-95 shadow-md"
+                  className="px-4 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-extrabold text-xs flex items-center justify-center gap-1.5 transition-all cursor-pointer active:scale-95 shadow-md"
                 >
-                  <Users className="w-4 h-4 text-teal-300" />
+                  <Users className="w-4 h-4 text-sky-300" />
                   <span>Terapkan 1 Kelas</span>
                 </button>
 
                 {/* THE MAIN 1-TAP BUTTON */}
                 <button
                   onClick={handleMarkAllCompleteToday}
-                  className="flex-1 md:flex-initial px-6 py-3 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-black text-xs md:text-sm flex items-center justify-center gap-2 shadow-lg shadow-emerald-600/30 transition-all cursor-pointer active:scale-95"
+                  className="flex-1 md:flex-initial px-6 py-3 rounded-xl bg-gradient-to-r from-indigo-600 to-sky-600 hover:from-indigo-500 hover:to-sky-500 text-white font-black text-xs md:text-sm flex items-center justify-center gap-2 shadow-lg shadow-indigo-600/25 transition-all cursor-pointer active:scale-95"
                 >
-                  <Sparkles className="w-4 h-4 text-amber-300" />
-                  <span>1-Tap: Semua Tertib & Lengkap</span>
+                  <Sparkles className="w-4 h-4 text-sky-200" />
+                  <span>1-Tap: Semua Tertib &amp; Lengkap</span>
                 </button>
               </div>
             </div>
@@ -900,7 +898,7 @@ export const KebiasaanHebatView: React.FC = () => {
                     className={`w-11 h-11 rounded-xl flex items-center justify-center shrink-0 ${
                       currentRecord?.wakeUpEarly
                         ? 'bg-emerald-600 text-white shadow-md'
-                        : 'bg-amber-100 text-amber-700'
+                        : 'bg-sky-100 text-sky-700'
                     }`}
                   >
                     <Sun className="w-6 h-6" />
@@ -950,7 +948,7 @@ export const KebiasaanHebatView: React.FC = () => {
                 <div className="flex items-center gap-3">
                   <div
                     className={`w-11 h-11 rounded-xl flex items-center justify-center shrink-0 ${
-                      allPrayersDone ? 'bg-emerald-600 text-white shadow-md' : 'bg-teal-100 text-teal-700'
+                      allPrayersDone ? 'bg-emerald-600 text-white shadow-md' : 'bg-indigo-100 text-indigo-700'
                     }`}
                   >
                     <Moon className="w-6 h-6" />
@@ -1071,7 +1069,7 @@ export const KebiasaanHebatView: React.FC = () => {
                 <div className="flex items-center gap-3">
                   <div
                     className={`w-11 h-11 rounded-xl flex items-center justify-center shrink-0 ${
-                      allMealsDone ? 'bg-emerald-600 text-white shadow-md' : 'bg-emerald-100 text-emerald-700'
+                      allMealsDone ? 'bg-emerald-600 text-white shadow-md' : 'bg-sky-100 text-sky-700'
                     }`}
                   >
                     <Utensils className="w-6 h-6" />
@@ -1194,7 +1192,7 @@ export const KebiasaanHebatView: React.FC = () => {
                     className={`w-11 h-11 rounded-xl flex items-center justify-center shrink-0 ${
                       currentRecord?.socializing
                         ? 'bg-emerald-600 text-white shadow-md'
-                        : 'bg-purple-100 text-purple-700'
+                        : 'bg-indigo-100 text-indigo-700'
                     }`}
                   >
                     <Users className="w-6 h-6" />
@@ -1317,16 +1315,16 @@ export const KebiasaanHebatView: React.FC = () => {
                 onClick={() => syncHabitsFromAttendance(aiStartDate, aiEndDate)}
                 className="px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs rounded-xl flex items-center gap-1.5 transition-all cursor-pointer shadow-2xs"
               >
-                <Zap className="w-4 h-4 text-amber-500" />
+                <Zap className="w-4 h-4 text-indigo-600" />
                 <span>Sinkron dari Presensi</span>
               </button>
 
               <button
                 type="button"
                 onClick={handleMarkEntireMonthComplete}
-                className="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs rounded-xl flex items-center gap-2 transition-all cursor-pointer shadow-md active:scale-95"
+                className="px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-black text-xs rounded-xl flex items-center gap-2 transition-all cursor-pointer shadow-md active:scale-95"
               >
-                <Award className="w-4 h-4 text-amber-300" />
+                <Award className="w-4 h-4 text-sky-200" />
                 <span>1-Klik: Tandai 1 Bulan Penuh Lengkap</span>
               </button>
             </div>
@@ -1370,7 +1368,7 @@ export const KebiasaanHebatView: React.FC = () => {
 
                     return (
                       <tr key={dateStr} className="hover:bg-slate-50 transition-colors">
-                        <td className="p-3 text-center text-slate-400 font-medium">{idx + 1}</td>
+                        <td className="p-3 text-center text-slate-400 font-medium tabular-nums">{idx + 1}</td>
                         <td className="p-3 font-bold text-slate-900 whitespace-nowrap">
                           {formatIndonesianDate(dateStr)}
                         </td>
@@ -1505,33 +1503,30 @@ export const KebiasaanHebatView: React.FC = () => {
       {/* ============================================================ */}
       {activeMode === 'ai_whatsapp' && (
         <div className="space-y-6">
-          <div className="bg-gradient-to-r from-emerald-950 via-slate-900 to-teal-950 rounded-2xl p-6 text-white shadow-xl space-y-6 border border-emerald-800/40">
+          <div className="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 rounded-2xl p-6 text-white shadow-xl space-y-6 border border-indigo-800/40">
             {/* Header & Student Switcher */}
-            <div className="flex flex-wrap items-center justify-between pb-4 border-b border-emerald-800/60 gap-3">
+            <div className="flex flex-wrap items-center justify-between pb-4 border-b border-indigo-800/60 gap-3">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-amber-400/20 text-amber-300 flex items-center justify-center font-bold">
+                <div className="w-10 h-10 rounded-xl bg-indigo-500/20 text-indigo-300 flex items-center justify-center font-bold">
                   <Sparkles className="w-5 h-5" />
                 </div>
                 <div>
-                  <h3 className="font-extrabold text-sm md:text-base text-white flex items-center gap-2">
-                    <span>AI Diagnostik Karakter & Pesan WhatsApp</span>
-                    <span className="text-[10px] bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 px-2 py-0.5 rounded-full font-medium">
-                      Multi-Variasi Ramah
-                    </span>
+                  <h3 className="font-extrabold text-sm md:text-base text-white">
+                    AI Diagnostik Karakter &amp; Pesan WhatsApp
                   </h3>
-                  <p className="text-xs text-emerald-200/80">
-                    Menyusun narasi evaluasi karakter 7 Kebiasaan yang ramah, hangat, bervariasi & menyentuh hati Orang Tua
+                  <p className="text-xs text-indigo-200/80">
+                    Menyusun narasi evaluasi karakter 7 Kebiasaan yang ramah, hangat &amp; bervariasi untuk Orang Tua
                   </p>
                 </div>
               </div>
 
               {/* Quick Student Switcher */}
-              <div className="flex items-center gap-2 bg-emerald-900/60 border border-emerald-700/60 rounded-xl p-1.5">
+              <div className="flex items-center gap-2 bg-indigo-900/60 border border-indigo-700/60 rounded-xl p-1.5">
                 <button
                   type="button"
                   onClick={handlePrevStudent}
                   title="Siswa Sebelumnya"
-                  className="p-1 rounded-lg hover:bg-emerald-800/80 text-emerald-200 hover:text-white transition-colors cursor-pointer"
+                  className="p-1 rounded-lg hover:bg-indigo-800/80 text-indigo-200 hover:text-white transition-colors cursor-pointer"
                 >
                   <ChevronLeft className="w-4 h-4" />
                 </button>
@@ -1539,7 +1534,7 @@ export const KebiasaanHebatView: React.FC = () => {
                   <div className="text-xs font-bold text-white truncate max-w-[150px] md:max-w-[200px]">
                     {selectedStudent?.name}
                   </div>
-                  <div className="text-[10px] text-emerald-300">
+                  <div className="text-[10px] text-indigo-300 tabular-nums">
                     {currentStudentIdx + 1} dari {myStudents.length} Siswa
                   </div>
                 </div>
@@ -1547,7 +1542,7 @@ export const KebiasaanHebatView: React.FC = () => {
                   type="button"
                   onClick={handleNextStudent}
                   title="Siswa Berikutnya"
-                  className="p-1 rounded-lg hover:bg-emerald-800/80 text-emerald-200 hover:text-white transition-colors cursor-pointer"
+                  className="p-1 rounded-lg hover:bg-indigo-800/80 text-indigo-200 hover:text-white transition-colors cursor-pointer"
                 >
                   <ChevronRight className="w-4 h-4" />
                 </button>
@@ -1557,28 +1552,28 @@ export const KebiasaanHebatView: React.FC = () => {
             {/* Date Range Inputs */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
               <div>
-                <label className="block text-[11px] font-medium text-emerald-200 mb-1.5 flex items-center gap-1.5">
-                  <Calendar className="w-3.5 h-3.5 text-emerald-300" />
+                <label className="block text-[11px] font-medium text-indigo-200 mb-1.5 flex items-center gap-1.5">
+                  <Calendar className="w-3.5 h-3.5 text-indigo-300" />
                   <span>Tanggal Awal Pemantauan</span>
                 </label>
                 <input
                   type="date"
                   value={aiStartDate}
                   onChange={(e) => setAiStartDate(e.target.value)}
-                  className="w-full px-3.5 py-2.5 bg-white/10 border border-emerald-700/80 rounded-xl text-white font-mono focus:outline-none focus:ring-2 focus:ring-emerald-400"
+                  className="w-full px-3.5 py-2.5 bg-white/10 border border-indigo-700/80 rounded-xl text-white font-mono focus:outline-none focus:ring-2 focus:ring-indigo-400"
                 />
               </div>
 
               <div>
-                <label className="block text-[11px] font-medium text-emerald-200 mb-1.5 flex items-center gap-1.5">
-                  <Calendar className="w-3.5 h-3.5 text-emerald-300" />
+                <label className="block text-[11px] font-medium text-indigo-200 mb-1.5 flex items-center gap-1.5">
+                  <Calendar className="w-3.5 h-3.5 text-indigo-300" />
                   <span>Tanggal Akhir Pemantauan</span>
                 </label>
                 <input
                   type="date"
                   value={aiEndDate}
                   onChange={(e) => setAiEndDate(e.target.value)}
-                  className="w-full px-3.5 py-2.5 bg-white/10 border border-emerald-700/80 rounded-xl text-white font-mono focus:outline-none focus:ring-2 focus:ring-emerald-400"
+                  className="w-full px-3.5 py-2.5 bg-white/10 border border-indigo-700/80 rounded-xl text-white font-mono focus:outline-none focus:ring-2 focus:ring-indigo-400"
                 />
               </div>
             </div>
@@ -1586,12 +1581,12 @@ export const KebiasaanHebatView: React.FC = () => {
             {/* Multi-Tone & Style Selector */}
             <div className="space-y-2.5">
               <div className="flex items-center justify-between">
-                <label className="text-xs font-bold text-emerald-100 flex items-center gap-2">
-                  <Smile className="w-4 h-4 text-amber-300" />
-                  <span>Pilihan Gaya & Bahasa Ramah Laporan:</span>
+                <label className="text-xs font-bold text-indigo-100 flex items-center gap-2">
+                  <Smile className="w-4 h-4 text-sky-300" />
+                  <span>Pilihan Gaya &amp; Bahasa Ramah Laporan:</span>
                 </label>
-                <span className="text-[11px] text-emerald-300/80">
-                  Tiap gaya memiliki kosakata & sapaan unik
+                <span className="text-[11px] text-indigo-300/80">
+                  Tiap gaya memiliki kosakata &amp; sapaan unik
                 </span>
               </div>
 
@@ -1605,8 +1600,8 @@ export const KebiasaanHebatView: React.FC = () => {
                       onClick={() => setSelectedTone(opt.id)}
                       className={`p-3 rounded-xl border text-left transition-all cursor-pointer relative ${
                         isSelected
-                          ? 'bg-amber-400/20 border-amber-400 text-white shadow-md ring-1 ring-amber-400/50'
-                          : 'bg-white/5 border-emerald-800/60 text-emerald-200 hover:bg-white/10 hover:border-emerald-600'
+                          ? 'bg-indigo-500/25 border-indigo-400 text-white shadow-md ring-1 ring-indigo-400/50'
+                          : 'bg-white/5 border-indigo-800/60 text-indigo-200 hover:bg-white/10 hover:border-indigo-600'
                       }`}
                     >
                       <div className="flex items-center justify-between mb-1">
@@ -1616,14 +1611,14 @@ export const KebiasaanHebatView: React.FC = () => {
                         <span
                           className={`text-[10px] px-2 py-0.5 rounded-md font-semibold ${
                             isSelected
-                              ? 'bg-amber-400 text-slate-950 font-bold'
-                              : 'bg-emerald-900/60 text-emerald-300'
+                              ? 'bg-indigo-500 text-white font-bold'
+                              : 'bg-indigo-900/60 text-indigo-300'
                           }`}
                         >
                           {opt.badge}
                         </span>
                       </div>
-                      <p className="text-[11px] text-emerald-200/80 line-clamp-2 leading-relaxed">
+                      <p className="text-[11px] text-indigo-200/80 line-clamp-2 leading-relaxed">
                         {opt.description}
                       </p>
                     </button>
@@ -1638,16 +1633,16 @@ export const KebiasaanHebatView: React.FC = () => {
                 type="button"
                 onClick={() => handleGenerateAiDiagnostic(undefined, selectedTone)}
                 disabled={isGeneratingAi}
-                className="flex-1 py-3 px-5 bg-gradient-to-r from-amber-400 via-amber-300 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-slate-950 font-black text-xs md:text-sm rounded-xl shadow-lg transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 active:scale-95"
+                className="flex-1 py-3 px-5 bg-indigo-500 hover:bg-indigo-400 text-white font-black text-xs md:text-sm rounded-xl shadow-lg transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 active:scale-95"
               >
                 {isGeneratingAi ? (
                   <>
-                    <Loader2 className="w-4 h-4 animate-spin text-slate-950" />
+                    <Loader2 className="w-4 h-4 animate-spin text-white" />
                     <span>Menyusun Laporan Ramah...</span>
                   </>
                 ) : (
                   <>
-                    <Sparkles className="w-4 h-4 text-slate-950" />
+                    <Sparkles className="w-4 h-4 text-sky-200" />
                     <span>Susun Laporan dengan Gaya Ini</span>
                   </>
                 )}
@@ -1658,9 +1653,9 @@ export const KebiasaanHebatView: React.FC = () => {
                 onClick={handleNewVariation}
                 disabled={isGeneratingAi}
                 title="Ganti ke kalimat dan variasi sapaan baru"
-                className="py-3 px-4 bg-emerald-800/80 hover:bg-emerald-700/80 text-white font-bold text-xs rounded-xl border border-emerald-600/60 transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 active:scale-95 shadow-md"
+                className="py-3 px-4 bg-white/10 hover:bg-white/20 text-white font-bold text-xs rounded-xl border border-white/20 transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 active:scale-95 shadow-md"
               >
-                <Shuffle className="w-4 h-4 text-amber-300" />
+                <Shuffle className="w-4 h-4 text-sky-300" />
                 <span>Buat Variasi Lain (Acak Bahasa)</span>
               </button>
             </div>
@@ -1671,13 +1666,13 @@ export const KebiasaanHebatView: React.FC = () => {
             <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
               <div className="flex flex-wrap items-center justify-between pb-3 border-b border-slate-100 gap-3">
                 <div className="flex items-center gap-3">
-                  <div className="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold">
-                    <MessageSquare className="w-5 h-5 text-emerald-600" />
+                  <div className="w-9 h-9 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center font-bold">
+                    <MessageSquare className="w-5 h-5" />
                   </div>
                   <div>
                     <div className="flex items-center gap-2">
                       <h4 className="text-sm font-bold text-slate-800">Pratinjau Pesan WhatsApp</h4>
-                      <span className="text-[10px] font-semibold px-2 py-0.5 bg-emerald-50 text-emerald-700 border border-emerald-200 rounded-md">
+                      <span className="text-[10px] font-semibold px-2 py-0.5 bg-indigo-50 text-indigo-700 border border-indigo-200 rounded-md">
                         Gaya: {currentReportToneLabel}
                       </span>
                     </div>
@@ -1691,10 +1686,10 @@ export const KebiasaanHebatView: React.FC = () => {
                   <button
                     onClick={handleNewVariation}
                     disabled={isGeneratingAi}
-                    className="flex items-center gap-1.5 px-3 py-2 bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 font-bold text-xs rounded-xl transition-all cursor-pointer shadow-2xs active:scale-95"
+                    className="flex items-center gap-1.5 px-3 py-2 bg-sky-50 hover:bg-sky-100 text-sky-900 border border-sky-200 font-bold text-xs rounded-xl transition-all cursor-pointer shadow-2xs active:scale-95"
                     title="Ganti redaksi kalimat dengan variasi ramah yang berbeda"
                   >
-                    <RefreshCw className={`w-3.5 h-3.5 text-amber-700 ${isGeneratingAi ? 'animate-spin' : ''}`} />
+                    <RefreshCw className={`w-3.5 h-3.5 text-sky-700 ${isGeneratingAi ? 'animate-spin' : ''}`} />
                     <span>Acak Kalimat Baru</span>
                   </button>
 

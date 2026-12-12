@@ -145,11 +145,11 @@ export const MataPelajaranView: React.FC = () => {
       <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-slate-100">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-teal-50 text-teal-700 flex items-center justify-center font-bold">
+            <div className="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-700 flex items-center justify-center font-bold">
               <BookOpenCheck className="w-5 h-5" />
             </div>
             <div>
-              <h2 className="text-lg font-bold text-slate-800">Pengaturan Mata Pelajaran & KKTP</h2>
+              <h2 className="text-lg font-bold text-slate-900">Pengaturan Mata Pelajaran & KKTP</h2>
               <p className="text-xs text-slate-500">
                 Kelola Kode Mapel, Lingkup Materi (LM), Bobot Sumatif/SAS, dan Batas Kriteria Ketuntasan (KKTP)
               </p>
@@ -173,7 +173,7 @@ export const MataPelajaranView: React.FC = () => {
                 setEditingId(null);
                 setShowAddForm(!showAddForm);
               }}
-              className="flex items-center gap-1.5 px-3.5 py-2 bg-emerald-700 hover:bg-emerald-800 text-white font-semibold text-xs rounded-xl transition-colors shadow-sm"
+              className="flex items-center gap-1.5 px-3.5 py-2 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-xs rounded-xl transition-colors shadow-xs"
             >
               <Plus className="w-4 h-4" />
               Tambah Mapel
@@ -181,9 +181,9 @@ export const MataPelajaranView: React.FC = () => {
 
             <button
               onClick={handleExportExcel}
-              className="flex items-center gap-1.5 px-3 py-2 bg-teal-50 hover:bg-teal-100 text-teal-800 border border-teal-200 font-semibold text-xs rounded-xl transition-colors"
+              className="flex items-center gap-1.5 px-3 py-2 bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-200 font-semibold text-xs rounded-xl transition-colors"
             >
-              <FileSpreadsheet className="w-4 h-4 text-teal-600" />
+              <FileSpreadsheet className="w-4 h-4 text-sky-600" />
               Excel
             </button>
 
@@ -206,8 +206,8 @@ export const MataPelajaranView: React.FC = () => {
 
         {/* Add/Edit Form Expandable */}
         {showAddForm && (
-          <form onSubmit={handleSubmit} className="mt-4 p-4 bg-teal-50/50 border border-teal-200 rounded-2xl space-y-4">
-            <h3 className="text-xs font-bold text-teal-900 uppercase tracking-wider">
+          <form onSubmit={handleSubmit} className="mt-4 p-4 bg-indigo-50/50 border border-indigo-200 rounded-2xl space-y-4">
+            <h3 className="text-xs font-bold text-indigo-900 uppercase tracking-wider">
               {editingId ? 'Edit Mata Pelajaran' : 'Tambah Mata Pelajaran Baru'}
             </h3>
 
@@ -310,7 +310,7 @@ export const MataPelajaranView: React.FC = () => {
               </button>
               <button
                 type="submit"
-                className="px-4 py-1.5 bg-teal-800 hover:bg-teal-900 text-white font-semibold text-xs rounded-lg shadow-sm"
+                className="px-4 py-1.5 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-xs rounded-lg shadow-xs"
               >
                 {editingId ? 'Simpan Perubahan' : 'Simpan Mapel'}
               </button>
@@ -337,13 +337,13 @@ export const MataPelajaranView: React.FC = () => {
           <tbody className="divide-y divide-slate-100">
             {subjects.map((sbj, idx) => (
               <tr key={sbj.id} className="hover:bg-slate-50 transition-colors">
-                <td className="p-3 text-center text-slate-500 font-medium">{idx + 1}</td>
-                <td className="p-3 font-mono font-extrabold text-emerald-800">{sbj.code}</td>
+                <td className="p-3 text-center text-slate-500 font-medium tabular-nums">{idx + 1}</td>
+                <td className="p-3 font-mono font-extrabold text-indigo-700">{sbj.code}</td>
                 <td className="p-3 font-bold text-slate-800">{sbj.name}</td>
-                <td className="p-3 text-center font-semibold text-slate-700">{sbj.lingkupMateriCount} LM</td>
-                <td className="p-3 text-center text-slate-600">{sbj.sumatifWeight}%</td>
-                <td className="p-3 text-center text-slate-600">{sbj.sasWeight}%</td>
-                <td className="p-3 text-center font-extrabold text-rose-700 bg-rose-50/50 rounded-lg">
+                <td className="p-3 text-center font-semibold text-slate-700 tabular-nums">{sbj.lingkupMateriCount} LM</td>
+                <td className="p-3 text-center text-slate-600 tabular-nums">{sbj.sumatifWeight}%</td>
+                <td className="p-3 text-center text-slate-600 tabular-nums">{sbj.sasWeight}%</td>
+                <td className="p-3 text-center font-extrabold text-rose-700 bg-rose-50/50 rounded-lg tabular-nums">
                   {sbj.kktp}
                 </td>
                 <td className="p-3 text-center">

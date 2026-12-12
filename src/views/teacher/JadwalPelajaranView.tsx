@@ -284,7 +284,7 @@ export const JadwalPelajaranView: React.FC = () => {
                 setEditingId(null);
                 setShowAddForm(!showAddForm);
               }}
-              className="flex items-center gap-1.5 px-3.5 py-2 bg-emerald-700 hover:bg-emerald-800 text-white font-semibold text-xs rounded-xl transition-colors shadow-sm"
+              className="flex items-center gap-1.5 px-3.5 py-2 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-xs rounded-xl transition-colors shadow-xs"
             >
               <Plus className="w-4 h-4" />
               Tambah Jadwal
@@ -293,9 +293,9 @@ export const JadwalPelajaranView: React.FC = () => {
 
             <button
               onClick={handleExportExcel}
-              className="flex items-center gap-1.5 px-3 py-2 bg-teal-50 hover:bg-teal-100 text-teal-800 border border-teal-200 font-semibold text-xs rounded-xl transition-colors"
+              className="flex items-center gap-1.5 px-3 py-2 bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-200 font-semibold text-xs rounded-xl transition-colors"
             >
-              <FileSpreadsheet className="w-4 h-4 text-teal-600" />
+              <FileSpreadsheet className="w-4 h-4 text-sky-600" />
               Excel
             </button>
 
@@ -390,8 +390,8 @@ export const JadwalPelajaranView: React.FC = () => {
             </div>
 
             {isCurrentLain && (
-              <div className="p-3 bg-amber-50 border border-amber-200 rounded-xl space-y-1">
-                <label className="block text-xs font-bold text-amber-900">
+              <div className="p-3 bg-sky-50 border border-sky-200 rounded-xl space-y-1">
+                <label className="block text-xs font-bold text-sky-900">
                   Nama Kegiatan Khusus / Manual <span className="text-rose-500">*</span>
                 </label>
                 <input
@@ -400,11 +400,11 @@ export const JadwalPelajaranView: React.FC = () => {
                   value={formData.activityName || ''}
                   onChange={handleInputChange}
                   placeholder="misal: Pembiasaan Sholat Dhuha / Upacara Bendera / Istirahat"
-                  className="w-full px-3 py-1.5 text-xs border border-amber-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-amber-500 font-medium text-slate-800"
+                  className="w-full px-3 py-1.5 text-xs border border-sky-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-indigo-600 font-medium text-slate-800"
                   autoFocus
                   required
                 />
-                <p className="text-[10px] text-amber-700 font-medium">
+                <p className="text-[10px] text-sky-700 font-medium">
                   Form ini otomatis aktif untuk mengisi nama kegiatan non-mapel.
                 </p>
               </div>
@@ -423,7 +423,7 @@ export const JadwalPelajaranView: React.FC = () => {
               </button>
               <button
                 type="submit"
-                className="px-4 py-1.5 bg-indigo-800 hover:bg-indigo-900 text-white font-semibold text-xs rounded-lg shadow-sm"
+                className="px-4 py-1.5 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-xs rounded-lg shadow-xs"
               >
                 {editingId ? 'Simpan Perubahan' : 'Simpan Jadwal'}
               </button>
@@ -441,7 +441,7 @@ export const JadwalPelajaranView: React.FC = () => {
             <div key={dayName} className="bg-white rounded-2xl border border-slate-200 p-4 shadow-xs">
               <div className="flex items-center justify-between pb-2 mb-3 border-b border-slate-100">
                 <h3 className="font-extrabold text-slate-800 text-sm">{dayName}</h3>
-                <span className="px-2 py-0.5 bg-slate-100 text-slate-700 rounded text-[11px] font-semibold">
+                <span className="px-2 py-0.5 bg-slate-100 text-slate-700 rounded text-[11px] font-semibold tabular-nums">
                   {dayItems.length} Jam
                 </span>
               </div>
@@ -456,7 +456,7 @@ export const JadwalPelajaranView: React.FC = () => {
                         className="p-3 bg-slate-50 border border-slate-100 rounded-xl flex items-center justify-between text-xs"
                       >
                         <div>
-                          <p className="font-mono text-[10px] text-indigo-700 font-bold bg-indigo-50 px-1.5 py-0.5 rounded w-fit mb-1">
+                          <p className="font-mono tabular-nums text-[10px] text-indigo-700 font-bold bg-indigo-50 px-1.5 py-0.5 rounded w-fit mb-1">
                             {item.timeSlot}
                           </p>
                           <p className="font-bold text-slate-800">

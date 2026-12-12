@@ -531,17 +531,14 @@ export const SyahriyahJQView: React.FC = () => {
       <div className="bg-white rounded-3xl border border-slate-200/80 p-6 shadow-xs space-y-4">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-slate-100">
           <div className="flex items-center gap-3.5">
-            <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-amber-600 to-yellow-500 text-white flex items-center justify-center font-bold shadow-md shadow-amber-600/20">
+            <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-indigo-600 to-sky-600 text-white flex items-center justify-center font-bold shadow-md shadow-indigo-600/20">
               <Coins className="w-6 h-6" />
             </div>
             <div>
               <div className="flex items-center gap-2">
                 <h2 className="text-xl font-black text-slate-800 tracking-tight">Iuran Syahriyah JQ</h2>
-                <span className="px-2.5 py-0.5 bg-amber-100 text-amber-900 text-[11px] font-black rounded-full uppercase tracking-wider">
-                  {currentClass}
-                </span>
-                <span className="px-2.5 py-0.5 bg-sky-100 text-sky-800 text-[11px] font-bold rounded-full">
-                  11 Bulan Aktif (Juli Libur)
+                <span className="text-xs font-bold text-indigo-700">
+                  · {currentClass} · 11 Bulan Aktif
                 </span>
               </div>
               <p className="text-xs text-slate-500 mt-0.5">
@@ -564,9 +561,9 @@ export const SyahriyahJQView: React.FC = () => {
 
             <button
               onClick={handleExportExcel}
-              className="flex items-center gap-1.5 px-3.5 py-2 bg-teal-50 hover:bg-teal-100 text-teal-800 border border-teal-200/80 font-bold text-xs rounded-xl transition-colors cursor-pointer"
+              className="flex items-center gap-1.5 px-3.5 py-2 bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-200/80 font-bold text-xs rounded-xl transition-colors cursor-pointer"
             >
-              <FileSpreadsheet className="w-4 h-4 text-teal-600" />
+              <FileSpreadsheet className="w-4 h-4 text-sky-600" />
               Excel
             </button>
 
@@ -592,7 +589,7 @@ export const SyahriyahJQView: React.FC = () => {
                   step={1000}
                   value={nominalSetting}
                   onChange={(e) => setNominalSetting(parseInt(e.target.value, 10) || 0)}
-                  className="w-24 px-2 py-1 bg-white border border-slate-300 rounded-lg font-bold text-slate-800 text-xs focus:ring-1 focus:ring-amber-500"
+                  className="w-24 px-2 py-1 bg-white border border-slate-300 rounded-lg font-bold tabular-nums text-slate-800 text-xs focus:ring-1 focus:ring-indigo-600 focus:outline-none"
                 />
               </div>
               <button
@@ -609,7 +606,7 @@ export const SyahriyahJQView: React.FC = () => {
                 type="date"
                 value={defaultPaymentDate}
                 onChange={(e) => setDefaultPaymentDate(e.target.value)}
-                className="px-2 py-1 bg-white border border-slate-300 rounded-lg font-semibold text-slate-800 text-xs"
+                className="px-2 py-1 bg-white border border-slate-300 rounded-lg font-semibold text-slate-800 text-xs focus:ring-1 focus:ring-indigo-600 focus:outline-none"
               />
               <span className="text-[10px] text-slate-400">(Digunakan saat klik lunas)</span>
             </div>
@@ -635,7 +632,7 @@ export const SyahriyahJQView: React.FC = () => {
           onClick={() => setActiveTab('loket')}
           className={`px-4 py-2.5 text-xs font-bold border-b-2 transition-colors cursor-pointer flex items-center gap-2 ${
             activeTab === 'loket'
-              ? 'border-amber-600 text-amber-800 bg-amber-50/50 rounded-t-xl'
+              ? 'border-indigo-600 text-indigo-700 bg-indigo-50/50 rounded-t-xl'
               : 'border-transparent text-slate-500 hover:text-slate-800'
           }`}
         >
@@ -647,7 +644,7 @@ export const SyahriyahJQView: React.FC = () => {
           onClick={() => setActiveTab('matriks')}
           className={`px-4 py-2.5 text-xs font-bold border-b-2 transition-colors cursor-pointer flex items-center gap-2 ${
             activeTab === 'matriks'
-              ? 'border-amber-600 text-amber-800 bg-amber-50/50 rounded-t-xl'
+              ? 'border-indigo-600 text-indigo-700 bg-indigo-50/50 rounded-t-xl'
               : 'border-transparent text-slate-500 hover:text-slate-800'
           }`}
         >
@@ -659,7 +656,7 @@ export const SyahriyahJQView: React.FC = () => {
           onClick={() => setActiveTab('rekap')}
           className={`px-4 py-2.5 text-xs font-bold border-b-2 transition-colors cursor-pointer flex items-center gap-2 ${
             activeTab === 'rekap'
-              ? 'border-amber-600 text-amber-800 bg-amber-50/50 rounded-t-xl'
+              ? 'border-indigo-600 text-indigo-700 bg-indigo-50/50 rounded-t-xl'
               : 'border-transparent text-slate-500 hover:text-slate-800'
           }`}
         >
@@ -675,7 +672,7 @@ export const SyahriyahJQView: React.FC = () => {
           <div className="lg:col-span-4 bg-white rounded-2xl border border-slate-200 p-4 shadow-xs space-y-4">
             <div className="flex items-center justify-between pb-3 border-b border-slate-100">
               <h3 className="font-bold text-slate-800 text-xs flex items-center gap-1.5">
-                <UserCheck className="w-4 h-4 text-amber-600" />
+                <UserCheck className="w-4 h-4 text-indigo-600" />
                 Pilih Siswa ({myStudents.length})
               </h3>
             </div>
@@ -688,7 +685,7 @@ export const SyahriyahJQView: React.FC = () => {
                 placeholder="Cari nama siswa / NISN..."
                 value={searchStudent}
                 onChange={(e) => setSearchStudent(e.target.value)}
-                className="w-full pl-8 pr-3 py-1.5 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:outline-none focus:bg-white focus:ring-1 focus:ring-amber-500"
+                className="w-full pl-8 pr-3 py-1.5 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:outline-none focus:bg-white focus:ring-1 focus:ring-indigo-600"
               />
             </div>
 
@@ -708,7 +705,7 @@ export const SyahriyahJQView: React.FC = () => {
                     }}
                     className={`w-full p-2.5 rounded-xl text-left transition-all flex items-center justify-between gap-2 cursor-pointer border ${
                       isSelected
-                        ? 'bg-amber-500 text-white font-bold border-amber-600 shadow-xs'
+                        ? 'bg-indigo-600 text-white font-bold border-indigo-700 shadow-xs'
                         : 'bg-white hover:bg-slate-50 text-slate-800 border-slate-200/70'
                     }`}
                   >
@@ -716,24 +713,24 @@ export const SyahriyahJQView: React.FC = () => {
                       <div className="flex items-center gap-1.5">
                         <span className="truncate text-xs font-bold">{st.name}</span>
                         {!isMember && (
-                          <span className={`text-[9px] px-1 rounded ${isSelected ? 'bg-amber-600 text-white' : 'bg-slate-200 text-slate-600'}`}>
+                          <span className={`text-[9px] px-1 rounded ${isSelected ? 'bg-indigo-700 text-white' : 'bg-slate-200 text-slate-600'}`}>
                             Bukan JQ
                           </span>
                         )}
                       </div>
-                      <span className={`text-[10px] block ${isSelected ? 'text-amber-100' : 'text-slate-400'}`}>
+                      <span className={`text-[10px] block font-mono tabular-nums ${isSelected ? 'text-indigo-100' : 'text-slate-400'}`}>
                         NISN: {st.nisn}
                       </span>
                     </div>
 
                     <div className="text-right shrink-0">
-                      <span className={`text-[11px] font-extrabold px-2 py-0.5 rounded-md ${
+                      <span className={`text-[11px] font-extrabold px-2 py-0.5 rounded-md tabular-nums ${
                         isSelected
-                          ? 'bg-amber-700 text-white'
+                          ? 'bg-indigo-800 text-white'
                           : stStats.countPaid === 11
                           ? 'bg-emerald-100 text-emerald-800'
                           : stStats.countPaid > 0
-                          ? 'bg-amber-100 text-amber-800'
+                          ? 'bg-sky-100 text-sky-800'
                           : 'bg-slate-200 text-slate-600'
                       }`}>
                         {stStats.countPaid}/11 Bln
@@ -755,7 +752,7 @@ export const SyahriyahJQView: React.FC = () => {
                     <div>
                       <div className="flex items-center gap-2">
                         <h3 className="text-base font-extrabold text-slate-800">{selectedStudent.name}</h3>
-                        <span className="px-2 py-0.5 bg-slate-100 text-slate-700 text-xs font-mono font-bold rounded-lg">
+                        <span className="px-2 py-0.5 bg-slate-100 text-slate-700 text-xs font-mono font-bold rounded-lg tabular-nums">
                           NISN: {selectedStudent.nisn}
                         </span>
                       </div>
@@ -811,9 +808,9 @@ export const SyahriyahJQView: React.FC = () => {
                             nisn: selectedStudent.nisn,
                           })
                         }
-                        className="px-3 py-1.5 bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-300 rounded-xl font-bold text-xs flex items-center gap-1.5 transition-colors cursor-pointer"
+                        className="px-3 py-1.5 bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 rounded-xl font-bold text-xs flex items-center gap-1.5 transition-colors cursor-pointer"
                       >
-                        <Receipt className="w-3.5 h-3.5 text-amber-700" />
+                        <Receipt className="w-3.5 h-3.5 text-indigo-700" />
                         Cetak Kartu Saku
                       </button>
                     </div>
@@ -827,19 +824,19 @@ export const SyahriyahJQView: React.FC = () => {
                       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
                         <div className="p-3 bg-slate-50 rounded-xl border border-slate-200">
                           <span className="text-[10px] text-slate-500 block font-semibold">Status Pelunasan</span>
-                          <span className="text-sm font-extrabold text-slate-800">
+                          <span className="text-sm font-extrabold text-slate-800 tabular-nums">
                             {stStats.countPaid} / 11 Bulan Aktif Lunas
                           </span>
                         </div>
                         <div className="p-3 bg-emerald-50 rounded-xl border border-emerald-200">
                           <span className="text-[10px] text-emerald-700 block font-semibold">Total Terbayar</span>
-                          <span className="text-sm font-black text-emerald-900">
+                          <span className="text-sm font-black text-emerald-900 tabular-nums">
                             Rp {stStats.totalPaid.toLocaleString('id-ID')}
                           </span>
                         </div>
                         <div className="p-3 bg-rose-50 rounded-xl border border-rose-200">
                           <span className="text-[10px] text-rose-700 block font-semibold">Sisa Kewajiban</span>
-                          <span className="text-sm font-black text-rose-900">
+                          <span className="text-sm font-black text-rose-900 tabular-nums">
                             {jqMembers[selectedStudent.id] !== false
                               ? stStats.countPaid === 11
                                 ? 'LUNAS (Rp 0)'
@@ -857,7 +854,7 @@ export const SyahriyahJQView: React.FC = () => {
                   <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3">
                     <div>
                       <h4 className="font-bold text-slate-800 text-xs flex items-center gap-1.5">
-                        <Calendar className="w-4 h-4 text-amber-600" />
+                        <Calendar className="w-4 h-4 text-indigo-600" />
                         Kartu Status Pembayaran (Tahun Ajaran {schoolProfile.tahunAjaran})
                       </h4>
                       <p className="text-[11px] text-slate-500">
@@ -867,13 +864,13 @@ export const SyahriyahJQView: React.FC = () => {
 
                     {/* Batch Action Bar if multiple selected */}
                     {selectedMonthsToPay.length > 0 && (
-                      <div className="flex items-center gap-2 bg-amber-50 border border-amber-300 px-3 py-1.5 rounded-xl">
-                        <span className="text-xs font-bold text-amber-900">
+                      <div className="flex items-center gap-2 bg-indigo-50 border border-indigo-200 px-3 py-1.5 rounded-xl">
+                        <span className="text-xs font-bold text-indigo-900 tabular-nums">
                           {selectedMonthsToPay.length} bln dipilih = Rp {(selectedMonthsToPay.length * nominalSetting).toLocaleString('id-ID')}
                         </span>
                         <button
                           onClick={handlePaySelectedMonths}
-                          className="px-3 py-1 bg-amber-600 hover:bg-amber-700 text-white font-extrabold text-xs rounded-lg shadow-xs transition-colors cursor-pointer"
+                          className="px-3 py-1 bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-xs rounded-lg shadow-xs transition-colors cursor-pointer"
                         >
                           Bayar Sekaligus
                         </button>
@@ -925,7 +922,7 @@ export const SyahriyahJQView: React.FC = () => {
                             isPaid
                               ? 'bg-emerald-50/80 border-emerald-300 shadow-xs'
                               : isMultiSelected
-                              ? 'bg-amber-50 border-amber-400 ring-2 ring-amber-400'
+                              ? 'bg-indigo-50 border-indigo-400 ring-2 ring-indigo-400'
                               : 'bg-slate-50/80 border-slate-200 hover:border-slate-300'
                           }`}
                         >
@@ -940,11 +937,11 @@ export const SyahriyahJQView: React.FC = () => {
                                   setSelectedMonthsToPay([...selectedMonthsToPay, m.index]);
                                 }
                               }}
-                              className="absolute top-2 right-2 p-1 text-slate-400 hover:text-amber-600 cursor-pointer"
+                              className="absolute top-2 right-2 p-1 text-slate-400 hover:text-indigo-600 cursor-pointer"
                               title="Pilih untuk bayar sekaligus"
                             >
                               {isMultiSelected ? (
-                                <CheckSquare className="w-4 h-4 text-amber-600" />
+                                <CheckSquare className="w-4 h-4 text-indigo-600" />
                               ) : (
                                 <Square className="w-4 h-4 text-slate-300 group-hover:text-slate-500" />
                               )}
@@ -953,7 +950,7 @@ export const SyahriyahJQView: React.FC = () => {
 
                           <div>
                             <div className="flex items-center gap-1.5">
-                              <span className="text-[10px] font-extrabold text-slate-400">
+                              <span className="text-[10px] font-extrabold text-slate-400 tabular-nums">
                                 Bln {m.order}
                               </span>
                               <h5 className="font-extrabold text-slate-900 text-sm">{m.name}</h5>
@@ -966,7 +963,7 @@ export const SyahriyahJQView: React.FC = () => {
                                     <Check className="w-3 h-3" />
                                     LUNAS
                                   </div>
-                                  <div className="text-[10px] text-emerald-700 font-medium">
+                                  <div className="text-[10px] text-emerald-700 font-medium tabular-nums">
                                     Tgl: {rec.paymentDate?.split('-').reverse().join('/')}
                                   </div>
                                 </div>
@@ -975,7 +972,7 @@ export const SyahriyahJQView: React.FC = () => {
                                   <span className="inline-block px-2 py-0.5 rounded-full bg-slate-200 text-slate-600 text-[10px] font-bold">
                                     Belum Lunas
                                   </span>
-                                  <div className="text-[10px] text-slate-400">
+                                  <div className="text-[10px] text-slate-400 tabular-nums">
                                     Rp {nominalSetting.toLocaleString('id-ID')}
                                   </div>
                                 </div>
@@ -1048,7 +1045,7 @@ export const SyahriyahJQView: React.FC = () => {
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3">
             <div>
               <h3 className="font-bold text-slate-800 text-sm flex items-center gap-2">
-                <LayoutGrid className="w-4 h-4 text-amber-600" />
+                <LayoutGrid className="w-4 h-4 text-indigo-600" />
                 Matriks Rekapitulasi Syahriyah JQ Kelas ({currentClass})
               </h3>
               <p className="text-xs text-slate-500 mt-0.5">
@@ -1081,7 +1078,7 @@ export const SyahriyahJQView: React.FC = () => {
                   <th className="p-2.5 min-w-[160px]" rowSpan={2}>Nama Lengkap Siswa</th>
                   <th className="p-2.5 w-20 text-center" rowSpan={2}>Status</th>
                   <th
-                    className="p-2 text-center bg-amber-100/70 text-amber-950 font-extrabold border-b border-slate-200 uppercase tracking-wider"
+                    className="p-2 text-center bg-indigo-100/70 text-indigo-950 font-extrabold border-b border-slate-200 uppercase tracking-wider"
                     colSpan={12}
                   >
                     11 BULAN AKTIF (JULI LIBUR / BEBAS SYAHRIYAH)
@@ -1105,7 +1102,7 @@ export const SyahriyahJQView: React.FC = () => {
                         ) : (
                           <button
                             onClick={() => handleBulkPayMonth(m.index, m.name)}
-                            className="text-[9px] text-amber-700 hover:text-amber-900 font-bold underline cursor-pointer"
+                            className="text-[9px] text-indigo-700 hover:text-indigo-900 font-bold underline cursor-pointer"
                             title={`Tandai semua anggota JQ lunas bulan ${m.name}`}
                           >
                             Semua
@@ -1124,19 +1121,19 @@ export const SyahriyahJQView: React.FC = () => {
                   return (
                     <tr
                       key={st.id}
-                      className={`hover:bg-amber-50/40 transition-colors ${
+                      className={`hover:bg-indigo-50/40 transition-colors ${
                         !isMember ? 'bg-slate-50/50 opacity-60' : ''
                       }`}
                     >
-                      <td className="p-2.5 text-center text-slate-500 font-medium">{idx + 1}</td>
-                      <td className="p-2.5 font-mono text-slate-600 text-[11px]">{st.nisn}</td>
+                      <td className="p-2.5 text-center text-slate-500 font-medium tabular-nums">{idx + 1}</td>
+                      <td className="p-2.5 font-mono text-slate-600 text-[11px] tabular-nums">{st.nisn}</td>
                       <td className="p-2.5 font-bold text-slate-800">
                         <button
                           onClick={() => {
                             setSelectedStudentId(st.id);
                             setActiveTab('loket');
                           }}
-                          className="hover:text-amber-700 hover:underline text-left cursor-pointer"
+                          className="hover:text-indigo-700 hover:underline text-left cursor-pointer"
                           title="Buka di Mode Loket Siswa"
                         >
                           {st.name}
@@ -1205,7 +1202,7 @@ export const SyahriyahJQView: React.FC = () => {
                               className={`w-7 h-7 rounded-lg font-black text-xs transition-all inline-flex flex-col items-center justify-center cursor-pointer shadow-2xs ${
                                 isPaid
                                   ? 'bg-emerald-500 hover:bg-emerald-600 text-white scale-100'
-                                  : 'bg-slate-100 hover:bg-amber-100 text-slate-400 hover:text-amber-800 border border-slate-200'
+                                  : 'bg-slate-100 hover:bg-indigo-100 text-slate-400 hover:text-indigo-800 border border-slate-200'
                               }`}
                               title={
                                 isPaid
@@ -1220,10 +1217,10 @@ export const SyahriyahJQView: React.FC = () => {
                       })}
 
                       {/* Summary Columns: Lunas dari 11 Bulan Aktif */}
-                      <td className="p-2.5 text-right font-bold text-slate-700">
+                      <td className="p-2.5 text-right font-bold text-slate-700 tabular-nums">
                         {isMember ? `${paidMonthsCount}/11` : '0/0'}
                       </td>
-                      <td className="p-2.5 text-right font-black text-emerald-800 bg-emerald-50/40">
+                      <td className="p-2.5 text-right font-black text-emerald-800 bg-emerald-50/40 tabular-nums">
                         Rp {(paidMonthsCount * nominalSetting).toLocaleString('id-ID')}
                       </td>
                       <td className="p-2.5 text-center">
@@ -1250,7 +1247,7 @@ export const SyahriyahJQView: React.FC = () => {
           <div className="border-b border-slate-100 pb-4 flex flex-wrap items-center justify-between gap-4">
             <div>
               <h3 className="text-base font-bold text-slate-800 flex items-center gap-2">
-                <FileText className="w-5 h-5 text-amber-600" />
+                <FileText className="w-5 h-5 text-indigo-600" />
                 Laporan & Berita Acara Penyerahan Kas ke Pembina JQ
               </h3>
               <p className="text-xs text-slate-500 mt-1">
@@ -1261,7 +1258,7 @@ export const SyahriyahJQView: React.FC = () => {
             <div className="flex items-center gap-2">
               <button
                 onClick={handleExportPdf}
-                className="px-4 py-2 bg-amber-700 hover:bg-amber-800 text-white font-bold text-xs rounded-xl shadow-xs transition-colors flex items-center gap-2 cursor-pointer"
+                className="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs rounded-xl shadow-xs transition-colors flex items-center gap-2 cursor-pointer"
               >
                 <Printer className="w-4 h-4" />
                 Cetak Lembar Rekap Penyerahan Kas
@@ -1313,13 +1310,13 @@ export const SyahriyahJQView: React.FC = () => {
                     isFull
                       ? 'bg-emerald-50/60 border-emerald-300'
                       : paidInMonth.length > 0
-                      ? 'bg-amber-50/40 border-amber-200'
+                      ? 'bg-sky-50/40 border-sky-200'
                       : 'bg-slate-50 border-slate-200'
                   }`}
                 >
                   <div className="flex items-center justify-between">
                     <span className="font-extrabold text-sm text-slate-900">Bulan {m.name}</span>
-                    <span className={`px-2 py-0.5 rounded-full text-[10px] font-extrabold ${
+                    <span className={`px-2 py-0.5 rounded-full text-[10px] font-extrabold tabular-nums ${
                       isFull ? 'bg-emerald-200 text-emerald-900' : 'bg-slate-200 text-slate-700'
                     }`}>
                       {paidInMonth.length} / {activeJqStudents.length} Siswa
@@ -1328,7 +1325,7 @@ export const SyahriyahJQView: React.FC = () => {
 
                   <div className="flex items-baseline justify-between pt-1">
                     <span className="text-xs text-slate-500">Total Terkumpul:</span>
-                    <span className="text-sm font-black text-emerald-800">
+                    <span className="text-sm font-black text-emerald-800 tabular-nums">
                       Rp {totalUangBulan.toLocaleString('id-ID')}
                     </span>
                   </div>
@@ -1338,15 +1335,15 @@ export const SyahriyahJQView: React.FC = () => {
           </div>
 
           {/* Summary Box */}
-          <div className="p-5 bg-slate-900 text-white rounded-2xl border border-slate-800 flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div className="p-5 bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 text-white rounded-2xl border border-slate-800 flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div className="space-y-1">
-              <span className="text-xs text-amber-300 font-bold uppercase tracking-wider block">
+              <span className="text-xs text-sky-300 font-bold uppercase tracking-wider block">
                 Total Kas Syahriyah Terkumpul Kelas {currentClass}
               </span>
-              <div className="text-2xl font-black text-white">
+              <div className="text-2xl font-black text-white tabular-nums">
                 Rp {stats.totalSetoranTerkumpul.toLocaleString('id-ID')}
               </div>
-              <p className="text-xs text-slate-400">
+              <p className="text-xs text-slate-300 tabular-nums">
                 Dari {stats.totalBulanLunas} transaksi pembayaran bulan oleh {stats.totalActiveJq} siswa anggota JQ (11 bulan aktif).
               </p>
             </div>
@@ -1354,7 +1351,7 @@ export const SyahriyahJQView: React.FC = () => {
             <div className="flex items-center gap-3">
               <button
                 onClick={handleExportPdf}
-                className="px-4 py-2.5 bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs rounded-xl shadow-md transition-all flex items-center gap-2 cursor-pointer"
+                className="px-4 py-2.5 bg-indigo-500 hover:bg-indigo-400 text-white font-black text-xs rounded-xl shadow-md transition-all flex items-center gap-2 cursor-pointer"
               >
                 <Download className="w-4 h-4" />
                 Unduh PDF Laporan Resmi
@@ -1466,7 +1463,7 @@ export const SyahriyahJQView: React.FC = () => {
                 Siswa: <strong className="text-slate-800">{editingPayment.studentName}</strong>
               </div>
               <div className="text-slate-500">
-                Bulan: <strong className="text-amber-700">{editingPayment.monthName}</strong> (Tarif: Rp {nominalSetting.toLocaleString('id-ID')})
+                Bulan: <strong className="text-indigo-700">{editingPayment.monthName}</strong> (Tarif: <span className="tabular-nums">Rp {nominalSetting.toLocaleString('id-ID')}</span>)
               </div>
 
               <div className="pt-2">
@@ -1477,7 +1474,7 @@ export const SyahriyahJQView: React.FC = () => {
                   onChange={(e) =>
                     setEditingPayment({ ...editingPayment, currentDate: e.target.value })
                   }
-                  className="w-full px-3 py-2 border border-slate-300 rounded-xl text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-amber-500"
+                  className="w-full px-3 py-2 border border-slate-300 rounded-xl text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-indigo-600"
                 />
               </div>
             </div>
@@ -1497,7 +1494,7 @@ export const SyahriyahJQView: React.FC = () => {
                     editingPayment.currentDate
                   )
                 }
-                className="px-4 py-1.5 bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs rounded-xl shadow-xs transition-colors cursor-pointer"
+                className="px-4 py-1.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs rounded-xl shadow-xs transition-colors cursor-pointer"
               >
                 Simpan Tanggal
               </button>
@@ -1512,7 +1509,7 @@ export const SyahriyahJQView: React.FC = () => {
           <div className="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-slate-200 space-y-4 animate-in fade-in zoom-in-95">
             <div className="flex items-center justify-between pb-3 border-b border-slate-100">
               <h4 className="font-bold text-slate-800 text-sm flex items-center gap-2">
-                <Receipt className="w-4 h-4 text-amber-600" />
+                <Receipt className="w-4 h-4 text-indigo-600" />
                 Kartu Kontrol Iuran Syahriyah JQ Siswa
               </h4>
               <button
@@ -1524,15 +1521,15 @@ export const SyahriyahJQView: React.FC = () => {
             </div>
 
             {/* Printable Area Preview */}
-            <div id="print-syahriyah-card" className="p-5 border-2 border-dashed border-amber-300 rounded-2xl bg-amber-50/30 space-y-4 text-xs">
-              <div className="text-center border-b border-amber-200 pb-3">
+            <div id="print-syahriyah-card" className="p-5 border-2 border-dashed border-indigo-300 rounded-2xl bg-indigo-50/30 space-y-4 text-xs">
+              <div className="text-center border-b border-indigo-200 pb-3">
                 <h5 className="font-black text-slate-900 uppercase text-sm tracking-wide">
                   KARTU IURAN SYAHRIYAH JQ
                 </h5>
                 <p className="text-[11px] text-slate-600">
                   {schoolProfile.namaMadrasah} • Tahun Ajaran {schoolProfile.tahunAjaran}
                 </p>
-                <p className="text-[10px] text-amber-800 font-semibold mt-0.5">
+                <p className="text-[10px] text-indigo-800 font-semibold mt-0.5">
                   (11 Bulan Aktif • Bulan Juli Bebas Syahriyah)
                 </p>
               </div>
@@ -1544,7 +1541,7 @@ export const SyahriyahJQView: React.FC = () => {
                 </div>
                 <div>
                   <span className="text-slate-500">NISN / Kelas:</span>
-                  <p className="font-bold text-slate-800">{studentCardToPrint.nisn} / {currentClass}</p>
+                  <p className="font-bold text-slate-800 font-mono tabular-nums">{studentCardToPrint.nisn} / {currentClass}</p>
                 </div>
               </div>
 
@@ -1576,7 +1573,7 @@ export const SyahriyahJQView: React.FC = () => {
                     >
                       <span className="font-bold text-[10px] block text-slate-700">{m.name}</span>
                       {isPaid ? (
-                        <span className="text-[9px] font-black text-emerald-700 block">
+                        <span className="text-[9px] font-black text-emerald-700 block tabular-nums">
                           ✓ {rec.paymentDate?.split('-').reverse().slice(0, 2).join('/')}
                         </span>
                       ) : (
@@ -1587,7 +1584,7 @@ export const SyahriyahJQView: React.FC = () => {
                 })}
               </div>
 
-              <div className="text-[10px] text-slate-500 text-center pt-2 border-t border-amber-200">
+              <div className="text-[10px] text-slate-500 text-center pt-2 border-t border-indigo-200 tabular-nums">
                 Tarif: Rp {nominalSetting.toLocaleString('id-ID')} / bulan (11 Bulan) • Tanda tangan Wali Kelas: ____________
               </div>
             </div>
@@ -1603,7 +1600,7 @@ export const SyahriyahJQView: React.FC = () => {
                 onClick={() => {
                   window.print();
                 }}
-                className="px-4 py-2 bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs rounded-xl shadow-xs transition-colors cursor-pointer flex items-center gap-1.5"
+                className="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs rounded-xl shadow-xs transition-colors cursor-pointer flex items-center gap-1.5"
               >
                 <Printer className="w-4 h-4" />
                 Cetak Kartu Ini

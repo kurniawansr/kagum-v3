@@ -277,8 +277,8 @@ export const DansosInfaqView: React.FC = () => {
     <div className="space-y-6">
       {/* Toast Alert */}
       {toastMessage && (
-        <div className="fixed top-6 right-6 z-50 flex items-center gap-3 bg-amber-950 text-white px-5 py-3 rounded-2xl shadow-xl border border-amber-700 animate-in fade-in slide-in-from-top-4">
-          <CheckCircle2 className="w-5 h-5 text-amber-400 shrink-0" />
+        <div className="fixed top-6 right-6 z-50 flex items-center gap-3 bg-slate-900 text-white px-5 py-3 rounded-2xl shadow-xl border border-slate-700 animate-in fade-in slide-in-from-top-4">
+          <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0" />
           <span className="text-xs font-semibold">{toastMessage}</span>
         </div>
       )}
@@ -287,15 +287,13 @@ export const DansosInfaqView: React.FC = () => {
       <div className="bg-white rounded-3xl border border-slate-200/80 p-6 shadow-xs">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 border-b border-slate-100">
           <div className="flex items-center gap-3.5">
-            <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-amber-600 to-yellow-500 text-white flex items-center justify-center font-bold shadow-md shadow-amber-600/20">
+            <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-indigo-600 to-sky-600 text-white flex items-center justify-center font-bold shadow-md shadow-indigo-600/20">
               <HeartHandshake className="w-6 h-6" />
             </div>
             <div>
               <div className="flex items-center gap-2">
                 <h2 className="text-xl font-black text-slate-800 tracking-tight">Dana Sosial & Infaq Jum'at</h2>
-                <span className="px-2.5 py-0.5 bg-amber-100 text-amber-900 text-[11px] font-black rounded-full uppercase tracking-wider">
-                  {currentClass}
-                </span>
+                <span className="text-xs font-bold text-indigo-700">· {currentClass}</span>
               </div>
               <p className="text-xs text-slate-500 mt-0.5">
                 Pengelolaan infaq mingguan siswa, catatan santunan sosial kelas, dan arus kas sosial transparan.
@@ -317,9 +315,9 @@ export const DansosInfaqView: React.FC = () => {
 
             <button
               onClick={handleExportExcel}
-              className="flex items-center gap-1.5 px-3.5 py-2 bg-teal-50 hover:bg-teal-100 text-teal-800 border border-teal-200/80 font-bold text-xs rounded-xl transition-colors cursor-pointer"
+              className="flex items-center gap-1.5 px-3.5 py-2 bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-200/80 font-bold text-xs rounded-xl transition-colors cursor-pointer"
             >
-              <FileSpreadsheet className="w-4 h-4 text-teal-600" />
+              <FileSpreadsheet className="w-4 h-4 text-sky-600" />
               Excel
             </button>
 
@@ -340,7 +338,7 @@ export const DansosInfaqView: React.FC = () => {
             <select
               value={selectedMonth}
               onChange={(e) => setSelectedMonth(parseInt(e.target.value, 10))}
-              className="px-3.5 py-1.5 bg-slate-50 border border-slate-300 rounded-xl font-extrabold text-xs text-slate-800 focus:outline-amber-600 focus:bg-white cursor-pointer"
+              className="px-3.5 py-1.5 bg-slate-50 border border-slate-300 rounded-xl font-extrabold text-xs text-slate-800 focus:outline-indigo-600 focus:bg-white cursor-pointer"
             >
               {INDONESIAN_MONTH_NAMES.map((m, idx) => (
                 <option key={idx} value={idx}>
@@ -349,29 +347,24 @@ export const DansosInfaqView: React.FC = () => {
               ))}
             </select>
           </div>
-
-          <div className="text-[11px] font-bold text-emerald-700 flex items-center gap-1.5">
-            <CheckCircle2 className="w-4 h-4" />
-            <span>Tersimpan otomatis secara real-time ke database</span>
-          </div>
         </div>
       </div>
 
       {/* DASHBOARD METRIK KAS SOSIAL */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {/* Card 1: Total Infaq Terkumpul */}
-        <div className="bg-gradient-to-br from-amber-50 to-yellow-50/50 rounded-3xl border border-amber-200/80 p-5 shadow-xs">
+        <div className="bg-gradient-to-br from-indigo-50 to-sky-50/60 rounded-3xl border border-indigo-200/80 p-5 shadow-xs">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-bold text-amber-900 uppercase tracking-wider">Total Infaq Bulan Ini</span>
-            <div className="w-8 h-8 rounded-xl bg-amber-600/10 text-amber-700 flex items-center justify-center">
+            <span className="text-xs font-bold text-indigo-900 uppercase tracking-wider">Total Infaq Bulan Ini</span>
+            <div className="w-8 h-8 rounded-xl bg-indigo-600/10 text-indigo-700 flex items-center justify-center">
               <ArrowDownRight className="w-4 h-4" />
             </div>
           </div>
           <div className="mt-2">
-            <div className="text-2xl font-black text-amber-950">
+            <div className="text-2xl font-black text-indigo-950 tabular-nums">
               Rp {metrics.monthTotal.toLocaleString('id-ID')}
             </div>
-            <p className="text-xs text-amber-800 mt-1 font-semibold">
+            <p className="text-xs text-indigo-800 mt-1 font-semibold tabular-nums">
               {fridayDates.length} hari Jum'at di bulan {INDONESIAN_MONTH_NAMES[selectedMonth]}
             </p>
           </div>
@@ -381,15 +374,15 @@ export const DansosInfaqView: React.FC = () => {
         <div className="bg-white rounded-3xl border border-slate-200 p-5 shadow-xs">
           <div className="flex items-center justify-between">
             <span className="text-xs font-bold text-slate-500 uppercase tracking-wider">Rata-rata Mingguan</span>
-            <div className="w-8 h-8 rounded-xl bg-teal-50 text-teal-700 flex items-center justify-center">
+            <div className="w-8 h-8 rounded-xl bg-sky-50 text-sky-700 flex items-center justify-center">
               <TrendingUp className="w-4 h-4" />
             </div>
           </div>
           <div className="mt-2">
-            <div className="text-2xl font-black text-slate-800">
+            <div className="text-2xl font-black text-slate-800 tabular-nums">
               Rp {metrics.averagePerFriday.toLocaleString('id-ID')}
             </div>
-            <p className="text-xs text-slate-500 mt-1 font-medium">
+            <p className="text-xs text-slate-500 mt-1 font-medium tabular-nums">
               Rerata per Jum'at ({myStudents.length} siswa)
             </p>
           </div>
@@ -404,10 +397,10 @@ export const DansosInfaqView: React.FC = () => {
             </div>
           </div>
           <div className="mt-2">
-            <div className="text-2xl font-black text-rose-900">
+            <div className="text-2xl font-black text-rose-900 tabular-nums">
               Rp {metrics.totalExpenses.toLocaleString('id-ID')}
             </div>
-            <p className="text-xs text-slate-500 mt-1 font-medium">
+            <p className="text-xs text-slate-500 mt-1 font-medium tabular-nums">
               {myDansosExpenses.length} santunan sosial kelas
             </p>
           </div>
@@ -422,7 +415,7 @@ export const DansosInfaqView: React.FC = () => {
             </div>
           </div>
           <div className="mt-2">
-            <div className={`text-2xl font-black ${metrics.balance >= 0 ? 'text-teal-800' : 'text-rose-600'}`}>
+            <div className={`text-2xl font-black tabular-nums ${metrics.balance >= 0 ? 'text-emerald-700' : 'text-rose-600'}`}>
               Rp {metrics.balance.toLocaleString('id-ID')}
             </div>
             <p className="text-xs text-slate-500 mt-1 font-medium">
@@ -439,7 +432,7 @@ export const DansosInfaqView: React.FC = () => {
             onClick={() => setActiveTab('infaq')}
             className={`flex items-center gap-2 px-5 py-3 border-b-2 font-black text-xs transition-all cursor-pointer ${
               activeTab === 'infaq'
-                ? 'border-amber-600 text-amber-900 bg-white rounded-t-2xl shadow-xs'
+                ? 'border-indigo-600 text-indigo-700 bg-white rounded-t-2xl shadow-xs'
                 : 'border-transparent text-slate-500 hover:text-slate-800'
             }`}
           >
@@ -451,7 +444,7 @@ export const DansosInfaqView: React.FC = () => {
             onClick={() => setActiveTab('santunan')}
             className={`flex items-center gap-2 px-5 py-3 border-b-2 font-black text-xs transition-all cursor-pointer ${
               activeTab === 'santunan'
-                ? 'border-amber-600 text-amber-900 bg-white rounded-t-2xl shadow-xs'
+                ? 'border-indigo-600 text-indigo-700 bg-white rounded-t-2xl shadow-xs'
                 : 'border-transparent text-slate-500 hover:text-slate-800'
             }`}
           >
@@ -463,11 +456,11 @@ export const DansosInfaqView: React.FC = () => {
             onClick={() => setActiveTab('rekap')}
             className={`flex items-center gap-2 px-5 py-3 border-b-2 font-black text-xs transition-all cursor-pointer ${
               activeTab === 'rekap'
-                ? 'border-amber-600 text-amber-900 bg-white rounded-t-2xl shadow-xs'
+                ? 'border-indigo-600 text-indigo-700 bg-white rounded-t-2xl shadow-xs'
                 : 'border-transparent text-slate-500 hover:text-slate-800'
             }`}
           >
-            <FileText className="w-4 h-4 text-teal-600" />
+            <FileText className="w-4 h-4 text-indigo-600" />
             Rekap Arus Kas Sosial
           </button>
         </div>
@@ -476,16 +469,16 @@ export const DansosInfaqView: React.FC = () => {
         {activeTab === 'infaq' && (
           <div className="p-5 space-y-4">
             {/* Toolbar Cepat Infaq */}
-            <div className="bg-amber-50/60 p-4 rounded-2xl border border-amber-200/70 flex flex-col md:flex-row md:items-center justify-between gap-3">
+            <div className="bg-indigo-50/60 p-4 rounded-2xl border border-indigo-200/70 flex flex-col md:flex-row md:items-center justify-between gap-3">
               <div className="flex items-center gap-2">
-                <div className="w-8 h-8 rounded-xl bg-amber-700 text-white flex items-center justify-center font-bold">
+                <div className="w-8 h-8 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-bold">
                   <Zap className="w-4 h-4" />
                 </div>
                 <div>
-                  <h4 className="text-xs font-black text-amber-950 uppercase tracking-wider">
+                  <h4 className="text-xs font-black text-slate-900 uppercase tracking-wider">
                     Preset Setoran Cepat
                   </h4>
-                  <p className="text-[11px] text-amber-800">
+                  <p className="text-[11px] text-slate-600">
                     Gunakan tombol 'Terapkan' pada header kolom hari Jum'at untuk mengisi seluruh siswa serentak
                   </p>
                 </div>
@@ -497,10 +490,10 @@ export const DansosInfaqView: React.FC = () => {
                   <button
                     key={nom}
                     onClick={() => setQuickNominal(nom)}
-                    className={`px-3 py-1 rounded-xl text-xs font-black transition-all cursor-pointer ${
+                    className={`px-3 py-1 rounded-xl text-xs font-black tabular-nums transition-all cursor-pointer ${
                       quickNominal === nom
-                        ? 'bg-amber-800 text-white shadow-xs'
-                        : 'bg-white border border-amber-300 text-amber-900 hover:bg-amber-100'
+                        ? 'bg-indigo-600 text-white shadow-xs'
+                        : 'bg-white border border-indigo-200 text-indigo-800 hover:bg-indigo-100'
                     }`}
                   >
                     Rp {nom.toLocaleString('id-ID')}
@@ -517,7 +510,7 @@ export const DansosInfaqView: React.FC = () => {
                 placeholder="Cari nama siswa..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-9 pr-3 py-1.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold text-slate-800 focus:outline-amber-600 focus:bg-white"
+                className="w-full pl-9 pr-3 py-1.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold text-slate-800 focus:outline-indigo-600 focus:bg-white"
               />
             </div>
 
@@ -530,21 +523,21 @@ export const DansosInfaqView: React.FC = () => {
                     <th className="p-3 w-28" rowSpan={2}>NISN</th>
                     <th className="p-3 min-w-[180px]" rowSpan={2}>Nama Lengkap Siswa</th>
                     <th
-                      className="p-2 text-center bg-amber-100/70 text-amber-950 font-black border-b border-amber-200"
+                      className="p-2 text-center bg-indigo-100/70 text-indigo-950 font-black border-b border-indigo-200"
                       colSpan={fridayDates.length}
                     >
                       Hari Jum'at ({INDONESIAN_MONTH_NAMES[selectedMonth]} {monthYear})
                     </th>
                     <th className="p-3 text-right w-32" rowSpan={2}>Total Infaq</th>
                   </tr>
-                  <tr className="bg-amber-50/50 text-amber-950 font-bold text-[11px] border-b border-slate-200">
+                  <tr className="bg-indigo-50/50 text-indigo-950 font-bold text-[11px] border-b border-slate-200">
                     {fridayDates.map((d) => (
-                      <th key={d} className="p-2 text-center border-l border-amber-200/80 min-w-[110px]">
-                        <div>Jum'at {d.split('-')[2]}</div>
+                      <th key={d} className="p-2 text-center border-l border-indigo-200/80 min-w-[110px]">
+                        <div className="tabular-nums">Jum'at {d.split('-')[2]}</div>
                         <div className="mt-1 flex items-center justify-center gap-1">
                           <button
                             onClick={() => handleApplyMassFriday(d, quickNominal)}
-                            className="px-2 py-0.5 bg-amber-700 hover:bg-amber-800 text-white rounded text-[10px] font-extrabold cursor-pointer transition-colors"
+                            className="px-2 py-0.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded text-[10px] font-extrabold cursor-pointer transition-colors"
                             title={`Terapkan Rp ${quickNominal.toLocaleString('id-ID')} ke semua`}
                           >
                             + Semua
@@ -573,9 +566,9 @@ export const DansosInfaqView: React.FC = () => {
                       let studentSum = 0;
 
                       return (
-                        <tr key={st.id} className="hover:bg-amber-50/30 transition-colors">
-                          <td className="p-3 text-center text-slate-400 font-bold">{idx + 1}</td>
-                          <td className="p-3 font-mono text-slate-500 text-[11px]">{st.nisn}</td>
+                        <tr key={st.id} className="hover:bg-indigo-50/30 transition-colors">
+                          <td className="p-3 text-center text-slate-400 font-bold tabular-nums">{idx + 1}</td>
+                          <td className="p-3 font-mono text-slate-500 text-[11px] tabular-nums">{st.nisn}</td>
                           <td className="p-3 font-bold text-slate-800">{st.name}</td>
                           {fridayDates.map((d) => {
                             const rec = dansosRecords.find((r) => r.studentId === st.id && r.date === d);
@@ -592,12 +585,12 @@ export const DansosInfaqView: React.FC = () => {
                                   onChange={(e) =>
                                     handleAmountChange(st.id, d, parseInt(e.target.value, 10) || 0)
                                   }
-                                  className="w-20 px-2 py-1 bg-white border border-slate-200 rounded-lg text-center font-bold text-slate-800 text-xs focus:outline-amber-600"
+                                  className="w-20 px-2 py-1 bg-white border border-slate-200 rounded-lg text-center font-bold tabular-nums text-slate-800 text-xs focus:outline-indigo-600"
                                 />
                               </td>
                             );
                           })}
-                          <td className="p-3 text-right font-black text-amber-950">
+                          <td className="p-3 text-right font-black text-indigo-950 tabular-nums">
                             Rp {studentSum.toLocaleString('id-ID')}
                           </td>
                         </tr>
@@ -606,16 +599,16 @@ export const DansosInfaqView: React.FC = () => {
                   )}
                 </tbody>
                 <tfoot>
-                  <tr className="bg-amber-100/60 font-black text-amber-950 border-t-2 border-amber-300">
+                  <tr className="bg-indigo-100/60 font-black text-indigo-950 border-t-2 border-indigo-300">
                     <td colSpan={3} className="p-3 text-right uppercase tracking-wider text-[11px]">
                       Total Infaq Terkumpul:
                     </td>
                     {fridayDates.map((d) => (
-                      <td key={d} className="p-3 text-center border-l border-amber-200 font-black text-amber-900">
+                      <td key={d} className="p-3 text-center border-l border-indigo-200 font-black text-indigo-900 tabular-nums">
                         Rp {(metrics.fridayTotals[d] || 0).toLocaleString('id-ID')}
                       </td>
                     ))}
-                    <td className="p-3 text-right text-sm font-black text-amber-950">
+                    <td className="p-3 text-right text-sm font-black text-indigo-950 tabular-nums">
                       Rp {metrics.monthTotal.toLocaleString('id-ID')}
                     </td>
                   </tr>
@@ -672,14 +665,14 @@ export const DansosInfaqView: React.FC = () => {
                   ) : (
                     myDansosExpenses.map((exp, idx) => (
                       <tr key={exp.id} className="hover:bg-slate-50 transition-colors">
-                        <td className="p-3 text-center text-slate-400 font-bold">{idx + 1}</td>
-                        <td className="p-3 text-center font-semibold text-slate-700">
+                        <td className="p-3 text-center text-slate-400 font-bold tabular-nums">{idx + 1}</td>
+                        <td className="p-3 text-center font-semibold text-slate-700 tabular-nums">
                           {exp.date ? exp.date.split('-').reverse().join('/') : '-'}
                         </td>
                         <td className="p-3 font-bold text-slate-800">{exp.title}</td>
                         <td className="p-3 font-semibold text-slate-700">{exp.recipient || '-'}</td>
                         <td className="p-3 text-slate-500 italic">{exp.note || '-'}</td>
-                        <td className="p-3 text-right font-black text-rose-700">
+                        <td className="p-3 text-right font-black text-rose-700 tabular-nums">
                           Rp {exp.amount.toLocaleString('id-ID')}
                         </td>
                         <td className="p-3 text-center">
@@ -700,7 +693,7 @@ export const DansosInfaqView: React.FC = () => {
                     <td colSpan={5} className="p-3 text-right uppercase tracking-wider text-[11px]">
                       Total Santunan Dikeluarkan:
                     </td>
-                    <td className="p-3 text-right text-rose-700 text-sm">
+                    <td className="p-3 text-right text-rose-700 text-sm tabular-nums">
                       Rp {metrics.totalExpenses.toLocaleString('id-ID')}
                     </td>
                     <td></td>
@@ -720,32 +713,32 @@ export const DansosInfaqView: React.FC = () => {
               </h3>
 
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                <div className="p-4 bg-amber-100/60 rounded-xl border border-amber-200">
-                  <span className="text-[11px] font-bold text-amber-900 uppercase">1. Total Infaq Terkumpul</span>
-                  <div className="text-xl font-black text-amber-950 mt-1">
+                <div className="p-4 bg-indigo-50/80 rounded-xl border border-indigo-200">
+                  <span className="text-[11px] font-bold text-indigo-900 uppercase">1. Total Infaq Terkumpul</span>
+                  <div className="text-xl font-black text-indigo-950 mt-1 tabular-nums">
                     Rp {metrics.monthTotal.toLocaleString('id-ID')}
                   </div>
-                  <span className="text-xs text-amber-800 font-semibold">
+                  <span className="text-xs text-indigo-700 font-semibold">
                     Bulan {INDONESIAN_MONTH_NAMES[selectedMonth]} {monthYear}
                   </span>
                 </div>
 
                 <div className="p-4 bg-rose-100/60 rounded-xl border border-rose-200">
                   <span className="text-[11px] font-bold text-rose-900 uppercase">2. Total Santunan Keluar</span>
-                  <div className="text-xl font-black text-rose-950 mt-1">
+                  <div className="text-xl font-black text-rose-950 mt-1 tabular-nums">
                     Rp {metrics.totalExpenses.toLocaleString('id-ID')}
                   </div>
-                  <span className="text-xs text-rose-800 font-semibold">
+                  <span className="text-xs text-rose-800 font-semibold tabular-nums">
                     {myDansosExpenses.length} penyaluran sosial
                   </span>
                 </div>
 
-                <div className="p-4 bg-teal-100/60 rounded-xl border border-teal-200">
-                  <span className="text-[11px] font-bold text-teal-900 uppercase">3. Sisa Kas Sosial</span>
-                  <div className="text-xl font-black text-teal-950 mt-1">
+                <div className="p-4 bg-emerald-50/80 rounded-xl border border-emerald-200">
+                  <span className="text-[11px] font-bold text-emerald-900 uppercase">3. Sisa Kas Sosial</span>
+                  <div className="text-xl font-black text-emerald-950 mt-1 tabular-nums">
                     Rp {metrics.balance.toLocaleString('id-ID')}
                   </div>
-                  <span className="text-xs text-teal-800 font-semibold">
+                  <span className="text-xs text-emerald-800 font-semibold">
                     {metrics.balance >= 0 ? 'Surplus / Kas Siap Pakai' : 'Defisit Kas'}
                   </span>
                 </div>
@@ -754,9 +747,9 @@ export const DansosInfaqView: React.FC = () => {
               <div className="pt-2 flex justify-end">
                 <button
                   onClick={handleExportPdf}
-                  className="flex items-center gap-1.5 px-4 py-2 bg-amber-800 hover:bg-amber-900 text-white font-bold text-xs rounded-xl shadow-xs transition-colors cursor-pointer"
+                  className="flex items-center gap-1.5 px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs rounded-xl shadow-xs transition-colors cursor-pointer"
                 >
-                  <FileText className="w-4 h-4 text-amber-200" />
+                  <FileText className="w-4 h-4 text-sky-200" />
                   Cetak Berita Acara & Rekapitulasi (PDF)
                 </button>
               </div>
@@ -792,7 +785,7 @@ export const DansosInfaqView: React.FC = () => {
                   value={expTitle}
                   onChange={(e) => setExpTitle(e.target.value)}
                   placeholder="Misal: Santunan Siswa Sakit (Ananda Zaki), Takziah"
-                  className="w-full px-3 py-2 border border-slate-200 rounded-xl font-bold text-slate-800 focus:outline-amber-600"
+                  className="w-full px-3 py-2 border border-slate-200 rounded-xl font-bold text-slate-800 focus:outline-indigo-600"
                   required
                 />
               </div>
@@ -806,7 +799,7 @@ export const DansosInfaqView: React.FC = () => {
                   value={expRecipient}
                   onChange={(e) => setExpRecipient(e.target.value)}
                   placeholder="Misal: Ananda Zaki / Wali Murid"
-                  className="w-full px-3 py-2 border border-slate-200 rounded-xl font-semibold text-slate-800 focus:outline-amber-600"
+                  className="w-full px-3 py-2 border border-slate-200 rounded-xl font-semibold text-slate-800 focus:outline-indigo-600"
                 />
               </div>
 
@@ -817,7 +810,7 @@ export const DansosInfaqView: React.FC = () => {
                     type="date"
                     value={expDate}
                     onChange={(e) => setExpDate(e.target.value)}
-                    className="w-full px-3 py-2 border border-slate-200 rounded-xl font-semibold text-slate-800 focus:outline-amber-600"
+                    className="w-full px-3 py-2 border border-slate-200 rounded-xl font-semibold text-slate-800 focus:outline-indigo-600"
                     required
                   />
                 </div>
@@ -832,7 +825,7 @@ export const DansosInfaqView: React.FC = () => {
                     value={expAmount || ''}
                     placeholder="0"
                     onChange={(e) => setExpAmount(parseInt(e.target.value, 10) || 0)}
-                    className="w-full px-3 py-2 border border-slate-200 rounded-xl font-black text-rose-700 focus:outline-amber-600"
+                    className="w-full px-3 py-2 border border-slate-200 rounded-xl font-black text-rose-700 tabular-nums focus:outline-indigo-600"
                     required
                   />
                 </div>
@@ -845,7 +838,7 @@ export const DansosInfaqView: React.FC = () => {
                   value={expNote}
                   onChange={(e) => setExpNote(e.target.value)}
                   placeholder="Keterangan perwakilan yang menjenguk, dll."
-                  className="w-full px-3 py-2 border border-slate-200 rounded-xl text-slate-700 focus:outline-amber-600"
+                  className="w-full px-3 py-2 border border-slate-200 rounded-xl text-slate-700 focus:outline-indigo-600"
                 />
               </div>
 

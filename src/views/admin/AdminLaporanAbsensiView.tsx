@@ -108,7 +108,7 @@ export const AdminLaporanAbsensiView: React.FC = () => {
       <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-slate-100">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center font-bold">
+            <div className="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center font-bold">
               <ClipboardCheck className="w-5 h-5" />
             </div>
             <div>
@@ -133,9 +133,9 @@ export const AdminLaporanAbsensiView: React.FC = () => {
 
             <button
               onClick={handleExportExcel}
-              className="flex items-center gap-1.5 px-3 py-2 bg-teal-50 hover:bg-teal-100 text-teal-800 border border-teal-200 font-semibold text-xs rounded-xl transition-colors"
+              className="flex items-center gap-1.5 px-3 py-2 bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-200 font-semibold text-xs rounded-xl transition-colors cursor-pointer"
             >
-              <FileSpreadsheet className="w-4 h-4 text-teal-600" />
+              <FileSpreadsheet className="w-4 h-4 text-sky-600" />
               Excel
             </button>
 
@@ -157,8 +157,8 @@ export const AdminLaporanAbsensiView: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setFilterMode('date')}
-                className={`flex-1 py-1 rounded-md font-semibold ${
-                  filterMode === 'date' ? 'bg-emerald-800 text-white' : 'text-slate-600'
+                className={`flex-1 py-1 rounded-md font-semibold cursor-pointer ${
+                  filterMode === 'date' ? 'bg-indigo-600 text-white' : 'text-slate-600'
                 }`}
               >
                 Harian (Tanggal)
@@ -166,8 +166,8 @@ export const AdminLaporanAbsensiView: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setFilterMode('month')}
-                className={`flex-1 py-1 rounded-md font-semibold ${
-                  filterMode === 'month' ? 'bg-emerald-800 text-white' : 'text-slate-600'
+                className={`flex-1 py-1 rounded-md font-semibold cursor-pointer ${
+                  filterMode === 'month' ? 'bg-indigo-600 text-white' : 'text-slate-600'
                 }`}
               >
                 Bulanan
@@ -237,7 +237,7 @@ export const AdminLaporanAbsensiView: React.FC = () => {
                 <td className="p-3 text-center">
                   <button
                     onClick={() => setSelectedClassDetail(c.kelasName)}
-                    className="inline-flex items-center gap-1 px-3 py-1 bg-emerald-100 hover:bg-emerald-200 text-emerald-900 font-semibold rounded-lg text-xs transition-colors"
+                    className="inline-flex items-center gap-1 px-3 py-1 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 font-semibold rounded-lg text-xs transition-colors cursor-pointer"
                   >
                     <Eye className="w-3.5 h-3.5" />
                     Detail Rincian

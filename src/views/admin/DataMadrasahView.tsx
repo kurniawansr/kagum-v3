@@ -22,7 +22,7 @@ export const DataMadrasahView: React.FC = () => {
     <div className="max-w-4xl mx-auto space-y-6">
       <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs">
         <div className="flex items-center gap-3 pb-4 border-b border-slate-100 mb-6">
-          <div className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center font-bold">
+          <div className="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center font-bold">
             <Building2 className="w-5 h-5" />
           </div>
           <div>
@@ -52,7 +52,7 @@ export const DataMadrasahView: React.FC = () => {
                 value={formData.namaMadrasah}
                 onChange={handleChange}
                 placeholder="MIN 1 Purbalingga"
-                className="w-full px-3 py-2 text-xs border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-600"
+                className="w-full px-3 py-2 text-xs border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-600"
                 required
               />
             </div>
@@ -68,9 +68,9 @@ export const DataMadrasahView: React.FC = () => {
                   value={formData.logoUrl}
                   onChange={handleChange}
                   placeholder="https://... atau unggah file gambar"
-                  className="flex-1 px-3 py-2 text-xs border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-600"
+                  className="flex-1 px-3 py-2 text-xs border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-600"
                 />
-                <label className="px-3 py-2 bg-emerald-700 hover:bg-emerald-800 text-white font-semibold text-xs rounded-lg cursor-pointer transition-colors flex items-center gap-1 shrink-0">
+                <label className="px-3 py-2 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-xs rounded-lg cursor-pointer transition-colors flex items-center gap-1 shrink-0">
                   <Upload className="w-3.5 h-3.5" />
                   Unggah Gambar
                   <input
@@ -120,7 +120,7 @@ export const DataMadrasahView: React.FC = () => {
               value={formData.alamatMadrasah}
               onChange={handleChange}
               placeholder="Jalan Raya Krangean RT 01 RW 01..."
-              className="w-full px-3 py-2 text-xs border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-600"
+              className="w-full px-3 py-2 text-xs border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-600"
               required
             />
           </div>
@@ -136,7 +136,7 @@ export const DataMadrasahView: React.FC = () => {
                 value={formData.namaKepala}
                 onChange={handleChange}
                 placeholder="Abdul Kosim, S.Ag., M.Pd.I."
-                className="w-full px-3 py-2 text-xs border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-600"
+                className="w-full px-3 py-2 text-xs border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-600"
                 required
               />
             </div>
@@ -151,7 +151,7 @@ export const DataMadrasahView: React.FC = () => {
                 value={formData.nipKepala}
                 onChange={handleChange}
                 placeholder="197201042007011019"
-                className="w-full px-3 py-2 text-xs border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-600"
+                className="w-full px-3 py-2 text-xs border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-600"
                 required
               />
             </div>
@@ -166,7 +166,7 @@ export const DataMadrasahView: React.FC = () => {
                 name="tahunAjaran"
                 value={formData.tahunAjaran}
                 onChange={handleChange}
-                className="w-full px-3 py-2 text-xs border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-600"
+                className="w-full px-3 py-2 text-xs border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-600"
               >
                 <option value="2026/2027">2026/2027</option>
                 <option value="2027/2028">2027/2028</option>
@@ -184,7 +184,7 @@ export const DataMadrasahView: React.FC = () => {
                 name="semester"
                 value={formData.semester}
                 onChange={handleChange}
-                className="w-full px-3 py-2 text-xs border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-600"
+                className="w-full px-3 py-2 text-xs border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-600"
               >
                 <option value="Ganjil">Ganjil</option>
                 <option value="Genap">Genap</option>
@@ -206,7 +206,7 @@ export const DataMadrasahView: React.FC = () => {
           <div className="pt-4 flex justify-end">
             <button
               type="submit"
-              className="flex items-center gap-2 px-5 py-2.5 bg-emerald-800 hover:bg-emerald-900 text-white font-semibold text-xs rounded-xl shadow-md transition-colors"
+              className="flex items-center gap-2 px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-xs rounded-xl shadow-sm transition-colors cursor-pointer"
             >
               <Save className="w-4 h-4" />
               Simpan Data Madrasah

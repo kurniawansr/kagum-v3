@@ -461,11 +461,11 @@ export const JurnalMengajarView: React.FC = () => {
       <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-slate-100">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-teal-50 text-teal-700 flex items-center justify-center font-bold">
+            <div className="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-700 flex items-center justify-center font-bold">
               <BookOpen className="w-5 h-5" />
             </div>
             <div>
-              <h2 className="text-lg font-bold text-slate-800">Jurnal Mengajar Guru ({currentClass})</h2>
+              <h2 className="text-lg font-bold text-slate-900">Jurnal Mengajar Guru ({currentClass})</h2>
               <p className="text-xs text-slate-500">
                 Pencatatan kegiatan pembelajaran harian, materi, dan catatan refleksi guru
               </p>
@@ -506,7 +506,7 @@ export const JurnalMengajarView: React.FC = () => {
 
             <button
               onClick={handleExportPdfMonthly}
-              className="flex items-center gap-1.5 px-3.5 py-2 bg-indigo-700 hover:bg-indigo-800 text-white font-bold text-xs rounded-xl transition-colors shadow-xs cursor-pointer"
+              className="flex items-center gap-1.5 px-3.5 py-2 bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs rounded-xl transition-colors shadow-xs cursor-pointer"
               title="Cetak Jurnal Mengajar Bulanan (PDF)"
             >
               <Printer className="w-4 h-4" />
@@ -525,10 +525,10 @@ export const JurnalMengajarView: React.FC = () => {
 
             <button
               onClick={() => setShowRecommendationModal(true)}
-              className="flex items-center gap-1.5 px-3 py-2 bg-amber-500 hover:bg-amber-600 text-white font-bold text-xs rounded-xl transition-colors shadow-2xs cursor-pointer"
+              className="flex items-center gap-1.5 px-3 py-2 bg-sky-600 hover:bg-sky-700 text-white font-bold text-xs rounded-xl transition-colors shadow-2xs cursor-pointer"
               title="Rekomendasi Tambah Jurnal Berdasarkan Jadwal Pelajaran Tanggal Terpilih"
             >
-              <Sparkles className="w-4 h-4 text-amber-100" />
+              <Sparkles className="w-4 h-4 text-sky-100" />
               Rekomendasi Jadwal
             </button>
 
@@ -537,7 +537,7 @@ export const JurnalMengajarView: React.FC = () => {
                 setEditingId(null);
                 setShowAddForm(!showAddForm);
               }}
-              className="flex items-center gap-1.5 px-3.5 py-2 bg-emerald-700 hover:bg-emerald-800 text-white font-semibold text-xs rounded-xl transition-colors shadow-sm"
+              className="flex items-center gap-1.5 px-3.5 py-2 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-xs rounded-xl transition-colors shadow-xs"
             >
               <Plus className="w-4 h-4" />
               Tambah Jurnal
@@ -545,9 +545,9 @@ export const JurnalMengajarView: React.FC = () => {
 
             <button
               onClick={handleExportExcel}
-              className="flex items-center gap-1.5 px-3 py-2 bg-teal-50 hover:bg-teal-100 text-teal-800 border border-teal-200 font-semibold text-xs rounded-xl transition-colors"
+              className="flex items-center gap-1.5 px-3 py-2 bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-200 font-semibold text-xs rounded-xl transition-colors"
             >
-              <FileSpreadsheet className="w-4 h-4 text-teal-600" />
+              <FileSpreadsheet className="w-4 h-4 text-sky-600" />
               Excel
             </button>
 
@@ -570,15 +570,15 @@ export const JurnalMengajarView: React.FC = () => {
 
         {/* Add/Edit Form Expandable */}
         {showAddForm && (
-          <form onSubmit={handleSubmit} className="mt-4 p-4 bg-teal-50/50 border border-teal-200 rounded-2xl space-y-4">
+          <form onSubmit={handleSubmit} className="mt-4 p-4 bg-indigo-50/50 border border-indigo-200 rounded-2xl space-y-4">
             <div className="flex items-center justify-between">
-              <h3 className="text-xs font-bold text-teal-900 uppercase tracking-wider">
+              <h3 className="text-xs font-bold text-indigo-900 uppercase tracking-wider">
                 {editingId ? 'Edit Jurnal Mengajar' : 'Input Jurnal Mengajar Harian'}
               </h3>
               <button
                 type="button"
                 onClick={handleAutoRecommend}
-                className="flex items-center gap-1.5 px-3 py-1 bg-amber-500 hover:bg-amber-600 text-white font-bold text-xs rounded-lg shadow-xs transition-colors"
+                className="flex items-center gap-1.5 px-3 py-1 bg-sky-600 hover:bg-sky-700 text-white font-bold text-xs rounded-lg shadow-xs transition-colors"
               >
                 <Sparkles className="w-3.5 h-3.5" />
                 Rekomendasi Isi Otomatis
@@ -647,15 +647,15 @@ export const JurnalMengajarView: React.FC = () => {
               const activeDayName = getDayNameFromDate(formData.date);
               const activeDaySchedules = schedules.filter((s) => s.day === activeDayName && s.kelas === currentClass);
               return (
-                <div className="p-3 bg-amber-50/90 border border-amber-200 rounded-xl space-y-2">
+                <div className="p-3 bg-sky-50/80 border border-sky-200 rounded-xl space-y-2">
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                     <div className="flex items-center gap-2">
-                      <Sparkles className="w-4 h-4 text-amber-600 shrink-0" />
+                      <Sparkles className="w-4 h-4 text-sky-600 shrink-0" />
                       <div>
-                        <h4 className="text-xs font-bold text-amber-950">
+                        <h4 className="text-xs font-bold text-sky-950">
                           Rekomendasi Jadwal Hari {activeDayName} ({formatIndonesianDate(formData.date)})
                         </h4>
-                        <p className="text-[11px] text-amber-800 font-medium">
+                        <p className="text-[11px] text-sky-800 font-medium">
                           {activeDaySchedules.length > 0
                             ? `Ditemukan ${activeDaySchedules.length} slot jadwal pelajaran untuk ${currentClass}:`
                             : `Belum ada jadwal pelajaran terdaftar pada hari ${activeDayName}.`}
@@ -666,7 +666,7 @@ export const JurnalMengajarView: React.FC = () => {
                       <button
                         type="button"
                         onClick={() => handleAutoRecommendForDate(formData.date)}
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs rounded-lg transition-colors shadow-xs shrink-0 cursor-pointer"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-sky-600 hover:bg-sky-700 text-white font-bold text-xs rounded-lg transition-colors shadow-xs shrink-0 cursor-pointer"
                         title="Generate Semua Jurnal Tanggal Ini"
                       >
                         <Sparkles className="w-3.5 h-3.5" />
@@ -683,16 +683,16 @@ export const JurnalMengajarView: React.FC = () => {
                         return (
                           <div
                             key={sch.id}
-                            className="flex items-center justify-between p-2 bg-white border border-amber-200 rounded-lg text-xs shadow-2xs hover:border-amber-400 transition-colors"
+                            className="flex items-center justify-between p-2 bg-white border border-sky-200 rounded-lg text-xs shadow-2xs hover:border-indigo-400 transition-colors"
                           >
                             <div className="min-w-0 pr-2">
                               <p className="font-bold text-slate-800 truncate">{mapelName}</p>
-                              <p className="text-[10px] font-mono text-amber-900 font-semibold">{sch.timeSlot}</p>
+                              <p className="text-[10px] font-mono tabular-nums text-indigo-700 font-semibold">{sch.timeSlot}</p>
                             </div>
                             <button
                               type="button"
                               onClick={() => handleApplySingleScheduleSlot(sch)}
-                              className="px-2 py-1 bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold text-[10px] rounded transition-colors whitespace-nowrap cursor-pointer"
+                              className="px-2 py-1 bg-indigo-50 hover:bg-indigo-100 text-indigo-800 font-bold text-[10px] rounded transition-colors whitespace-nowrap cursor-pointer"
                             >
                               Pilih Slot
                             </button>
@@ -706,8 +706,8 @@ export const JurnalMengajarView: React.FC = () => {
             })()}
 
             {isCurrentLain && (
-              <div className="p-3 bg-amber-50 border border-amber-200 rounded-xl space-y-1">
-                <label className="block text-xs font-bold text-amber-900">
+              <div className="p-3 bg-sky-50 border border-sky-200 rounded-xl space-y-1">
+                <label className="block text-xs font-bold text-sky-900">
                   Nama Kegiatan Khusus / Manual <span className="text-rose-500">*</span>
                 </label>
                 <input
@@ -716,11 +716,11 @@ export const JurnalMengajarView: React.FC = () => {
                   value={formData.activityName || ''}
                   onChange={handleInputChange}
                   placeholder="misal: Pembiasaan Sholat Dhuha / Upacara Bendera / Istirahat / Senam"
-                  className="w-full px-3 py-1.5 text-xs border border-amber-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-amber-500 font-medium text-slate-800"
+                  className="w-full px-3 py-1.5 text-xs border border-sky-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-indigo-600 font-medium text-slate-800"
                   autoFocus
                   required
                 />
-                <p className="text-[10px] text-amber-700 font-medium">
+                <p className="text-[10px] text-sky-700 font-medium">
                   Isi nama kegiatan non-mapel untuk jurnal harian.
                 </p>
               </div>
@@ -745,7 +745,7 @@ export const JurnalMengajarView: React.FC = () => {
                   <label className="text-[11px] font-semibold text-slate-700">
                     Kehadiran Siswa
                   </label>
-                  <span className="text-[10px] text-teal-800 font-bold bg-teal-100/90 px-2 py-0.5 rounded-full flex items-center gap-1 border border-teal-200">
+                  <span className="text-[10px] text-sky-800 font-bold bg-sky-100/90 px-2 py-0.5 rounded-full flex items-center gap-1 border border-sky-200">
                     <CheckCircle2 className="w-3 h-3 text-emerald-600" />
                     Terintegrasi Absensi Siswa
                   </span>
@@ -755,7 +755,7 @@ export const JurnalMengajarView: React.FC = () => {
                   name="studentAttendanceInfo"
                   value={formData.studentAttendanceInfo}
                   readOnly
-                  className="w-full px-3 py-1.5 text-xs border border-teal-300 rounded-lg bg-teal-50/70 font-bold text-teal-900 cursor-not-allowed shadow-xs"
+                  className="w-full px-3 py-1.5 text-xs border border-sky-200 rounded-lg bg-sky-50/70 font-bold text-sky-950 cursor-not-allowed shadow-xs"
                 />
                 <p className="text-[10px] text-slate-500 mt-1">
                   * Otomatis dihitung berdasarkan data <strong>Absensi Siswa</strong> pada tanggal ini ({formData.date}).
@@ -788,7 +788,7 @@ export const JurnalMengajarView: React.FC = () => {
               </button>
               <button
                 type="submit"
-                className="px-4 py-1.5 bg-teal-800 hover:bg-teal-900 text-white font-semibold text-xs rounded-lg shadow-sm"
+                className="px-4 py-1.5 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-xs rounded-lg shadow-xs"
               >
                 {editingId ? 'Simpan Perubahan' : 'Simpan Jurnal'}
               </button>
@@ -824,14 +824,14 @@ export const JurnalMengajarView: React.FC = () => {
                 const attendanceSummary = getLiveAttendanceSummary(jrn.date) || jrn.studentAttendanceInfo;
                 return (
                   <tr key={jrn.id} className="hover:bg-slate-50 transition-colors">
-                    <td className="p-3 text-center text-slate-500 font-medium">{idx + 1}</td>
+                    <td className="p-3 text-center text-slate-500 font-medium tabular-nums">{idx + 1}</td>
                     <td className="p-3">
                       <p className="font-bold text-slate-800">{formatIndonesianDate(jrn.date)}</p>
-                      <p className="text-[11px] font-mono text-emerald-800 font-semibold">{jrn.timeSlot}</p>
+                      <p className="text-[11px] font-mono tabular-nums text-indigo-700 font-semibold">{jrn.timeSlot}</p>
                     </td>
                     <td className="p-3 font-semibold text-slate-700">
                       {jrn.subjectCode === 'LAIN' || (!sbj && jrn.activityName) ? (
-                        <span className="inline-flex items-center gap-1 text-amber-900 bg-amber-50 px-2 py-0.5 rounded border border-amber-200 text-xs font-bold">
+                        <span className="inline-flex items-center gap-1 text-sky-900 bg-sky-50 px-2 py-0.5 rounded border border-sky-200 text-xs font-bold">
                           {jrn.activityName || 'Kegiatan / Lainnya'}
                         </span>
                       ) : (
@@ -839,11 +839,8 @@ export const JurnalMengajarView: React.FC = () => {
                       )}
                     </td>
                     <td className="p-3 text-slate-800 font-medium">{jrn.material}</td>
-                    <td className="p-3 font-semibold text-teal-800">
-                      <div className="flex items-center gap-1.5">
-                        <span className="w-2 h-2 rounded-full bg-teal-500 shrink-0"></span>
-                        <span>{attendanceSummary}</span>
-                      </div>
+                    <td className="p-3 font-semibold text-slate-700 tabular-nums">
+                      {attendanceSummary}
                     </td>
                     <td className="p-3 text-slate-600">{jrn.notes || '-'}</td>
                     <td className="p-3 text-center">
@@ -878,7 +875,7 @@ export const JurnalMengajarView: React.FC = () => {
           <div className="bg-white rounded-2xl shadow-xl border border-slate-200 max-w-lg w-full p-6 space-y-4">
             <div className="flex items-center justify-between pb-3 border-b border-slate-100">
               <div className="flex items-center gap-2">
-                <div className="p-2 bg-amber-100 text-amber-800 rounded-xl">
+                <div className="p-2 bg-sky-100 text-sky-700 rounded-xl">
                   <Sparkles className="w-5 h-5" />
                 </div>
                 <div>
@@ -901,7 +898,7 @@ export const JurnalMengajarView: React.FC = () => {
                   type="date"
                   value={recommendModalDate}
                   onChange={(e) => setRecommendModalDate(e.target.value)}
-                  className="w-full px-3 py-2 text-xs border border-slate-300 rounded-xl bg-slate-50 font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-amber-500"
+                  className="w-full px-3 py-2 text-xs border border-slate-300 rounded-xl bg-slate-50 font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-600"
                 />
               </div>
 
@@ -909,12 +906,12 @@ export const JurnalMengajarView: React.FC = () => {
                 const dayName = getDayNameFromDate(recommendModalDate);
                 const daySchedules = schedules.filter((s) => s.day === dayName && s.kelas === currentClass);
                 return (
-                  <div className="p-3 bg-amber-50 border border-amber-200 rounded-xl space-y-3">
+                  <div className="p-3 bg-sky-50 border border-sky-200 rounded-xl space-y-3">
                     <div className="flex items-center justify-between">
-                      <span className="text-xs font-bold text-amber-950">
+                      <span className="text-xs font-bold text-sky-950">
                         Hari {dayName}, {formatIndonesianDate(recommendModalDate)}
                       </span>
-                      <span className="text-[10px] font-bold text-amber-800 bg-amber-100 px-2 py-0.5 rounded-full">
+                      <span className="text-[10px] font-bold text-sky-800 bg-sky-100 px-2 py-0.5 rounded-full tabular-nums">
                         {daySchedules.length} Mapel Terdaftar
                       </span>
                     </div>
@@ -927,11 +924,11 @@ export const JurnalMengajarView: React.FC = () => {
                           return (
                             <div
                               key={sch.id}
-                              className="p-2.5 bg-white border border-amber-200 rounded-xl flex items-center justify-between text-xs shadow-2xs"
+                              className="p-2.5 bg-white border border-sky-200 rounded-xl flex items-center justify-between text-xs shadow-2xs"
                             >
                               <div>
                                 <p className="font-bold text-slate-800">{mapelName}</p>
-                                <p className="text-[10px] font-mono text-emerald-800 font-semibold">{sch.timeSlot}</p>
+                                <p className="text-[10px] font-mono tabular-nums text-indigo-700 font-semibold">{sch.timeSlot}</p>
                               </div>
                               <button
                                 onClick={() => {
@@ -948,7 +945,7 @@ export const JurnalMengajarView: React.FC = () => {
                                   setShowAddForm(true);
                                   setMessage(`Slot ${mapelName} diterapkan pada formulir!`);
                                 }}
-                                className="px-2.5 py-1 bg-teal-50 hover:bg-teal-100 text-teal-800 border border-teal-200 font-bold text-[11px] rounded-lg transition-colors cursor-pointer"
+                                className="px-2.5 py-1 bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 font-bold text-[11px] rounded-lg transition-colors cursor-pointer"
                               >
                                 Gunakan
                               </button>
@@ -957,19 +954,19 @@ export const JurnalMengajarView: React.FC = () => {
                         })}
                       </div>
                     ) : (
-                      <p className="text-xs text-amber-800 text-center py-4">
+                      <p className="text-xs text-sky-800 text-center py-4">
                         Tidak ada jadwal pelajaran terdaftar pada hari <strong>{dayName}</strong> untuk {currentClass}.
                       </p>
                     )}
 
                     {daySchedules.length > 0 && (
-                      <div className="pt-2 border-t border-amber-200/60 flex justify-end">
+                      <div className="pt-2 border-t border-sky-200/60 flex justify-end">
                         <button
                           onClick={() => {
                             handleAutoRecommendForDate(recommendModalDate);
                             setShowRecommendationModal(false);
                           }}
-                          className="w-full flex items-center justify-center gap-1.5 py-2 px-4 bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs rounded-xl transition-colors shadow-xs cursor-pointer"
+                          className="w-full flex items-center justify-center gap-1.5 py-2 px-4 bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs rounded-xl transition-colors shadow-xs cursor-pointer"
                         >
                           <Sparkles className="w-4 h-4" />
                           Generate Semua Jurnal Tanggal Ini ({daySchedules.length} Mapel)

@@ -1223,43 +1223,38 @@ export const AnalisisAsesmenView: React.FC = () => {
   return (
     <div className="p-4 sm:p-6 lg:p-8 space-y-6 max-w-7xl mx-auto">
       {/* Header Banner */}
-      <div className="bg-gradient-to-r from-teal-800 via-emerald-800 to-slate-900 rounded-3xl p-6 sm:p-8 text-white shadow-xl relative overflow-hidden">
+      <div className="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 rounded-3xl p-6 sm:p-8 text-white shadow-xl relative overflow-hidden">
         <div className="absolute right-0 top-0 bottom-0 opacity-10 flex items-center pr-8 pointer-events-none">
           <BarChart3 className="w-80 h-80 text-white" />
         </div>
 
         <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="space-y-2 max-w-2xl">
-            <div className="flex items-center gap-2">
-              <span className="px-3 py-1 bg-teal-500/30 border border-teal-300/40 text-teal-200 text-[11px] font-extrabold rounded-full uppercase tracking-wider">
-                Administrasi Guru / Evaluasi
-              </span>
-              <span className="px-2.5 py-1 bg-white/10 text-white text-[11px] font-semibold rounded-full">
-                {currentClass}
-              </span>
+            <div className="text-[11px] font-bold text-sky-300 uppercase tracking-wider">
+              Administrasi Guru · Evaluasi · {currentClass}
             </div>
             <h1 className="text-2xl sm:text-3xl font-black text-white tracking-tight">
-              Analisis Asesmen & Butir Soal (CTT)
+              Analisis Asesmen &amp; Butir Soal (CTT)
             </h1>
-            <p className="text-xs sm:text-sm text-teal-100 font-medium leading-relaxed">
-              Fasilitas analisis ketuntasan siswa & analisis butir soal berbasis Teori Tes Klasik (Classical Test Theory - CTT) mencakup Indeks Kesukaran ($P$) dan Daya Pembeda ($D$).
+            <p className="text-xs sm:text-sm text-slate-300 font-medium leading-relaxed">
+              Fasilitas analisis ketuntasan siswa &amp; analisis butir soal berbasis Teori Tes Klasik (Classical Test Theory - CTT) mencakup Indeks Kesukaran ($P$) dan Daya Pembeda ($D$).
             </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-2.5 shrink-0">
             <button
               onClick={handleCreateNewAssessment}
-              className="flex items-center gap-2 px-4 py-2.5 bg-teal-500 hover:bg-teal-400 text-slate-950 font-extrabold text-xs rounded-xl shadow-lg transition-all"
+              className="flex items-center gap-2 px-4 py-2.5 bg-indigo-500 hover:bg-indigo-400 text-white font-extrabold text-xs rounded-xl shadow-lg transition-all cursor-pointer"
             >
               <Plus className="w-4 h-4" />
               Buat Analisis Asesmen Baru
             </button>
             <button
               onClick={handleRunUnitTest}
-              className="flex items-center gap-2 px-3.5 py-2.5 bg-white/15 hover:bg-white/25 text-white font-bold text-xs rounded-xl border border-white/20 transition-all"
+              className="flex items-center gap-2 px-3.5 py-2.5 bg-white/15 hover:bg-white/25 text-white font-bold text-xs rounded-xl border border-white/20 transition-all cursor-pointer"
               title="Uji Akurasi Kalkulasi CTT"
             >
-              <Sparkles className="w-4 h-4 text-amber-300" />
+              <Sparkles className="w-4 h-4 text-sky-300" />
               Cek Unit Test CTT
             </button>
           </div>
@@ -1269,7 +1264,7 @@ export const AnalisisAsesmenView: React.FC = () => {
       {/* Select Assessment & Quick Toolbar */}
       <div className="bg-white border border-slate-200 rounded-2xl p-4 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div className="flex items-center gap-3 flex-1 min-w-[280px]">
-          <div className="w-10 h-10 rounded-xl bg-teal-100 text-teal-800 flex items-center justify-center shrink-0">
+          <div className="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-700 flex items-center justify-center shrink-0">
             <Award className="w-5 h-5" />
           </div>
           <div className="flex-1">
@@ -1279,7 +1274,7 @@ export const AnalisisAsesmenView: React.FC = () => {
             <select
               value={selectedId}
               onChange={(e) => setSelectedId(e.target.value)}
-              className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-1.5 text-xs font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-500"
+              className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-1.5 text-xs font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-600"
             >
               {assessmentAnalyses.map((a) => (
                 <option key={a.id} value={a.id}>
@@ -1293,20 +1288,20 @@ export const AnalisisAsesmenView: React.FC = () => {
         <div className="flex flex-wrap items-center gap-2">
           <button
             onClick={handleOpenConfig}
-            className="flex items-center gap-1.5 px-3.5 py-2 bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs rounded-xl border border-slate-200 transition-colors"
+            className="flex items-center gap-1.5 px-3.5 py-2 bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs rounded-xl border border-slate-200 transition-colors cursor-pointer"
           >
             <Settings className="w-4 h-4 text-slate-600" />
-            Pengaturan Asesmen & Struktur Soal
+            Pengaturan Asesmen &amp; Struktur Soal
           </button>
           <button
             onClick={() => setShowImportModal(true)}
-            className="flex items-center gap-1.5 px-3.5 py-2 bg-indigo-50 hover:bg-indigo-100 text-indigo-800 font-bold text-xs rounded-xl border border-indigo-200 transition-colors"
+            className="flex items-center gap-1.5 px-3.5 py-2 bg-indigo-50 hover:bg-indigo-100 text-indigo-800 font-bold text-xs rounded-xl border border-indigo-200 transition-colors cursor-pointer"
           >
             <Upload className="w-4 h-4 text-indigo-600" />
             Import Spreadsheet
           </button>
           <div className="flex items-center gap-1.5 px-3 py-1.5 bg-slate-50 border border-slate-200 rounded-xl shadow-xs">
-            <Calendar className="w-4 h-4 text-teal-600 shrink-0" />
+            <Calendar className="w-4 h-4 text-indigo-600 shrink-0" />
             <span className="text-[11px] font-bold text-slate-600 whitespace-nowrap">Tgl Cetak:</span>
             <input
               type="date"
@@ -1317,31 +1312,31 @@ export const AnalisisAsesmenView: React.FC = () => {
           </div>
           <button
             onClick={handleExportPdf}
-            className="flex items-center gap-1.5 px-3.5 py-2 bg-rose-50 hover:bg-rose-100 text-rose-800 font-bold text-xs rounded-xl border border-rose-200 transition-colors"
+            className="flex items-center gap-1.5 px-3.5 py-2 bg-rose-50 hover:bg-rose-100 text-rose-800 font-bold text-xs rounded-xl border border-rose-200 transition-colors cursor-pointer"
           >
             <FileText className="w-4 h-4 text-rose-600" />
             Export PDF
           </button>
           <button
             onClick={handleExportExcel}
-            className="flex items-center gap-1.5 px-3.5 py-2 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-bold text-xs rounded-xl border border-emerald-200 transition-colors"
+            className="flex items-center gap-1.5 px-3.5 py-2 bg-sky-50 hover:bg-sky-100 text-sky-800 font-bold text-xs rounded-xl border border-sky-200 transition-colors cursor-pointer"
           >
-            <FileSpreadsheet className="w-4 h-4 text-emerald-600" />
+            <FileSpreadsheet className="w-4 h-4 text-sky-600" />
             Export Excel
           </button>
           {currentRecord && (
             <div className="flex items-center gap-1.5 pl-1 border-l border-slate-200">
               <button
                 onClick={handleOpenConfig}
-                className="flex items-center gap-1.5 px-3.5 py-2 bg-amber-50 hover:bg-amber-100 text-amber-900 font-bold text-xs rounded-xl border border-amber-200 transition-colors"
+                className="flex items-center gap-1.5 px-3.5 py-2 bg-indigo-50 hover:bg-indigo-100 text-indigo-900 font-bold text-xs rounded-xl border border-indigo-200 transition-colors cursor-pointer"
                 title="Edit Nama Asesmen & Struktur Soal"
               >
-                <Pencil className="w-4 h-4 text-amber-600" />
+                <Pencil className="w-4 h-4 text-indigo-600" />
                 Edit
               </button>
               <button
                 onClick={() => handleDeleteAssessment(currentRecord.id)}
-                className="flex items-center gap-1.5 px-3.5 py-2 bg-rose-50 hover:bg-rose-100 text-rose-800 font-bold text-xs rounded-xl border border-rose-200 transition-colors"
+                className="flex items-center gap-1.5 px-3.5 py-2 bg-rose-50 hover:bg-rose-100 text-rose-800 font-bold text-xs rounded-xl border border-rose-200 transition-colors cursor-pointer"
                 title="Hapus Data Analisis Asesmen Ini"
               >
                 <Trash2 className="w-4 h-4 text-rose-600" />
@@ -1368,7 +1363,7 @@ export const AnalisisAsesmenView: React.FC = () => {
                 {analysisResult.summary.classicalMasteryPercent >= 85 ? 'Tuntas Klasikal' : 'Perlu Remedial'}
               </span>
             </div>
-            <div className="flex items-baseline gap-2">
+            <div className="flex items-baseline gap-2 tabular-nums">
               <span className="text-3xl font-black text-slate-900">
                 {analysisResult.summary.classicalMasteryPercent}%
               </span>
@@ -1391,7 +1386,7 @@ export const AnalisisAsesmenView: React.FC = () => {
               <span className="font-semibold">Siswa Tuntas (&ge; {currentRecord?.kktp})</span>
               <CheckCircle2 className="w-4 h-4 text-emerald-600" />
             </div>
-            <div className="text-3xl font-black text-emerald-700">
+            <div className="text-3xl font-black text-emerald-700 tabular-nums">
               {analysisResult.summary.tuntasCount} <span className="text-xs font-semibold text-slate-500">Siswa</span>
             </div>
             <p className="text-[11px] text-slate-400">
@@ -1404,7 +1399,7 @@ export const AnalisisAsesmenView: React.FC = () => {
               <span className="font-semibold">Belum Tuntas (&lt; {currentRecord?.kktp})</span>
               <XCircle className="w-4 h-4 text-rose-600" />
             </div>
-            <div className="text-3xl font-black text-rose-700">
+            <div className="text-3xl font-black text-rose-700 tabular-nums">
               {analysisResult.summary.belumTuntasCount} <span className="text-xs font-semibold text-slate-500">Siswa</span>
             </div>
             <p className="text-[11px] text-slate-400">
@@ -1414,15 +1409,15 @@ export const AnalisisAsesmenView: React.FC = () => {
 
           <div className="bg-white border border-slate-200 rounded-2xl p-4 shadow-xs space-y-2">
             <div className="flex items-center justify-between text-slate-500 text-xs">
-              <span className="font-semibold">Rata-Rata Nilai Class</span>
+              <span className="font-semibold">Rata-Rata Nilai Kelas</span>
               <BarChart3 className="w-4 h-4 text-indigo-600" />
             </div>
-            <div className="text-3xl font-black text-slate-900">
+            <div className="text-3xl font-black text-slate-900 tabular-nums">
               {analysisResult.summary.averageScoreAll}
               <span className="text-xs font-semibold text-slate-400"> / {analysisResult.summary.totalMaxPossibleScore}</span>
             </div>
             <p className="text-[11px] text-slate-400">
-              {currentRecord?.questions.length} Butir Soal | Kelompok Atas/Bawah: {analysisResult.summary.highGroupCount} Siswa (27%)
+              {currentRecord?.questions.length} Butir Soal · Kelompok Atas/Bawah: {analysisResult.summary.highGroupCount} Siswa (27%)
             </p>
           </div>
         </div>
@@ -1434,18 +1429,18 @@ export const AnalisisAsesmenView: React.FC = () => {
           onClick={() => setActiveTab('matrix')}
           className={`pb-3 px-4 flex items-center gap-2 border-b-2 transition-colors cursor-pointer ${
             activeTab === 'matrix'
-              ? 'border-teal-700 text-teal-800 font-extrabold'
+              ? 'border-indigo-600 text-indigo-700 font-extrabold'
               : 'border-transparent text-slate-500 hover:text-slate-800'
           }`}
         >
           <FileSpreadsheet className="w-4 h-4" />
-          1. Input Matriks Jawaban & Skor Siswa
+          1. Input Matriks Jawaban &amp; Skor Siswa
         </button>
         <button
           onClick={() => setActiveTab('ketuntasan')}
           className={`pb-3 px-4 flex items-center gap-2 border-b-2 transition-colors cursor-pointer ${
             activeTab === 'ketuntasan'
-              ? 'border-teal-700 text-teal-800 font-extrabold'
+              ? 'border-indigo-600 text-indigo-700 font-extrabold'
               : 'border-transparent text-slate-500 hover:text-slate-800'
           }`}
         >
@@ -1456,7 +1451,7 @@ export const AnalisisAsesmenView: React.FC = () => {
           onClick={() => setActiveTab('itemAnalysis')}
           className={`pb-3 px-4 flex items-center gap-2 border-b-2 transition-colors cursor-pointer ${
             activeTab === 'itemAnalysis'
-              ? 'border-teal-700 text-teal-800 font-extrabold'
+              ? 'border-indigo-600 text-indigo-700 font-extrabold'
               : 'border-transparent text-slate-500 hover:text-slate-800'
           }`}
         >
@@ -1478,10 +1473,10 @@ export const AnalisisAsesmenView: React.FC = () => {
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-100">
               <div>
                 <h2 className="text-base font-extrabold text-slate-900">
-                  Matriks Input Jawaban Siswa & Auto-Koreksi Skor
+                  Matriks Input Jawaban Siswa &amp; Auto-Koreksi Skor
                 </h2>
                 <p className="text-xs text-slate-500">
-                  Input huruf/kode jawaban siswa secara ringkas atau detail untuk <strong className="text-teal-800">Pilihan Jamak, Kompleks & Menjodohkan</strong> (skor terhitung otomatis jika Kunci Jawaban diisi). Untuk <strong className="text-indigo-800">Isian & Uraian</strong> dikoreksi manual dengan menginput skor langsung.
+                  Input huruf/kode jawaban siswa secara ringkas atau detail untuk <strong className="text-indigo-700">Pilihan Jamak, Kompleks &amp; Menjodohkan</strong> (skor terhitung otomatis jika Kunci Jawaban diisi). Untuk <strong className="text-sky-700">Isian &amp; Uraian</strong> dikoreksi manual dengan menginput skor langsung.
                 </p>
               </div>
               <div className="flex flex-wrap items-center gap-2">
@@ -1491,18 +1486,18 @@ export const AnalisisAsesmenView: React.FC = () => {
                     onClick={() => setMatrixViewMode('compact')}
                     className={`px-2.5 py-1 rounded-lg transition-all flex items-center gap-1.5 cursor-pointer ${
                       matrixViewMode === 'compact'
-                        ? 'bg-white text-teal-800 shadow-xs'
+                        ? 'bg-white text-indigo-700 shadow-xs'
                         : 'text-slate-600 hover:text-slate-900'
                     }`}
                   >
-                    <Zap className="w-3.5 h-3.5 text-teal-600" />
+                    <Zap className="w-3.5 h-3.5 text-indigo-600" />
                     Tampilan Ringkas
                   </button>
                   <button
                     onClick={() => setMatrixViewMode('detailed')}
                     className={`px-2.5 py-1 rounded-lg transition-all flex items-center gap-1.5 cursor-pointer ${
                       matrixViewMode === 'detailed'
-                        ? 'bg-white text-teal-800 shadow-xs'
+                        ? 'bg-white text-indigo-700 shadow-xs'
                         : 'text-slate-600 hover:text-slate-900'
                     }`}
                   >
@@ -1516,7 +1511,7 @@ export const AnalisisAsesmenView: React.FC = () => {
                   placeholder="Cari nama/NISN..."
                   value={searchStudent}
                   onChange={(e) => setSearchStudent(e.target.value)}
-                  className="px-3 py-1.5 text-xs border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-teal-500"
+                  className="px-3 py-1.5 text-xs border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-600"
                 />
               </div>
             </div>
@@ -1534,12 +1529,12 @@ export const AnalisisAsesmenView: React.FC = () => {
                         {/* Compact Header Pilihan Jamak */}
                         {pgQuestions.length > 0 && (
                           <th className="px-3 py-2 font-bold text-center min-w-[220px] border-x border-slate-700 bg-slate-900">
-                            <div className="text-teal-300 font-extrabold">Pilihan Jamak ({pgQuestions.length} Soal)</div>
+                            <div className="text-sky-300 font-extrabold">Pilihan Jamak ({pgQuestions.length} Soal)</div>
                             <div className="text-[10px] font-normal text-slate-300">
                               Format: 5 huruf/strip (e.g. DBBAA-ACABD)
                             </div>
                             {getPgCompact(currentRecord.questions) ? (
-                              <div className="text-[9px] font-bold text-amber-300 bg-amber-950/60 rounded px-1.5 py-0.5 mt-0.5 inline-block font-mono">
+                              <div className="text-[9px] font-bold text-sky-200 bg-sky-950/70 rounded px-1.5 py-0.5 mt-0.5 inline-block font-mono">
                                 Kunci: {getPgCompact(currentRecord.questions)}
                               </div>
                             ) : (
@@ -1556,7 +1551,7 @@ export const AnalisisAsesmenView: React.FC = () => {
                               Format: pisah koma (e.g. CB, AD, BC)
                             </div>
                             {getKmpCompact(currentRecord.questions) ? (
-                              <div className="text-[9px] font-bold text-amber-300 bg-amber-950/60 rounded px-1.5 py-0.5 mt-0.5 inline-block font-mono">
+                              <div className="text-[9px] font-bold text-sky-200 bg-sky-950/70 rounded px-1.5 py-0.5 mt-0.5 inline-block font-mono">
                                 Kunci: {getKmpCompact(currentRecord.questions)}
                               </div>
                             ) : (
@@ -1568,12 +1563,12 @@ export const AnalisisAsesmenView: React.FC = () => {
                         {/* Compact Header Menjodohkan */}
                         {mjdQuestions.length > 0 && (
                           <th className="px-3 py-2 font-bold text-center min-w-[170px] border-x border-slate-700 bg-slate-900">
-                            <div className="text-emerald-300 font-extrabold">Menjodohkan ({mjdQuestions.length} Soal)</div>
+                            <div className="text-slate-200 font-extrabold">Menjodohkan ({mjdQuestions.length} Soal)</div>
                             <div className="text-[10px] font-normal text-slate-300">
                               Format: sambung (e.g. BDAFC)
                             </div>
                             {getMjdCompact(currentRecord.questions) ? (
-                              <div className="text-[9px] font-bold text-amber-300 bg-amber-950/60 rounded px-1.5 py-0.5 mt-0.5 inline-block font-mono">
+                              <div className="text-[9px] font-bold text-sky-200 bg-sky-950/70 rounded px-1.5 py-0.5 mt-0.5 inline-block font-mono">
                                 Kunci: {getMjdCompact(currentRecord.questions)}
                               </div>
                             ) : (
@@ -1589,7 +1584,7 @@ export const AnalisisAsesmenView: React.FC = () => {
                             className="px-2 py-2 font-bold text-center min-w-[95px] border-x border-slate-700 bg-indigo-950"
                           >
                             <div>Soal {q.number}</div>
-                            <div className="text-[10px] font-normal text-teal-300">
+                            <div className="text-[10px] font-normal text-sky-300">
                               Isian (Max {q.maxScore})
                             </div>
                             <div className="text-[9px] font-normal text-slate-400 mt-0.5">
@@ -1605,7 +1600,7 @@ export const AnalisisAsesmenView: React.FC = () => {
                             className="px-2 py-2 font-bold text-center min-w-[95px] border-x border-slate-700 bg-indigo-950"
                           >
                             <div>Soal {q.number}</div>
-                            <div className="text-[10px] font-normal text-teal-300">
+                            <div className="text-[10px] font-normal text-sky-300">
                               Uraian (Max {q.maxScore})
                             </div>
                             <div className="text-[9px] font-normal text-slate-400 mt-0.5">
@@ -1626,11 +1621,11 @@ export const AnalisisAsesmenView: React.FC = () => {
                             }`}
                           >
                             <div>Soal {q.number}</div>
-                            <div className="text-[10px] font-normal text-teal-300">
+                            <div className="text-[10px] font-normal text-sky-300">
                               {q.type} (Max {q.maxScore})
                             </div>
                             {q.answerKey ? (
-                              <div className="text-[9px] font-bold text-amber-300 bg-amber-950/60 rounded px-1 py-0.5 mt-0.5 inline-block font-mono">
+                              <div className="text-[9px] font-bold text-sky-200 bg-sky-950/70 rounded px-1 py-0.5 mt-0.5 inline-block font-mono">
                                 Kunci: {q.answerKey}
                               </div>
                             ) : (
@@ -1643,7 +1638,7 @@ export const AnalisisAsesmenView: React.FC = () => {
                       })
                     )}
 
-                    <th className="px-3 py-3 font-bold text-center min-w-[90px] bg-slate-950 text-teal-300">
+                    <th className="px-3 py-3 font-bold text-center min-w-[90px] bg-slate-950 text-sky-300">
                       Total Skor
                     </th>
                     <th className="px-3 py-3 font-bold text-center min-w-[90px] bg-slate-950 text-emerald-300">
@@ -1686,8 +1681,8 @@ export const AnalisisAsesmenView: React.FC = () => {
 
                       return (
                         <tr key={st.id} className="hover:bg-slate-50 transition-colors">
-                          <td className="px-3 py-2 text-center font-bold text-slate-400">{idx + 1}</td>
-                          <td className="px-3 py-2 font-mono text-[11px] text-slate-500">{st.nisn}</td>
+                          <td className="px-3 py-2 text-center font-bold text-slate-400 tabular-nums">{idx + 1}</td>
+                          <td className="px-3 py-2 font-mono text-[11px] text-slate-500 tabular-nums">{st.nisn}</td>
                           <td className="px-3 py-2 font-extrabold text-slate-900">{st.name}</td>
 
                           {matrixViewMode === 'compact' ? (
@@ -1702,7 +1697,7 @@ export const AnalisisAsesmenView: React.FC = () => {
                                 ).length;
 
                                 return (
-                                  <td className="px-3 py-2 text-center border-x border-slate-100 bg-teal-50/20">
+                                  <td className="px-3 py-2 text-center border-x border-slate-100 bg-sky-50/20">
                                     <div className="space-y-1">
                                       <input
                                         type="text"
@@ -1711,10 +1706,10 @@ export const AnalisisAsesmenView: React.FC = () => {
                                         onChange={(e) =>
                                           handleStudentCompactAnswerChange(st.id, 'Pilihan Jamak', e.target.value)
                                         }
-                                        className="w-full px-2.5 py-1 text-center font-mono font-bold text-xs uppercase tracking-wider border border-teal-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500 bg-white text-teal-950"
+                                        className="w-full px-2.5 py-1 text-center font-mono font-bold text-xs uppercase tracking-wider border border-sky-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-600 bg-white text-slate-900"
                                       />
-                                      <div className="flex items-center justify-center gap-1.5 text-[10px]">
-                                        <span className="px-1.5 py-0.5 rounded font-black bg-teal-100 text-teal-800">
+                                      <div className="flex items-center justify-center gap-1.5 text-[10px] tabular-nums">
+                                        <span className="px-1.5 py-0.5 rounded font-black bg-sky-100 text-sky-800">
                                           {totalPgCorrect}/{pgQuestions.length} Benar
                                         </span>
                                         <span className="px-1.5 py-0.5 rounded font-extrabold bg-slate-100 text-slate-700">
@@ -1745,9 +1740,9 @@ export const AnalisisAsesmenView: React.FC = () => {
                                         onChange={(e) =>
                                           handleStudentCompactAnswerChange(st.id, 'Kompleks', e.target.value)
                                         }
-                                        className="w-full px-2.5 py-1 text-center font-mono font-bold text-xs uppercase tracking-wider border border-indigo-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white text-indigo-950"
+                                        className="w-full px-2.5 py-1 text-center font-mono font-bold text-xs uppercase tracking-wider border border-indigo-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-600 bg-white text-indigo-950"
                                       />
-                                      <div className="flex items-center justify-center gap-1.5 text-[10px]">
+                                      <div className="flex items-center justify-center gap-1.5 text-[10px] tabular-nums">
                                         <span className="px-1.5 py-0.5 rounded font-black bg-indigo-100 text-indigo-800">
                                           {totalKmpCorrect}/{kmpQuestions.length} Benar
                                         </span>
@@ -1770,7 +1765,7 @@ export const AnalisisAsesmenView: React.FC = () => {
                                 ).length;
 
                                 return (
-                                  <td className="px-3 py-2 text-center border-x border-slate-100 bg-emerald-50/20">
+                                  <td className="px-3 py-2 text-center border-x border-slate-100 bg-slate-50/40">
                                     <div className="space-y-1">
                                       <input
                                         type="text"
@@ -1779,10 +1774,10 @@ export const AnalisisAsesmenView: React.FC = () => {
                                         onChange={(e) =>
                                           handleStudentCompactAnswerChange(st.id, 'Menjodohkan', e.target.value)
                                         }
-                                        className="w-full px-2.5 py-1 text-center font-mono font-bold text-xs uppercase tracking-wider border border-emerald-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500 bg-white text-emerald-950"
+                                        className="w-full px-2.5 py-1 text-center font-mono font-bold text-xs uppercase tracking-wider border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-600 bg-white text-slate-900"
                                       />
-                                      <div className="flex items-center justify-center gap-1.5 text-[10px]">
-                                        <span className="px-1.5 py-0.5 rounded font-black bg-emerald-100 text-emerald-800">
+                                      <div className="flex items-center justify-center gap-1.5 text-[10px] tabular-nums">
+                                        <span className="px-1.5 py-0.5 rounded font-black bg-indigo-100 text-indigo-800">
                                           {totalMjdCorrect}/{mjdQuestions.length} Benar
                                         </span>
                                         <span className="px-1.5 py-0.5 rounded font-extrabold bg-slate-100 text-slate-700">
@@ -1847,71 +1842,71 @@ export const AnalisisAsesmenView: React.FC = () => {
                               const currentAns = qAnswers[q.number] !== undefined ? qAnswers[q.number] : '';
                               const currentVal = qScores[q.number] !== undefined ? qScores[q.number] : '';
 
-                              if (isObj) {
-                                const isCorrect = q.answerKey && isAnswerCorrect(currentAns, q.answerKey, q.type);
+                                if (isObj) {
+                                  const isCorrect = q.answerKey && isAnswerCorrect(currentAns, q.answerKey, q.type);
+                                  return (
+                                    <td key={q.number} className="px-2 py-1.5 text-center border-x border-slate-100 bg-sky-50/20">
+                                      <div className="space-y-1">
+                                        <input
+                                          type="text"
+                                          placeholder={q.type === 'Pilihan Jamak' ? 'A/B/C' : 'Jawaban'}
+                                          value={currentAns}
+                                          onChange={(e) => handleStudentAnswerChange(st.id, q.number, e.target.value)}
+                                          className="w-16 px-1.5 py-1 text-center font-bold text-xs uppercase border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-600 bg-white"
+                                        />
+                                        <div className="flex items-center justify-center gap-1">
+                                          <span
+                                            className={`px-1.5 py-0.5 rounded text-[10px] font-black tabular-nums ${
+                                              isCorrect
+                                                ? 'bg-emerald-100 text-emerald-800'
+                                                : currentAns
+                                                ? 'bg-rose-100 text-rose-800'
+                                                : 'bg-slate-100 text-slate-500'
+                                            }`}
+                                          >
+                                            Skor: {currentVal}
+                                          </span>
+                                        </div>
+                                      </div>
+                                    </td>
+                                  );
+                                }
+
                                 return (
-                                  <td key={q.number} className="px-2 py-1.5 text-center border-x border-slate-100 bg-teal-50/20">
+                                  <td key={q.number} className="px-2 py-1.5 text-center border-x border-slate-100 bg-indigo-50/20">
                                     <div className="space-y-1">
                                       <input
-                                        type="text"
-                                        placeholder={q.type === 'Pilihan Jamak' ? 'A/B/C' : 'Jawaban'}
-                                        value={currentAns}
-                                        onChange={(e) => handleStudentAnswerChange(st.id, q.number, e.target.value)}
-                                        className="w-16 px-1.5 py-1 text-center font-bold text-xs uppercase border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500 bg-white"
+                                        type="number"
+                                        min={0}
+                                        max={q.maxScore}
+                                        step={0.5}
+                                        value={currentVal}
+                                        onChange={(e) => handleScoreChange(st.id, q.number, e.target.value)}
+                                        className="w-16 px-1.5 py-1 text-center font-bold text-xs tabular-nums border border-indigo-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-600 bg-white"
                                       />
-                                      <div className="flex items-center justify-center gap-1">
-                                        <span
-                                          className={`px-1.5 py-0.5 rounded text-[10px] font-black ${
-                                            isCorrect
-                                              ? 'bg-emerald-100 text-emerald-800'
-                                              : currentAns
-                                              ? 'bg-rose-100 text-rose-800'
-                                              : 'bg-slate-100 text-slate-500'
-                                          }`}
-                                        >
-                                          Skor: {currentVal}
-                                        </span>
+                                      <div className="text-[9px] text-indigo-600 font-bold tabular-nums">
+                                        Manual / {q.maxScore}
                                       </div>
                                     </div>
                                   </td>
                                 );
-                              }
+                              })
+                            )}
 
-                              return (
-                                <td key={q.number} className="px-2 py-1.5 text-center border-x border-slate-100 bg-indigo-50/20">
-                                  <div className="space-y-1">
-                                    <input
-                                      type="number"
-                                      min={0}
-                                      max={q.maxScore}
-                                      step={0.5}
-                                      value={currentVal}
-                                      onChange={(e) => handleScoreChange(st.id, q.number, e.target.value)}
-                                      className="w-16 px-1.5 py-1 text-center font-bold text-xs border border-indigo-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white"
-                                    />
-                                    <div className="text-[9px] text-indigo-600 font-bold">
-                                      Manual / {q.maxScore}
-                                    </div>
-                                  </div>
-                                </td>
-                              );
-                            })
-                          )}
-
-                          <td className="px-3 py-2 text-center font-black text-slate-900 bg-slate-50/80">
-                            {totalScore} <span className="text-[10px] text-slate-400 font-normal">/ {maxPossible}</span>
-                          </td>
-                          <td className="px-3 py-2 text-center bg-slate-50/80">
-                            <span
-                              className={`px-2 py-0.5 rounded-full text-[11px] font-black ${
-                                isTuntas
-                                  ? 'bg-emerald-100 text-emerald-800'
-                                  : 'bg-rose-100 text-rose-800'
-                              }`}
-                            >
-                              {pct}%
-                            </span>
-                          </td>
+                            <td className="px-3 py-2 text-center font-black text-slate-900 bg-slate-50/80 tabular-nums">
+                              {totalScore} <span className="text-[10px] text-slate-400 font-normal">/ {maxPossible}</span>
+                            </td>
+                            <td className="px-3 py-2 text-center bg-slate-50/80">
+                              <span
+                                className={`px-2 py-0.5 rounded-full text-[11px] font-black tabular-nums ${
+                                  isTuntas
+                                    ? 'bg-emerald-100 text-emerald-800'
+                                    : 'bg-rose-100 text-rose-800'
+                                }`}
+                              >
+                                {pct}%
+                              </span>
+                            </td>
                         </tr>
                       );
                     })
@@ -1932,14 +1927,14 @@ export const AnalisisAsesmenView: React.FC = () => {
                 Tabel Analisis Ketuntasan Belajar Siswa
               </h2>
               <p className="text-xs text-slate-500">
-                Ambang Batas KKTP: <span className="font-bold text-teal-700">{currentRecord?.kktp}</span>. Siswa dengan nilai &ge; KKTP dinyatakan <span className="font-bold text-emerald-700">TUNTAS</span>.
+                Ambang Batas KKTP: <span className="font-bold text-indigo-700 tabular-nums">{currentRecord?.kktp}</span>. Siswa dengan nilai &ge; KKTP dinyatakan <span className="font-bold text-emerald-700">TUNTAS</span>.
               </p>
             </div>
             <div className="text-right">
               <span className="text-xs font-semibold text-slate-500">
                 Ketuntasan Klasikal:{' '}
               </span>
-              <span className="text-base font-black text-teal-800">
+              <span className="text-base font-black text-indigo-700 tabular-nums">
                 {analysisResult.summary.classicalMasteryPercent}%
               </span>
             </div>
@@ -1962,15 +1957,15 @@ export const AnalisisAsesmenView: React.FC = () => {
               <tbody className="divide-y divide-slate-100 bg-white font-medium">
                 {analysisResult.studentMasteryList.map((st, idx) => (
                   <tr key={st.studentId} className="hover:bg-slate-50">
-                    <td className="px-3 py-2.5 text-center font-bold text-slate-400">{idx + 1}</td>
-                    <td className="px-3 py-2.5 font-mono text-slate-500">{st.nisn}</td>
+                    <td className="px-3 py-2.5 text-center font-bold text-slate-400 tabular-nums">{idx + 1}</td>
+                    <td className="px-3 py-2.5 font-mono text-slate-500 tabular-nums">{st.nisn}</td>
                     <td className="px-3 py-2.5 font-extrabold text-slate-900">{st.studentName}</td>
-                    <td className="px-3 py-2.5 text-center font-bold text-slate-800">{st.totalScore}</td>
-                    <td className="px-3 py-2.5 text-center text-slate-500">{st.maxPossibleScore}</td>
-                    <td className="px-3 py-2.5 text-center font-black text-slate-900 text-sm">
+                    <td className="px-3 py-2.5 text-center font-bold text-slate-800 tabular-nums">{st.totalScore}</td>
+                    <td className="px-3 py-2.5 text-center text-slate-500 tabular-nums">{st.maxPossibleScore}</td>
+                    <td className="px-3 py-2.5 text-center font-black text-slate-900 text-sm tabular-nums">
                       {st.percentageScore}%
                     </td>
-                    <td className="px-3 py-2.5 text-center text-slate-500 font-bold">{currentRecord?.kktp}</td>
+                    <td className="px-3 py-2.5 text-center text-slate-500 font-bold tabular-nums">{currentRecord?.kktp}</td>
                     <td className="px-3 py-2.5 text-center">
                       {st.isTuntas ? (
                         <span className="inline-flex items-center gap-1 px-3 py-1 bg-emerald-100 text-emerald-800 font-extrabold text-[11px] rounded-full border border-emerald-200 shadow-2xs">
@@ -2004,9 +1999,9 @@ export const AnalisisAsesmenView: React.FC = () => {
                 Analisis Indeks Kesukaran ($P$) & Indeks Daya Pembeda ($D$) berdasarkan sampel Kelompok Atas ($N_A$) dan Kelompok Bawah ($N_B$) sebesar 27%.
               </p>
             </div>
-            <div className="bg-amber-50 border border-amber-200 p-2.5 rounded-2xl text-[11px] text-amber-900 flex items-center gap-2">
-              <Info className="w-4 h-4 text-amber-600 shrink-0" />
-              <span>
+            <div className="bg-sky-50 border border-sky-200 p-2.5 rounded-2xl text-[11px] text-sky-900 flex items-center gap-2">
+              <Info className="w-4 h-4 text-sky-600 shrink-0" />
+              <span className="tabular-nums">
                 Sampel Kelompok Atas/Bawah: <strong>{analysisResult.summary.highGroupCount} Siswa</strong> dari total {analysisResult.summary.totalStudents} siswa.
               </span>
             </div>
@@ -2020,7 +2015,7 @@ export const AnalisisAsesmenView: React.FC = () => {
                   <th className="px-3 py-3 font-bold min-w-[110px]">Jenis Soal</th>
                   <th className="px-3 py-3 font-bold text-center">Skor Maks</th>
                   <th className="px-3 py-3 font-bold text-center">Rerata Total</th>
-                  <th className="px-3 py-3 font-bold text-center bg-teal-900">Rerata Kel. Atas ($N_A$)</th>
+                  <th className="px-3 py-3 font-bold text-center bg-indigo-900">Rerata Kel. Atas ($N_A$)</th>
                   <th className="px-3 py-3 font-bold text-center bg-slate-900">Rerata Kel. Bawah ($N_B$)</th>
                   <th className="px-3 py-3 font-bold text-center min-w-[140px]">
                     Indeks Kesukaran ($P$)
@@ -2037,23 +2032,23 @@ export const AnalisisAsesmenView: React.FC = () => {
                 {analysisResult.itemAnalysisList.map((q) => {
                   return (
                     <tr key={q.questionNumber} className="hover:bg-slate-50">
-                      <td className="px-3 py-3 text-center font-black text-slate-900">{q.questionNumber}</td>
+                      <td className="px-3 py-3 text-center font-black text-slate-900 tabular-nums">{q.questionNumber}</td>
                       <td className="px-3 py-3 font-bold text-slate-700">{q.type}</td>
-                      <td className="px-3 py-3 text-center font-bold text-slate-800">{q.maxScore}</td>
-                      <td className="px-3 py-3 text-center font-bold text-slate-800">{q.avgScoreAll}</td>
-                      <td className="px-3 py-3 text-center font-black text-teal-800 bg-teal-50/50">{q.highGroupAvg}</td>
-                      <td className="px-3 py-3 text-center font-black text-slate-800 bg-slate-50/50">{q.lowGroupAvg}</td>
+                      <td className="px-3 py-3 text-center font-bold text-slate-800 tabular-nums">{q.maxScore}</td>
+                      <td className="px-3 py-3 text-center font-bold text-slate-800 tabular-nums">{q.avgScoreAll}</td>
+                      <td className="px-3 py-3 text-center font-black text-indigo-800 bg-indigo-50/50 tabular-nums">{q.highGroupAvg}</td>
+                      <td className="px-3 py-3 text-center font-black text-slate-800 bg-slate-50/50 tabular-nums">{q.lowGroupAvg}</td>
 
                       <td className="px-3 py-3 text-center">
                         <div className="space-y-0.5">
-                          <span className="font-mono font-bold text-slate-900">{q.difficultyIndex}</span>
+                          <span className="font-mono font-bold text-slate-900 tabular-nums">{q.difficultyIndex}</span>
                           <div>
                             <span
                               className={`px-2 py-0.5 rounded-full text-[10px] font-black ${
                                 q.difficultyCategory === 'Soal mudah'
-                                  ? 'bg-cyan-100 text-cyan-800'
+                                  ? 'bg-sky-100 text-sky-800'
                                   : q.difficultyCategory === 'Soal sedang'
-                                  ? 'bg-blue-100 text-blue-800'
+                                  ? 'bg-indigo-100 text-indigo-800'
                                   : 'bg-amber-100 text-amber-800'
                               }`}
                             >
@@ -2065,14 +2060,14 @@ export const AnalisisAsesmenView: React.FC = () => {
 
                       <td className="px-3 py-3 text-center">
                         <div className="space-y-0.5">
-                          <span className="font-mono font-bold text-slate-900">{q.discriminationIndex}</span>
+                          <span className="font-mono font-bold text-slate-900 tabular-nums">{q.discriminationIndex}</span>
                           <div>
                             <span
                               className={`px-2 py-0.5 rounded-full text-[10px] font-black ${
                                 q.discriminationCategory === 'baik, soal diterima'
                                   ? 'bg-emerald-100 text-emerald-800'
                                   : q.discriminationCategory === 'cukup baik, soal diperbaiki'
-                                  ? 'bg-yellow-100 text-yellow-800'
+                                  ? 'bg-amber-100 text-amber-800'
                                   : 'bg-rose-100 text-rose-800'
                               }`}
                             >
@@ -2106,8 +2101,8 @@ export const AnalisisAsesmenView: React.FC = () => {
             <div>
               <h4 className="font-bold text-slate-900 mb-1">Tingkat Kesukaran:</h4>
               <ul className="space-y-1 text-slate-600 text-[11px]">
-                <li>• <strong className="text-cyan-800">Soal mudah ($P &gt; 0.70$)</strong>: Soal cenderung gampang dijawab oleh sebagian besar siswa.</li>
-                <li>• <strong className="text-blue-800">Soal sedang ($0.30 \le P \le 0.70$)</strong>: Soal ideal dengan tingkat proporsi sedang.</li>
+                <li>• <strong className="text-sky-800">Soal mudah ($P &gt; 0.70$)</strong>: Soal cenderung gampang dijawab oleh sebagian besar siswa.</li>
+                <li>• <strong className="text-indigo-800">Soal sedang ($0.30 \le P \le 0.70$)</strong>: Soal ideal dengan tingkat proporsi sedang.</li>
                 <li>• <strong className="text-amber-800">Soal sulit ($P &lt; 0.30$)</strong>: Soal sulit yang hanya dijawab benar oleh sedikit siswa.</li>
               </ul>
             </div>
@@ -2115,7 +2110,7 @@ export const AnalisisAsesmenView: React.FC = () => {
               <h4 className="font-bold text-slate-900 mb-1">Daya Pembeda:</h4>
               <ul className="space-y-1 text-slate-600 text-[11px]">
                 <li>• <strong className="text-emerald-800">baik, soal diterima ($D \ge 0.40$)</strong>: Sangat mampu membedakan kelompok atas dan bawah.</li>
-                <li>• <strong className="text-yellow-800">cukup baik, soal diperbaiki ($0.20 \le D &lt; 0.40$)</strong>: Cukup baik, disarankan sedikit revisi redaksi.</li>
+                <li>• <strong className="text-amber-800">cukup baik, soal diperbaiki ($0.20 \le D &lt; 0.40$)</strong>: Cukup baik, disarankan sedikit revisi redaksi.</li>
                 <li>• <strong className="text-rose-800">kurang, soal perlu direvisi ($D &lt; 0.20$)</strong>: Daya pembeda lemah, perlu direvisi atau diganti.</li>
               </ul>
             </div>
@@ -2130,7 +2125,7 @@ export const AnalisisAsesmenView: React.FC = () => {
             {/* Fixed Modal Header */}
             <div className="p-4 sm:p-6 pb-3 border-b border-slate-100 flex items-center justify-between shrink-0 bg-white">
               <div className="flex items-center gap-2.5">
-                <div className="w-10 h-10 rounded-xl bg-teal-100 text-teal-800 flex items-center justify-center shrink-0">
+                <div className="w-10 h-10 rounded-xl bg-indigo-100 text-indigo-700 flex items-center justify-center shrink-0">
                   <Settings className="w-5 h-5" />
                 </div>
                 <div>
@@ -2147,7 +2142,7 @@ export const AnalisisAsesmenView: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setShowConfigModal(false)}
-                className="p-1.5 text-slate-400 hover:text-slate-600 rounded-lg hover:bg-slate-100 transition-colors"
+                className="p-1.5 text-slate-400 hover:text-slate-600 rounded-lg hover:bg-slate-100 transition-colors cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -2165,7 +2160,7 @@ export const AnalisisAsesmenView: React.FC = () => {
                       onChange={(e) => setConfigTitle(e.target.value)}
                       placeholder="Misal: Sumatif Akhir Semester IPAS"
                       required
-                      className="w-full px-3 py-2 text-xs border border-slate-300 rounded-xl focus:ring-2 focus:ring-teal-500 focus:outline-none"
+                      className="w-full px-3 py-2 text-xs border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-600 focus:outline-none"
                     />
                   </div>
                   <div>
@@ -2177,7 +2172,7 @@ export const AnalisisAsesmenView: React.FC = () => {
                       value={configKktp}
                       onChange={(e) => setConfigKktp(Number(e.target.value))}
                       required
-                      className="w-full px-3 py-2 text-xs border border-slate-300 rounded-xl font-bold text-teal-800 focus:ring-2 focus:ring-teal-500 focus:outline-none"
+                      className="w-full px-3 py-2 text-xs border border-slate-300 rounded-xl font-bold text-indigo-800 tabular-nums focus:ring-2 focus:ring-indigo-600 focus:outline-none"
                     />
                   </div>
                 </div>
@@ -2187,7 +2182,7 @@ export const AnalisisAsesmenView: React.FC = () => {
                   <select
                     value={configSubject}
                     onChange={(e) => setConfigSubject(e.target.value)}
-                    className="w-full px-3 py-2 text-xs border border-slate-300 rounded-xl focus:ring-2 focus:ring-teal-500 focus:outline-none bg-white"
+                    className="w-full px-3 py-2 text-xs border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-600 focus:outline-none bg-white"
                   >
                     {subjects.map((s) => (
                       <option key={s.id} value={s.code}>
@@ -2201,7 +2196,7 @@ export const AnalisisAsesmenView: React.FC = () => {
                 <div className="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-3">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div className="flex items-center gap-2">
-                      <Layers className="w-4 h-4 text-teal-700" />
+                      <Layers className="w-4 h-4 text-indigo-700" />
                       <span className="text-xs font-extrabold text-slate-800">
                         Pengaturan Jumlah Soal & Skor Tiap Butir Soal per Jenis Soal
                       </span>
@@ -2209,7 +2204,7 @@ export const AnalisisAsesmenView: React.FC = () => {
                     <button
                       type="button"
                       onClick={handleApplyBatchCounts}
-                      className="px-3 py-1.5 bg-teal-700 hover:bg-teal-800 text-white font-extrabold text-xs rounded-xl shadow-xs transition-all flex items-center gap-1.5"
+                      className="px-3 py-1.5 bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-xs rounded-xl shadow-xs transition-all flex items-center gap-1.5 cursor-pointer"
                     >
                       <Check className="w-3.5 h-3.5" />
                       Terapkan Jumlah & Skor Soal
@@ -2239,7 +2234,7 @@ export const AnalisisAsesmenView: React.FC = () => {
                                   [t]: Math.max(0, Number(e.target.value)),
                                 })
                               }
-                              className="w-full px-2 py-1 text-center font-bold text-xs border border-slate-300 rounded-lg focus:ring-2 focus:ring-teal-500 bg-slate-50/50"
+                              className="w-full px-2 py-1 text-center font-bold text-xs tabular-nums border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-600 bg-slate-50/50"
                             />
                           </div>
 
@@ -2258,7 +2253,7 @@ export const AnalisisAsesmenView: React.FC = () => {
                                   [t]: Math.max(1, Number(e.target.value)),
                                 })
                               }
-                              className="w-full px-2 py-1 text-center font-bold text-teal-800 text-xs border border-slate-300 rounded-lg focus:ring-2 focus:ring-teal-500 bg-teal-50/30"
+                              className="w-full px-2 py-1 text-center font-bold text-indigo-800 text-xs tabular-nums border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-600 bg-indigo-50/30"
                             />
                           </div>
                         </div>
@@ -2271,41 +2266,38 @@ export const AnalisisAsesmenView: React.FC = () => {
                 </div>
 
                 {/* Form Input Kunci Jawaban Ringkas (Format Cepat) */}
-                <div className="bg-gradient-to-r from-amber-50 via-orange-50 to-amber-50/60 border border-amber-200/80 rounded-2xl p-4 space-y-3 shadow-xs">
+                <div className="bg-indigo-50/70 border border-indigo-200 rounded-2xl p-4 space-y-3 shadow-xs">
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2">
-                      <div className="w-8 h-8 rounded-lg bg-amber-500 text-white flex items-center justify-center shrink-0 shadow-xs">
+                      <div className="w-8 h-8 rounded-lg bg-indigo-600 text-white flex items-center justify-center shrink-0 shadow-xs">
                         <KeyRound className="w-4 h-4" />
                       </div>
                       <div>
-                        <h4 className="text-xs font-black text-amber-950 uppercase tracking-wide">
+                        <h4 className="text-xs font-black text-slate-900 uppercase tracking-wide">
                           Input Kunci Jawaban Ringkas (Format Cepat)
                         </h4>
-                        <p className="text-[11px] text-amber-800">
+                        <p className="text-[11px] text-slate-600">
                           Isi/tempel seluruh kunci jawaban secara sekaligus dengan format ringkas yang praktis.
                         </p>
                       </div>
                     </div>
-                    <span className="px-2.5 py-1 bg-amber-200/70 text-amber-900 text-[10px] font-extrabold rounded-full">
-                      Fitur Ringkas
-                    </span>
                   </div>
 
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-3 pt-1">
                     {/* Input Pilihan Jamak */}
-                    <div className="bg-white p-3 rounded-xl border border-amber-200 space-y-1.5 shadow-2xs">
+                    <div className="bg-white p-3 rounded-xl border border-indigo-200 space-y-1.5 shadow-2xs">
                       <div className="flex items-center justify-between">
                         <label className="text-[11px] font-bold text-slate-800">
                           Pilihan Jamak ({configQuestions.filter((q) => q.type === 'Pilihan Jamak').length} Soal)
                         </label>
-                        <span className="text-[10px] text-teal-700 font-extrabold">per 5 huruf (-)</span>
+                        <span className="text-[10px] text-sky-700 font-extrabold">per 5 huruf (-)</span>
                       </div>
                       <input
                         type="text"
                         placeholder="Misal: DBBAA-ACABD-CAACA"
                         value={pgKeyInput}
                         onChange={(e) => handlePgCompactChange(e.target.value)}
-                        className="w-full px-2.5 py-1.5 text-xs font-mono font-bold uppercase tracking-wider border border-amber-300 rounded-lg focus:ring-2 focus:ring-amber-500 focus:outline-none bg-amber-50/30 text-amber-950"
+                        className="w-full px-2.5 py-1.5 text-xs font-mono font-bold uppercase tracking-wider border border-indigo-300 rounded-lg focus:ring-2 focus:ring-indigo-600 focus:outline-none bg-indigo-50/30 text-indigo-950"
                       />
                       <p className="text-[10px] text-slate-500">
                         Contoh: <code>DBBAA-ACABD-CAACA</code>
@@ -2313,7 +2305,7 @@ export const AnalisisAsesmenView: React.FC = () => {
                     </div>
 
                     {/* Input Kompleks */}
-                    <div className="bg-white p-3 rounded-xl border border-amber-200 space-y-1.5 shadow-2xs">
+                    <div className="bg-white p-3 rounded-xl border border-indigo-200 space-y-1.5 shadow-2xs">
                       <div className="flex items-center justify-between">
                         <label className="text-[11px] font-bold text-slate-800">
                           Kompleks ({configQuestions.filter((q) => q.type === 'Kompleks').length} Soal)
@@ -2325,7 +2317,7 @@ export const AnalisisAsesmenView: React.FC = () => {
                         placeholder="Misal: CB, AD, BC, AC, BC"
                         value={kmpKeyInput}
                         onChange={(e) => handleKmpCompactChange(e.target.value)}
-                        className="w-full px-2.5 py-1.5 text-xs font-mono font-bold uppercase tracking-wider border border-amber-300 rounded-lg focus:ring-2 focus:ring-amber-500 focus:outline-none bg-amber-50/30 text-amber-950"
+                        className="w-full px-2.5 py-1.5 text-xs font-mono font-bold uppercase tracking-wider border border-indigo-300 rounded-lg focus:ring-2 focus:ring-indigo-600 focus:outline-none bg-indigo-50/30 text-indigo-950"
                       />
                       <p className="text-[10px] text-slate-500">
                         Contoh: <code>CB, AD, BC, AC, BC</code>
@@ -2333,19 +2325,19 @@ export const AnalisisAsesmenView: React.FC = () => {
                     </div>
 
                     {/* Input Menjodohkan */}
-                    <div className="bg-white p-3 rounded-xl border border-amber-200 space-y-1.5 shadow-2xs">
+                    <div className="bg-white p-3 rounded-xl border border-indigo-200 space-y-1.5 shadow-2xs">
                       <div className="flex items-center justify-between">
                         <label className="text-[11px] font-bold text-slate-800">
                           Menjodohkan ({configQuestions.filter((q) => q.type === 'Menjodohkan').length} Soal)
                         </label>
-                        <span className="text-[10px] text-emerald-700 font-extrabold">tanpa spasi</span>
+                        <span className="text-[10px] text-slate-700 font-extrabold">tanpa spasi</span>
                       </div>
                       <input
                         type="text"
                         placeholder="Misal: BDAFC"
                         value={mjdKeyInput}
                         onChange={(e) => handleMjdCompactChange(e.target.value)}
-                        className="w-full px-2.5 py-1.5 text-xs font-mono font-bold uppercase tracking-wider border border-amber-300 rounded-lg focus:ring-2 focus:ring-amber-500 focus:outline-none bg-amber-50/30 text-amber-950"
+                        className="w-full px-2.5 py-1.5 text-xs font-mono font-bold uppercase tracking-wider border border-indigo-300 rounded-lg focus:ring-2 focus:ring-indigo-600 focus:outline-none bg-indigo-50/30 text-indigo-950"
                       />
                       <p className="text-[10px] text-slate-500">
                         Contoh: <code>BDAFC</code>
@@ -2366,7 +2358,7 @@ export const AnalisisAsesmenView: React.FC = () => {
                     <button
                       type="button"
                       onClick={handleAddQuestionRow}
-                      className="text-xs text-teal-700 hover:text-teal-900 font-bold flex items-center gap-1"
+                      className="text-xs text-indigo-700 hover:text-indigo-900 font-bold flex items-center gap-1 cursor-pointer"
                     >
                       <Plus className="w-3.5 h-3.5" />
                       Tambah Manual 1 Soal
@@ -2417,7 +2409,7 @@ export const AnalisisAsesmenView: React.FC = () => {
                                     }
                                     value={q.answerKey || ''}
                                     onChange={(e) => handleUpdateQuestion(idx, 'answerKey', e.target.value.toUpperCase())}
-                                    className="w-full px-2 py-1 text-xs font-bold border border-amber-300 bg-amber-50/50 rounded-lg uppercase focus:ring-2 focus:ring-amber-500"
+                                    className="w-full px-2 py-1 text-xs font-bold border border-indigo-300 bg-indigo-50/40 rounded-lg uppercase focus:ring-2 focus:ring-indigo-600 focus:outline-none"
                                   />
                                 ) : (
                                   <span className="inline-block px-2.5 py-1 text-[10px] font-semibold text-slate-400 bg-slate-100 rounded-md">
@@ -2432,14 +2424,14 @@ export const AnalisisAsesmenView: React.FC = () => {
                                   max={100}
                                   value={q.maxScore}
                                   onChange={(e) => handleUpdateQuestion(idx, 'maxScore', Number(e.target.value))}
-                                  className="w-20 px-2 py-1 text-center font-bold border border-slate-300 rounded-lg"
+                                  className="w-20 px-2 py-1 text-center font-bold tabular-nums border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-600 focus:outline-none"
                                 />
                               </td>
                               <td className="px-3 py-2 text-center">
                                 <button
                                   type="button"
                                   onClick={() => handleDeleteQuestion(idx)}
-                                  className="text-slate-400 hover:text-rose-600 p-1"
+                                  className="text-slate-400 hover:text-rose-600 p-1 cursor-pointer"
                                 >
                                   <Trash2 className="w-3.5 h-3.5" />
                                 </button>
@@ -2458,13 +2450,13 @@ export const AnalisisAsesmenView: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setShowConfigModal(false)}
-                  className="px-4 py-2 border border-slate-300 hover:bg-slate-100 text-slate-700 font-bold text-xs rounded-xl transition-colors"
+                  className="px-4 py-2 border border-slate-300 hover:bg-slate-100 text-slate-700 font-bold text-xs rounded-xl transition-colors cursor-pointer"
                 >
                   Batal
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2 bg-teal-700 hover:bg-teal-800 text-white font-bold text-xs rounded-xl shadow-sm transition-colors flex items-center gap-1.5"
+                  className="px-5 py-2 bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs rounded-xl shadow-sm transition-colors flex items-center gap-1.5 cursor-pointer"
                 >
                   {isCreatingNew ? (
                     <>
@@ -2612,7 +2604,7 @@ export const AnalisisAsesmenView: React.FC = () => {
           <div className="bg-white rounded-3xl p-6 max-w-md w-full space-y-4 shadow-2xl border border-slate-200">
             <div className="flex items-center justify-between pb-3 border-b border-slate-100">
               <div className="flex items-center gap-2">
-                <Sparkles className="w-5 h-5 text-amber-500" />
+                <Sparkles className="w-5 h-5 text-indigo-600" />
                 <h3 className="text-base font-extrabold text-slate-900">
                   Hasil Verification CTT Unit Test
                 </h3>

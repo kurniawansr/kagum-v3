@@ -225,11 +225,11 @@ export const TeacherKalenderPendidikanView: React.FC = () => {
       <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs print:hidden">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-slate-100">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center font-bold">
+            <div className="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-700 flex items-center justify-center font-bold">
               <CalendarIcon className="w-5 h-5" />
             </div>
             <div>
-              <h2 className="text-lg font-bold text-slate-800">Preview Kalender Pendidikan 12 Bulan</h2>
+              <h2 className="text-lg font-bold text-slate-900">Preview Kalender Pendidikan 12 Bulan</h2>
               <p className="text-xs text-slate-500">
                 Tahun Ajaran {schoolProfile.tahunAjaran} • Tampilan resmi kalender pendidikan, libur nasional & agenda madrasah
               </p>
@@ -250,7 +250,7 @@ export const TeacherKalenderPendidikanView: React.FC = () => {
 
             <button
               onClick={handlePrint}
-              className="flex items-center gap-1.5 px-4 py-2 bg-indigo-700 hover:bg-indigo-800 text-white font-bold text-xs rounded-xl shadow-xs transition-colors cursor-pointer"
+              className="flex items-center gap-1.5 px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs rounded-xl shadow-xs transition-colors cursor-pointer"
             >
               <Printer className="w-4 h-4" />
               Cetak Kaldik
@@ -258,9 +258,9 @@ export const TeacherKalenderPendidikanView: React.FC = () => {
 
             <button
               onClick={handleExportExcel}
-              className="flex items-center gap-1.5 px-3 py-2 bg-teal-50 hover:bg-teal-100 text-teal-800 border border-teal-200 font-semibold text-xs rounded-xl transition-colors cursor-pointer"
+              className="flex items-center gap-1.5 px-3 py-2 bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-200 font-semibold text-xs rounded-xl transition-colors cursor-pointer"
             >
-              <FileSpreadsheet className="w-4 h-4 text-teal-600" />
+              <FileSpreadsheet className="w-4 h-4 text-sky-600" />
               Excel
             </button>
           </div>
@@ -268,17 +268,17 @@ export const TeacherKalenderPendidikanView: React.FC = () => {
 
         {/* Summary Stats Badges */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-4">
-          <div className="p-3 bg-emerald-50 border border-emerald-100 rounded-xl flex items-center justify-between">
-            <span className="text-xs text-emerald-800 font-medium">Total Hari Efektif Belajar (HEB):</span>
-            <span className="text-sm font-black text-emerald-900">{totalEffectiveYear} Hari</span>
+          <div className="p-3 bg-indigo-50 border border-indigo-100 rounded-xl flex items-center justify-between">
+            <span className="text-xs text-indigo-800 font-medium">Total Hari Efektif Belajar (HEB):</span>
+            <span className="text-sm font-black text-indigo-950 tabular-nums">{totalEffectiveYear} Hari</span>
           </div>
           <div className="p-3 bg-rose-50 border border-rose-100 rounded-xl flex items-center justify-between">
             <span className="text-xs text-rose-800 font-medium">Total Hari Libur:</span>
-            <span className="text-sm font-black text-rose-900">{totalHolidaysYear} Hari</span>
+            <span className="text-sm font-black text-rose-900 tabular-nums">{totalHolidaysYear} Hari</span>
           </div>
-          <div className="p-3 bg-amber-50 border border-amber-100 rounded-xl flex items-center justify-between">
-            <span className="text-xs text-amber-800 font-medium">Total Agenda / Kegiatan:</span>
-            <span className="text-sm font-black text-amber-900">{totalAgendasYear} Agenda</span>
+          <div className="p-3 bg-sky-50 border border-sky-100 rounded-xl flex items-center justify-between">
+            <span className="text-xs text-sky-800 font-medium">Total Agenda / Kegiatan:</span>
+            <span className="text-sm font-black text-sky-900 tabular-nums">{totalAgendasYear} Agenda</span>
           </div>
         </div>
       </div>
@@ -318,8 +318,8 @@ export const TeacherKalenderPendidikanView: React.FC = () => {
             <span className="text-sky-900 font-bold">Agenda Utama</span>
           </div>
           <div className="flex items-center gap-1.5">
-            <span className="w-3.5 h-3.5 rounded bg-emerald-100 border border-emerald-300 inline-block" />
-            <span className="text-emerald-900 font-bold">Kegiatan Khusus</span>
+            <span className="w-3.5 h-3.5 rounded bg-indigo-100 border border-indigo-300 inline-block" />
+            <span className="text-indigo-900 font-bold">Kegiatan Khusus</span>
           </div>
         </div>
 
@@ -340,7 +340,7 @@ export const TeacherKalenderPendidikanView: React.FC = () => {
                     <h3 className="font-extrabold text-slate-900 text-xs uppercase">
                       {eff.monthName} {eff.year}
                     </h3>
-                    <span className="text-[10px] font-bold px-1.5 py-0.5 bg-emerald-100 text-emerald-800 rounded">
+                    <span className="text-[10px] font-bold px-1.5 py-0.5 bg-indigo-50 text-indigo-700 border border-indigo-100 rounded tabular-nums">
                       HEB: {eff.effectiveDays}
                     </span>
                   </div>
@@ -382,7 +382,7 @@ export const TeacherKalenderPendidikanView: React.FC = () => {
                       } else if (agendaEvent) {
                         cellStyle = 'bg-sky-200 text-sky-950 font-bold border border-sky-300/80';
                       } else if (kegiatanEvent) {
-                        cellStyle = 'bg-emerald-100 text-emerald-900 font-bold border border-emerald-300/80';
+                        cellStyle = 'bg-indigo-100 text-indigo-900 font-bold border border-indigo-300/80';
                       }
 
                       const firstEvt = holidayEvent || agendaEvent || kegiatanEvent;
@@ -405,7 +405,7 @@ export const TeacherKalenderPendidikanView: React.FC = () => {
                   <div className="mt-2 pt-1.5 border-t border-slate-100 text-[10px] space-y-0.5">
                     {eff.eventsInMonth.map((evt) => (
                       <div key={evt.id} className="truncate text-slate-700">
-                        <strong className={evt.type === 'libur' ? 'text-rose-600 font-extrabold' : evt.type === 'agenda' ? 'text-sky-700 font-extrabold' : 'text-emerald-700 font-extrabold'}>
+                        <strong className={evt.type === 'libur' ? 'text-rose-600 font-extrabold' : evt.type === 'agenda' ? 'text-sky-700 font-extrabold' : 'text-indigo-700 font-extrabold'}>
                           [{formatIndonesianDateRange(evt.date, evt.endDate)}]:
                         </strong>{' '}
                         {evt.title}
@@ -450,7 +450,7 @@ export const TeacherKalenderPendidikanView: React.FC = () => {
                               ? 'bg-rose-100 text-rose-800'
                               : evt.type === 'agenda'
                               ? 'bg-sky-100 text-sky-900 border border-sky-200'
-                              : 'bg-emerald-100 text-emerald-900 border border-emerald-200'
+                              : 'bg-indigo-100 text-indigo-900 border border-indigo-200'
                           }`}
                         >
                           {evt.type === 'libur' ? 'Hari Libur' : evt.type === 'agenda' ? 'Agenda Utama' : 'Kegiatan'}

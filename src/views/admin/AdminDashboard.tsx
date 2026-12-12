@@ -168,26 +168,26 @@ export const AdminDashboard: React.FC = () => {
   return (
     <div className="space-y-6">
       {/* Top Banner */}
-      <div className="bg-gradient-to-r from-emerald-900 via-teal-900 to-slate-900 rounded-2xl p-6 text-white shadow-lg relative overflow-hidden">
-        <div className="absolute top-0 right-0 transform translate-x-12 -translate-y-12 w-80 h-80 bg-teal-500/10 rounded-full blur-3xl pointer-events-none" />
+      <div className="bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 rounded-2xl p-6 text-white shadow-lg relative overflow-hidden">
+        <div className="absolute top-0 right-0 transform translate-x-12 -translate-y-12 w-80 h-80 bg-indigo-500/15 rounded-full blur-3xl pointer-events-none" />
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 relative z-10">
           <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 bg-white/10 backdrop-blur-md rounded-full text-xs font-bold text-teal-200 mb-2 border border-white/10">
-              <Sparkles className="w-3.5 h-3.5 text-teal-300" />
+            <div className="text-[11px] font-bold uppercase tracking-wider text-indigo-300 flex items-center gap-1.5 mb-2">
+              <Sparkles className="w-3.5 h-3.5 text-sky-400" />
               Panel Administrator Utama
             </div>
-            <h1 className="text-2xl font-black tracking-tight text-white">
+            <h1 className="text-2xl font-extrabold tracking-tight text-white">
               Dashboard Administrasi {schoolProfile?.namaMadrasah || 'Madrasah'}
             </h1>
             <p className="text-xs text-slate-300 mt-1 max-w-2xl">
-              Tahun Ajaran {schoolProfile?.tahunAjaran || '2026/2027'} ({schoolProfile?.semester || 'Ganjil'}) • Kepala Madrasah: {schoolProfile?.namaKepala || '-'}
+              Tahun Ajaran {schoolProfile?.tahunAjaran || '2026/2027'} ({schoolProfile?.semester || 'Ganjil'}) · Kepala Madrasah: {schoolProfile?.namaKepala || '-'}
             </p>
           </div>
 
           <div className="flex items-center gap-2.5">
             <button
               onClick={() => setActiveTab('update-aplikasi')}
-              className="px-3.5 py-2.5 bg-white/10 hover:bg-white/20 text-white font-bold text-xs rounded-xl border border-white/15 transition-all flex items-center gap-1.5 cursor-pointer"
+              className="px-3.5 py-2.5 bg-white/10 hover:bg-white/20 text-white font-bold text-xs rounded-xl border border-white/15 transition-all flex items-center gap-1.5 cursor-pointer whitespace-nowrap shrink-0"
             >
               <ArrowUpRight className="w-4 h-4" />
               Menu Update
@@ -198,72 +198,72 @@ export const AdminDashboard: React.FC = () => {
 
       {/* Top Metric Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-4 gap-4">
-        <div className="bg-white p-4.5 rounded-2xl border border-slate-200/80 shadow-xs flex items-center gap-3.5">
+        <div className="bg-white p-4.5 rounded-2xl border border-slate-200/90 flex items-center gap-3.5">
           <div className="w-11 h-11 rounded-xl bg-indigo-50 border border-indigo-100 text-indigo-600 flex items-center justify-center shrink-0 font-bold">
             <Users className="w-5.5 h-5.5" />
           </div>
           <div>
             <p className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Total Guru</p>
-            <p className="text-2xl font-black text-slate-900 mt-0.5">{totalGuru} <span className="text-xs font-normal text-slate-500">Guru</span></p>
+            <p className="text-2xl font-extrabold text-slate-900 mt-0.5 tabular-nums">{totalGuru} <span className="text-xs font-normal text-slate-500">Guru</span></p>
           </div>
         </div>
 
-        <div className="bg-white p-4.5 rounded-2xl border border-slate-200/80 shadow-xs flex items-center gap-3.5">
-          <div className="w-11 h-11 rounded-xl bg-teal-50 border border-teal-100 text-teal-600 flex items-center justify-center shrink-0 font-bold">
+        <div className="bg-white p-4.5 rounded-2xl border border-slate-200/90 flex items-center gap-3.5">
+          <div className="w-11 h-11 rounded-xl bg-sky-50 border border-sky-100 text-sky-600 flex items-center justify-center shrink-0 font-bold">
             <Building className="w-5.5 h-5.5" />
           </div>
           <div>
             <p className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Total Rombel</p>
-            <p className="text-2xl font-black text-slate-900 mt-0.5">{totalKelas} <span className="text-xs font-normal text-slate-500">Kelas</span></p>
+            <p className="text-2xl font-extrabold text-slate-900 mt-0.5 tabular-nums">{totalKelas} <span className="text-xs font-normal text-slate-500">Kelas</span></p>
           </div>
         </div>
 
-        <div className="bg-white p-4.5 rounded-2xl border border-slate-200/80 shadow-xs flex items-center gap-3.5">
-          <div className="w-11 h-11 rounded-xl bg-emerald-50 border border-emerald-100 text-emerald-600 flex items-center justify-center shrink-0 font-bold">
+        <div className="bg-white p-4.5 rounded-2xl border border-slate-200/90 flex items-center gap-3.5">
+          <div className="w-11 h-11 rounded-xl bg-blue-50 border border-blue-100 text-blue-600 flex items-center justify-center shrink-0 font-bold">
             <GraduationCap className="w-5.5 h-5.5" />
           </div>
           <div>
             <p className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Total Siswa</p>
-            <p className="text-2xl font-black text-slate-900 mt-0.5">{totalSiswa} <span className="text-xs font-normal text-slate-500">Siswa</span></p>
+            <p className="text-2xl font-extrabold text-slate-900 mt-0.5 tabular-nums">{totalSiswa} <span className="text-xs font-normal text-slate-500">Siswa</span></p>
           </div>
         </div>
 
-        <div className="bg-white p-4.5 rounded-2xl border border-slate-200/80 shadow-xs flex items-center gap-3.5">
-          <div className="w-11 h-11 rounded-xl bg-amber-50 border border-amber-100 text-amber-600 flex items-center justify-center shrink-0 font-bold">
+        <div className="bg-white p-4.5 rounded-2xl border border-slate-200/90 flex items-center gap-3.5">
+          <div className="w-11 h-11 rounded-xl bg-violet-50 border border-violet-100 text-violet-600 flex items-center justify-center shrink-0 font-bold">
             <CalendarIcon className="w-5.5 h-5.5" />
           </div>
           <div>
             <p className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Hari Efektif Belajar</p>
-            <p className="text-2xl font-black text-slate-900 mt-0.5">{currentMonthEfficiency.effectiveDays} <span className="text-xs font-normal text-slate-500">Hari</span></p>
+            <p className="text-2xl font-extrabold text-slate-900 mt-0.5 tabular-nums">{currentMonthEfficiency.effectiveDays} <span className="text-xs font-normal text-slate-500">Hari</span></p>
           </div>
         </div>
       </div>
 
       {/* SECTION 1: STATISTIK ABSENSI KELAS HARI INI (PIE CHART + DETAIL KELAS) */}
-      <div className="bg-white rounded-2xl border border-slate-200/80 p-6 shadow-xs space-y-6">
+      <div className="bg-white rounded-2xl border border-slate-200/90 p-6 space-y-6">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
           <div className="flex items-center gap-2.5">
-            <div className="p-2.5 bg-indigo-50 text-indigo-700 rounded-xl">
+            <div className="p-2.5 bg-indigo-50 text-indigo-600 rounded-xl">
               <PieChartIcon className="w-5 h-5" />
             </div>
             <div>
-              <h2 className="text-base font-black text-slate-900">
+              <h2 className="text-base font-extrabold text-slate-900">
                 Statistik Absensi Kelas Hari Ini ({todayStr})
               </h2>
               <p className="text-xs text-slate-500">
-                Monitoring realtime jumlah kelas yang sudah melakukan absensi vs yang belum mengisi presensi
+                Monitoring jumlah kelas yang sudah melakukan absensi vs yang belum mengisi presensi
               </p>
             </div>
           </div>
 
           <div className="flex items-center gap-2">
-            <span className="px-3 py-1 bg-emerald-50 text-emerald-800 border border-emerald-200 rounded-full text-xs font-bold flex items-center gap-1.5">
-              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-              Realtime Sync
+            <span className="text-xs font-semibold text-slate-500 flex items-center gap-1.5 mr-2">
+              <span className="w-2 h-2 rounded-full bg-emerald-500" />
+              Sinkronisasi Aktif
             </span>
             <button
               onClick={() => setActiveTab('admin-absensi')}
-              className="px-3 py-1 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-full text-xs font-bold transition-colors cursor-pointer"
+              className="px-3 py-1.5 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 rounded-xl text-xs font-bold transition-colors cursor-pointer whitespace-nowrap shrink-0"
             >
               Laporan Rekap &rarr;
             </button>
@@ -420,14 +420,14 @@ export const AdminDashboard: React.FC = () => {
       </div>
 
       {/* SECTION 2: AGENDA KALENDER PENDIDIKAN BULAN INI (VISUAL KALENDER LENGKAP) */}
-      <div className="bg-white rounded-2xl border border-slate-200/80 p-6 shadow-xs space-y-6">
+      <div className="bg-white rounded-2xl border border-slate-200/90 p-6 space-y-6">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
           <div className="flex items-center gap-2.5">
-            <div className="p-2.5 bg-emerald-50 text-emerald-700 rounded-xl">
+            <div className="p-2.5 bg-indigo-50 text-indigo-600 rounded-xl">
               <CalendarIcon className="w-5 h-5" />
             </div>
             <div>
-              <h2 className="text-base font-black text-slate-900">
+              <h2 className="text-base font-extrabold text-slate-900">
                 Agenda Kalender Pendidikan ({INDONESIAN_MONTH_NAMES[calMonth]} {calYear})
               </h2>
               <p className="text-xs text-slate-500">
@@ -459,7 +459,7 @@ export const AdminDashboard: React.FC = () => {
 
             <button
               onClick={() => setActiveTab('kalender-pendidikan')}
-              className="px-3 py-1.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 rounded-xl text-xs font-bold transition-colors cursor-pointer"
+              className="px-3 py-1.5 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 rounded-xl text-xs font-bold transition-colors cursor-pointer whitespace-nowrap shrink-0"
             >
               Kelola Kalender &rarr;
             </button>
@@ -501,7 +501,7 @@ export const AdminDashboard: React.FC = () => {
                       isSelected
                         ? 'ring-2 ring-indigo-600 border-indigo-600 bg-indigo-50/80 shadow-xs'
                         : item.isToday
-                        ? 'bg-emerald-50 border-emerald-400 font-bold'
+                        ? 'bg-sky-50 border-sky-400 font-bold'
                         : item.isSunday || liburEvt
                         ? 'bg-rose-50/70 border-rose-200 text-rose-900'
                         : agendaEvt
@@ -515,14 +515,14 @@ export const AdminDashboard: React.FC = () => {
                           item.isSunday || liburEvt
                             ? 'text-rose-600'
                             : item.isToday
-                            ? 'text-emerald-700'
+                            ? 'text-sky-700'
                             : 'text-slate-800'
                         }`}
                       >
                         {item.dayNum}
                       </span>
                       {item.isToday && (
-                        <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" title="Hari Ini" />
+                        <span className="w-2 h-2 rounded-full bg-sky-500" title="Hari Ini" />
                       )}
                     </div>
 
@@ -557,7 +557,7 @@ export const AdminDashboard: React.FC = () => {
             {/* Calendar Legend */}
             <div className="flex flex-wrap items-center gap-4 pt-3 border-t border-slate-200 text-[11px] font-bold text-slate-600">
               <div className="flex items-center gap-1.5">
-                <span className="w-3 h-3 rounded bg-emerald-100 border border-emerald-400" />
+                <span className="w-3 h-3 rounded bg-sky-100 border border-sky-400" />
                 Hari Ini
               </div>
               <div className="flex items-center gap-1.5">
@@ -576,12 +576,12 @@ export const AdminDashboard: React.FC = () => {
             <div className="p-4 bg-slate-900 text-white rounded-2xl space-y-3">
               <div className="flex items-center justify-between border-b border-slate-800 pb-2.5">
                 <div className="flex items-center gap-2">
-                  <CalendarIcon className="w-4 h-4 text-emerald-400" />
+                  <CalendarIcon className="w-4 h-4 text-indigo-400" />
                   <span className="font-black text-xs">
                     Agenda Tanggal: {selectedCalDate || 'Pilih Tanggal'}
                   </span>
                 </div>
-                <span className="text-[10px] px-2 py-0.5 bg-slate-800 text-emerald-400 font-mono rounded">
+                <span className="text-[10px] px-2 py-0.5 bg-slate-800 text-indigo-300 font-mono tabular-nums rounded">
                   {currentMonthEfficiency.eventsInMonth.length} Event Bulan Ini
                 </span>
               </div>

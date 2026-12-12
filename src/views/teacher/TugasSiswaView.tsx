@@ -160,11 +160,11 @@ export const TugasSiswaView: React.FC = () => {
       <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-slate-100">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-teal-50 text-teal-700 flex items-center justify-center font-bold">
+            <div className="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-700 flex items-center justify-center font-bold">
               <ClipboardList className="w-5 h-5" />
             </div>
             <div>
-              <h2 className="text-lg font-bold text-slate-800">Manajemen Penugasan Siswa ({currentClass})</h2>
+              <h2 className="text-lg font-bold text-slate-900">Manajemen Penugasan Siswa ({currentClass})</h2>
               <p className="text-xs text-slate-500">
                 Pemberian instruksi tugas mandiri/kelompok, jenis praktik/proyek, dan batas waktu pengerjaan
               </p>
@@ -188,7 +188,7 @@ export const TugasSiswaView: React.FC = () => {
                 setEditingId(null);
                 setShowAddForm(!showAddForm);
               }}
-              className="flex items-center gap-1.5 px-3.5 py-2 bg-emerald-700 hover:bg-emerald-800 text-white font-semibold text-xs rounded-xl transition-colors shadow-sm"
+              className="flex items-center gap-1.5 px-3.5 py-2 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-xs rounded-xl transition-colors shadow-xs"
             >
               <Plus className="w-4 h-4" />
               Buat Tugas
@@ -196,9 +196,9 @@ export const TugasSiswaView: React.FC = () => {
 
             <button
               onClick={handleExportExcel}
-              className="flex items-center gap-1.5 px-3 py-2 bg-teal-50 hover:bg-teal-100 text-teal-800 border border-teal-200 font-semibold text-xs rounded-xl transition-colors"
+              className="flex items-center gap-1.5 px-3 py-2 bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-200 font-semibold text-xs rounded-xl transition-colors"
             >
-              <FileSpreadsheet className="w-4 h-4 text-teal-600" />
+              <FileSpreadsheet className="w-4 h-4 text-sky-600" />
               Excel
             </button>
 
@@ -221,8 +221,8 @@ export const TugasSiswaView: React.FC = () => {
 
         {/* Add/Edit Form Expandable */}
         {showAddForm && (
-          <form onSubmit={handleSubmit} className="mt-4 p-4 bg-teal-50/50 border border-teal-200 rounded-2xl space-y-4">
-            <h3 className="text-xs font-bold text-teal-900 uppercase tracking-wider">
+          <form onSubmit={handleSubmit} className="mt-4 p-4 bg-indigo-50/50 border border-indigo-200 rounded-2xl space-y-4">
+            <h3 className="text-xs font-bold text-indigo-900 uppercase tracking-wider">
               {editingId ? 'Edit Instruksi Tugas' : 'Buat Instruksi Penugasan Baru'}
             </h3>
 
@@ -360,7 +360,7 @@ export const TugasSiswaView: React.FC = () => {
               </button>
               <button
                 type="submit"
-                className="px-4 py-1.5 bg-teal-800 hover:bg-teal-900 text-white font-semibold text-xs rounded-lg shadow-sm"
+                className="px-4 py-1.5 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-xs rounded-lg shadow-xs"
               >
                 {editingId ? 'Simpan Perubahan' : 'Simpan Tugas'}
               </button>
@@ -388,25 +388,25 @@ export const TugasSiswaView: React.FC = () => {
               const sbj = (subjects || []).find((s) => s.code === a.subjectCode);
               return (
                 <tr key={a.id} className="hover:bg-slate-50 transition-colors">
-                  <td className="p-3 text-center text-slate-500 font-medium">{idx + 1}</td>
+                  <td className="p-3 text-center text-slate-500 font-medium tabular-nums">{idx + 1}</td>
                   <td className="p-3 font-bold text-slate-800">{formatIndonesianDate(a.date)}</td>
-                  <td className="p-3 font-semibold text-emerald-800">
+                  <td className="p-3 font-semibold text-indigo-700">
                     {sbj ? sbj.name : a.subjectCode} ({a.subjectCode})
                   </td>
-                  <td className="p-3 text-slate-700">LM {a.lingkupMateriNumber} / TP {a.tpNumber}</td>
+                  <td className="p-3 text-slate-700 tabular-nums">LM {a.lingkupMateriNumber} / TP {a.tpNumber}</td>
                   <td className="p-3 text-slate-600">
                     <span className="px-2 py-0.5 bg-slate-100 rounded text-[11px] font-semibold border border-slate-200">
                       {a.nature} • {a.type}
                     </span>
                   </td>
-                  <td className="p-3 text-center font-bold text-amber-700 bg-amber-50/50 rounded-lg">
+                  <td className="p-3 text-center font-bold text-sky-800 bg-sky-50/70 rounded-lg tabular-nums">
                     {a.completionDays} Hari
                   </td>
                   <td className="p-3 text-center">
                     <div className="inline-flex items-center gap-1">
                       <button
                         onClick={() => setDetailModal(a)}
-                        className="p-1.5 text-emerald-700 hover:bg-emerald-50 rounded-lg"
+                        className="p-1.5 text-sky-600 hover:bg-sky-50 rounded-lg"
                         title="Lihat Instruksi Lengkap"
                       >
                         <Eye className="w-3.5 h-3.5" />

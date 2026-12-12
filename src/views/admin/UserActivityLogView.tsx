@@ -173,11 +173,11 @@ export const UserActivityLogView: React.FC = () => {
         <div className="absolute top-0 right-0 transform translate-x-8 -translate-y-8 w-64 h-64 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none" />
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 relative z-10">
           <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 bg-white/10 backdrop-blur-md rounded-full text-xs font-bold text-indigo-200 mb-2 border border-white/10">
-              <History className="w-3.5 h-3.5 text-indigo-300" />
+            <div className="text-[11px] font-bold uppercase tracking-wider text-indigo-300 flex items-center gap-1.5 mb-2">
+              <History className="w-3.5 h-3.5 text-sky-400" />
               Panel Audit Trail Admin
             </div>
-            <h1 className="text-2xl font-black tracking-tight text-white">Log Aktivitas User</h1>
+            <h1 className="text-2xl font-extrabold tracking-tight text-white">Log Aktivitas User</h1>
             <p className="text-xs text-slate-300 mt-1 max-w-2xl">
               Catatan sistem otomatis untuk memantau aktivitas login, pengisian presensi, nilai, serta perubahan konfigurasi oleh pengguna.
             </p>
@@ -186,7 +186,7 @@ export const UserActivityLogView: React.FC = () => {
           <div className="flex items-center gap-2">
             <button
               onClick={handleExportExcel}
-              className="px-4 py-2 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl text-xs font-bold transition-all shadow-md flex items-center gap-2 cursor-pointer"
+              className="px-4 py-2 bg-indigo-500 hover:bg-indigo-400 text-white rounded-xl text-xs font-bold transition-all shadow-md flex items-center gap-2 cursor-pointer whitespace-nowrap"
             >
               <FileSpreadsheet className="w-4 h-4" />
               Export Excel
@@ -218,33 +218,33 @@ export const UserActivityLogView: React.FC = () => {
           </div>
         </div>
 
-        <div className="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-xs flex items-center gap-3">
-          <div className="p-3 bg-emerald-50 text-emerald-600 rounded-xl">
+        <div className="bg-white p-4 rounded-2xl border border-slate-200/90 flex items-center gap-3">
+          <div className="p-3 bg-sky-50 text-sky-600 rounded-xl">
             <UserCheck className="w-5 h-5" />
           </div>
           <div>
             <p className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">User Aktif Hari Ini</p>
-            <p className="text-xl font-black text-slate-900">{metrics.activeUsersToday} User</p>
+            <p className="text-xl font-extrabold text-slate-900 tabular-nums">{metrics.activeUsersToday} User</p>
           </div>
         </div>
 
-        <div className="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-xs flex items-center gap-3">
-          <div className="p-3 bg-teal-50 text-teal-600 rounded-xl">
+        <div className="bg-white p-4 rounded-2xl border border-slate-200/90 flex items-center gap-3">
+          <div className="p-3 bg-emerald-50 text-emerald-600 rounded-xl">
             <CheckCircle2 className="w-5 h-5" />
           </div>
           <div>
             <p className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Aktivitas Sukses</p>
-            <p className="text-xl font-black text-slate-900">{metrics.successRate}%</p>
+            <p className="text-xl font-extrabold text-slate-900 tabular-nums">{metrics.successRate}%</p>
           </div>
         </div>
 
-        <div className="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-xs flex items-center gap-3">
-          <div className="p-3 bg-amber-50 text-amber-600 rounded-xl">
+        <div className="bg-white p-4 rounded-2xl border border-slate-200/90 flex items-center gap-3">
+          <div className="p-3 bg-violet-50 text-violet-600 rounded-xl">
             <Layers className="w-5 h-5" />
           </div>
           <div>
             <p className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Modul Terbanyak</p>
-            <p className="text-sm font-black text-slate-900 truncate max-w-[120px]">{metrics.topModule}</p>
+            <p className="text-sm font-extrabold text-slate-900 truncate max-w-[120px]">{metrics.topModule}</p>
           </div>
         </div>
       </div>
@@ -370,10 +370,10 @@ export const UserActivityLogView: React.FC = () => {
                         <p className="font-extrabold text-slate-900">{log.userName}</p>
                         <div className="flex items-center gap-1.5 mt-0.5">
                           <span
-                            className={`px-1.5 py-0.2 rounded text-[10px] font-bold ${
+                            className={`px-1.5 py-0.5 rounded text-[10px] font-bold ${
                               log.userRole === 'admin'
-                                ? 'bg-amber-100 text-amber-800'
-                                : 'bg-emerald-100 text-emerald-800'
+                                ? 'bg-indigo-100 text-indigo-800'
+                                : 'bg-sky-100 text-sky-800'
                             }`}
                           >
                             {log.userRole === 'admin' ? 'Admin' : 'Guru'}

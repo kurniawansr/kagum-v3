@@ -150,7 +150,7 @@ export const BackupRestoreView: React.FC = () => {
       <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs">
         <div className="flex items-center justify-between pb-4 border-b border-slate-100 mb-6">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center font-bold">
+            <div className="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center font-bold">
               <HardDrive className="w-5 h-5" />
             </div>
             <div>
@@ -216,7 +216,7 @@ export const BackupRestoreView: React.FC = () => {
           {/* Card 2: Restore Data */}
           <div className="p-6 bg-slate-50 border border-slate-200 rounded-2xl space-y-4">
             <div className="flex items-center gap-3">
-              <div className="p-2.5 bg-emerald-100 text-emerald-700 rounded-xl">
+              <div className="p-2.5 bg-sky-100 text-sky-700 rounded-xl">
                 <Upload className="w-5 h-5" />
               </div>
               <div>
@@ -232,14 +232,14 @@ export const BackupRestoreView: React.FC = () => {
                 type="file"
                 accept=".json"
                 onChange={handleFileChange}
-                className="w-full text-xs text-slate-600 file:mr-3 file:py-2 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-emerald-100 file:text-emerald-800 hover:file:bg-emerald-200 cursor-pointer border border-slate-200 rounded-xl p-1 bg-white"
+                className="w-full text-xs text-slate-600 file:mr-3 file:py-2 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-sky-100 file:text-sky-800 hover:file:bg-sky-200 cursor-pointer border border-slate-200 rounded-xl p-1 bg-white"
               />
             </div>
 
             {previewData && (
-              <div className="p-3 bg-emerald-50 border border-emerald-200 rounded-xl text-xs space-y-2">
-                <p className="font-bold text-emerald-900">Preview Data Cadangan:</p>
-                <div className="grid grid-cols-2 gap-1 text-[11px] text-emerald-800">
+              <div className="p-3 bg-indigo-50 border border-indigo-200 rounded-xl text-xs space-y-2">
+                <p className="font-bold text-indigo-950">Preview Data Cadangan:</p>
+                <div className="grid grid-cols-2 gap-1 text-[11px] text-indigo-900">
                   <span>Madrasah: {previewData.schoolProfile?.namaMadrasah || '-'}</span>
                   <span>Siswa: {previewData.students?.length || 0} orang</span>
                   <span>Guru: {previewData.users?.length || 0} orang</span>
@@ -247,7 +247,7 @@ export const BackupRestoreView: React.FC = () => {
                 </div>
                 <button
                   onClick={handleConfirmRestore}
-                  className="w-full mt-2 py-2 px-3 bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs rounded-lg transition-colors cursor-pointer"
+                  className="w-full mt-2 py-2 px-3 bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs rounded-lg transition-colors cursor-pointer"
                 >
                   Proses Restore Sekarang
                 </button>

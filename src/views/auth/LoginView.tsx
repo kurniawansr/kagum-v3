@@ -94,21 +94,21 @@ export const LoginView: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-teal-50/30 to-emerald-50/50 flex items-center justify-center p-4 sm:p-6 relative overflow-hidden font-sans">
-      {/* Background ambient lighting */}
-      <div className="absolute top-0 left-1/4 w-[500px] h-[500px] bg-emerald-400/15 rounded-full blur-[120px] pointer-events-none" />
-      <div className="absolute bottom-0 right-1/4 w-[500px] h-[500px] bg-teal-400/15 rounded-full blur-[120px] pointer-events-none" />
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full bg-[radial-gradient(#cbd5e1_1px,transparent_1px)] [background-size:24px_24px] opacity-40 pointer-events-none" />
+    <div className="min-h-screen bg-[#F8FAFC] flex items-center justify-center p-4 sm:p-6 relative overflow-hidden font-sans">
+      {/* Subtle architectural grid & ambient cobalt glow */}
+      <div className="absolute -top-32 left-1/4 w-[520px] h-[520px] bg-indigo-500/10 rounded-full blur-[120px] pointer-events-none" />
+      <div className="absolute -bottom-32 right-1/4 w-[520px] h-[520px] bg-sky-500/10 rounded-full blur-[120px] pointer-events-none" />
+      <div className="absolute inset-0 bg-[radial-gradient(#cbd5e1_1px,transparent_1px)] [background-size:24px_24px] opacity-35 pointer-events-none" />
 
       <motion.div
-        initial={{ opacity: 0, y: 20 }}
+        initial={{ opacity: 0, y: 16 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.4 }}
-        className="max-w-md w-full bg-white/90 backdrop-blur-xl border border-slate-200/80 rounded-3xl shadow-2xl shadow-slate-200/60 overflow-hidden p-6 sm:p-8 relative z-10 space-y-6"
+        transition={{ duration: 0.35 }}
+        className="max-w-md w-full bg-white border border-slate-200/90 rounded-3xl shadow-xl shadow-slate-900/5 overflow-hidden p-6 sm:p-8 relative z-10 space-y-6"
       >
         {/* Top Header Branding */}
         <div className="text-center space-y-3">
-          <div className="inline-flex p-1 rounded-2xl bg-gradient-to-tr from-emerald-500 via-teal-500 to-amber-400 shadow-lg shadow-emerald-500/20">
+          <div className="inline-flex p-1 rounded-2xl bg-gradient-to-tr from-indigo-600 via-blue-600 to-sky-500 shadow-lg shadow-indigo-500/20">
             {schoolProfile.logoUrl ? (
               <img
                 src={schoolProfile.logoUrl}
@@ -117,20 +117,20 @@ export const LoginView: React.FC = () => {
               />
             ) : (
               <div className="w-14 h-14 bg-white rounded-[14px] flex items-center justify-center">
-                <BookOpen className="w-7 h-7 text-emerald-600" />
+                <BookOpen className="w-7 h-7 text-indigo-600" />
               </div>
             )}
           </div>
 
           <div>
             <div className="flex items-center justify-center gap-2 mb-1">
-              <h1 className="text-2xl font-black text-slate-900 tracking-tight">KAGUM</h1>
+              <h1 className="text-2xl font-extrabold text-slate-900 tracking-tight">KAGUM</h1>
             </div>
-            <p className="text-xs font-bold text-emerald-700 uppercase tracking-widest">
+            <p className="text-[11px] font-bold text-indigo-600 uppercase tracking-widest">
               Kumpulan Administrasi Guru Madrasah
             </p>
-            <p className="text-xs text-slate-600 font-semibold mt-1 flex items-center justify-center gap-1.5">
-              <GraduationCap className="w-4 h-4 text-emerald-600" />
+            <p className="text-xs text-slate-600 font-semibold mt-1.5 flex items-center justify-center gap-1.5">
+              <GraduationCap className="w-4 h-4 text-indigo-500" />
               {schoolProfile.namaMadrasah}
             </p>
           </div>
@@ -159,7 +159,7 @@ export const LoginView: React.FC = () => {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="Masukkan NIP/NIK/email Anda"
-                className="w-full pl-10 pr-4 py-3 text-xs bg-slate-50 border border-slate-200 rounded-xl text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/50 focus:border-emerald-500 placeholder-slate-400 transition-all font-medium"
+                className="w-full pl-10 pr-4 py-3 text-xs bg-slate-50 border border-slate-200 rounded-xl text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-600 placeholder-slate-400 transition-all font-medium"
                 required
               />
             </div>
@@ -176,13 +176,13 @@ export const LoginView: React.FC = () => {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="••••••••"
-                className="w-full pl-10 pr-10 py-3 text-xs bg-slate-50 border border-slate-200 rounded-xl text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/50 focus:border-emerald-500 placeholder-slate-400 transition-all font-medium"
+                className="w-full pl-10 pr-10 py-3 text-xs bg-slate-50 border border-slate-200 rounded-xl text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-600 placeholder-slate-400 transition-all font-medium"
                 required
               />
               <button
                 type="button"
                 onClick={() => setShowPassword(!showPassword)}
-                className="absolute right-3.5 top-3 text-slate-400 hover:text-slate-600 transition-colors"
+                className="absolute right-3.5 top-3 text-slate-400 hover:text-slate-600 transition-colors cursor-pointer"
               >
                 {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
               </button>
@@ -192,7 +192,7 @@ export const LoginView: React.FC = () => {
           <button
             type="submit"
             disabled={loading}
-            className="w-full py-3.5 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 disabled:opacity-70 text-white font-extrabold text-xs rounded-xl shadow-lg shadow-emerald-600/25 transition-all duration-200 active:scale-[0.99] cursor-pointer flex items-center justify-center gap-2"
+            className="w-full py-3.5 bg-indigo-600 hover:bg-indigo-700 disabled:opacity-70 text-white font-bold text-xs rounded-xl shadow-md shadow-indigo-600/20 transition-all duration-200 active:scale-[0.99] cursor-pointer flex items-center justify-center gap-2"
           >
             {loading ? (
               <>
@@ -217,7 +217,7 @@ export const LoginView: React.FC = () => {
             href="https://wa.me/6285227200456"
             target="_blank"
             rel="noopener noreferrer"
-            className="font-bold text-emerald-600 hover:text-emerald-700 hover:underline inline-flex items-center gap-0.5"
+            className="font-bold text-indigo-600 hover:text-indigo-700 hover:underline inline-flex items-center gap-0.5"
           >
             Kurniawan
           </a>
