@@ -1516,13 +1516,17 @@ export const AnalisisAsesmenView: React.FC = () => {
               </div>
             </div>
 
-            <div className="overflow-x-auto border border-slate-200 rounded-2xl max-h-[550px]">
-              <table className="w-full text-xs text-left text-slate-700">
-                <thead className="bg-slate-800 text-white sticky top-0 z-10">
+            <div className="overflow-auto border border-slate-200 rounded-2xl max-h-[550px] bg-white relative">
+              <table className="w-full text-xs text-left text-slate-700 border-collapse">
+                <thead className="bg-slate-800 text-white sticky top-0 z-20">
                   <tr>
-                    <th className="px-3 py-3 font-bold text-center w-10">No</th>
-                    <th className="px-3 py-3 font-bold min-w-[90px]">NISN</th>
-                    <th className="px-3 py-3 font-bold min-w-[160px]">Nama Siswa</th>
+                    <th className="sticky left-0 z-30 bg-slate-800 px-3 py-3 font-bold text-center w-[44px] min-w-[44px] max-w-[44px] border-r border-slate-700">
+                      No
+                    </th>
+                    <th className="sticky left-[44px] z-30 bg-slate-800 px-3 py-3 font-bold min-w-[175px] max-w-[210px] border-r border-slate-700 shadow-[4px_0_8px_-2px_rgba(15,23,42,0.35)]">
+                      Nama Siswa
+                    </th>
+                    <th className="px-3 py-3 font-bold min-w-[96px] bg-slate-800">NISN</th>
 
                     {matrixViewMode === 'compact' ? (
                       <>
@@ -1680,10 +1684,16 @@ export const AnalisisAsesmenView: React.FC = () => {
                       const isTuntas = pct >= currentRecord.kktp;
 
                       return (
-                        <tr key={st.id} className="hover:bg-slate-50 transition-colors">
-                          <td className="px-3 py-2 text-center font-bold text-slate-400 tabular-nums">{idx + 1}</td>
+                        <tr key={st.id} className="group hover:bg-slate-50 transition-colors">
+                          <td className="sticky left-0 z-10 bg-white group-hover:bg-slate-50 px-3 py-2 text-center font-bold text-slate-400 tabular-nums border-r border-slate-200 w-[44px] min-w-[44px] max-w-[44px]">
+                            {idx + 1}
+                          </td>
+                          <td className="sticky left-[44px] z-10 bg-white group-hover:bg-slate-50 px-3 py-2 font-extrabold text-slate-900 border-r border-slate-200 min-w-[175px] max-w-[210px] shadow-[4px_0_8px_-2px_rgba(15,23,42,0.08)]">
+                            <span className="block truncate" title={st.name}>
+                              {st.name}
+                            </span>
+                          </td>
                           <td className="px-3 py-2 font-mono text-[11px] text-slate-500 tabular-nums">{st.nisn}</td>
-                          <td className="px-3 py-2 font-extrabold text-slate-900">{st.name}</td>
 
                           {matrixViewMode === 'compact' ? (
                             <>

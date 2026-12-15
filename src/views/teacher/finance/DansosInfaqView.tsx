@@ -515,22 +515,32 @@ export const DansosInfaqView: React.FC = () => {
             </div>
 
             {/* Tabel Matrix Infaq */}
-            <div className="border border-slate-200 rounded-2xl overflow-x-auto shadow-2xs">
+            <div className="border border-slate-200 rounded-2xl overflow-auto max-h-[68vh] shadow-2xs bg-white relative">
               <table className="w-full text-left text-xs border-collapse">
-                <thead>
+                <thead className="sticky top-0 z-20">
                   <tr className="bg-slate-100 text-slate-700 font-extrabold border-b border-slate-200">
-                    <th className="p-3 w-10 text-center" rowSpan={2}>No</th>
-                    <th className="p-3 w-28" rowSpan={2}>NISN</th>
-                    <th className="p-3 min-w-[180px]" rowSpan={2}>Nama Lengkap Siswa</th>
                     <th
-                      className="p-2 text-center bg-indigo-100/70 text-indigo-950 font-black border-b border-indigo-200"
+                      className="sticky left-0 z-30 bg-slate-100 p-3 w-[44px] min-w-[44px] max-w-[44px] text-center border-r border-slate-200"
+                      rowSpan={2}
+                    >
+                      No
+                    </th>
+                    <th
+                      className="sticky left-[44px] z-30 bg-slate-100 p-3 min-w-[175px] max-w-[210px] border-r border-slate-200 shadow-[4px_0_8px_-2px_rgba(15,23,42,0.12)]"
+                      rowSpan={2}
+                    >
+                      Nama Lengkap Siswa
+                    </th>
+                    <th className="p-3 w-28 bg-slate-100" rowSpan={2}>NISN</th>
+                    <th
+                      className="p-2 text-center bg-indigo-100 text-indigo-950 font-black border-b border-indigo-200"
                       colSpan={fridayDates.length}
                     >
                       Hari Jum'at ({INDONESIAN_MONTH_NAMES[selectedMonth]} {monthYear})
                     </th>
-                    <th className="p-3 text-right w-32" rowSpan={2}>Total Infaq</th>
+                    <th className="p-3 text-right w-32 bg-slate-100" rowSpan={2}>Total Infaq</th>
                   </tr>
-                  <tr className="bg-indigo-50/50 text-indigo-950 font-bold text-[11px] border-b border-slate-200">
+                  <tr className="bg-indigo-50 text-indigo-950 font-bold text-[11px] border-b border-slate-200">
                     {fridayDates.map((d) => (
                       <th key={d} className="p-2 text-center border-l border-indigo-200/80 min-w-[110px]">
                         <div className="tabular-nums">Jum'at {d.split('-')[2]}</div>
@@ -566,10 +576,16 @@ export const DansosInfaqView: React.FC = () => {
                       let studentSum = 0;
 
                       return (
-                        <tr key={st.id} className="hover:bg-indigo-50/30 transition-colors">
-                          <td className="p-3 text-center text-slate-400 font-bold tabular-nums">{idx + 1}</td>
+                        <tr key={st.id} className="group hover:bg-indigo-50/30 transition-colors">
+                          <td className="sticky left-0 z-10 bg-white group-hover:bg-indigo-50 p-3 text-center text-slate-400 font-bold tabular-nums border-r border-slate-200 w-[44px] min-w-[44px] max-w-[44px]">
+                            {idx + 1}
+                          </td>
+                          <td className="sticky left-[44px] z-10 bg-white group-hover:bg-indigo-50 p-3 font-bold text-slate-800 border-r border-slate-200 min-w-[175px] max-w-[210px] shadow-[4px_0_8px_-2px_rgba(15,23,42,0.08)]">
+                            <span className="block truncate" title={st.name}>
+                              {st.name}
+                            </span>
+                          </td>
                           <td className="p-3 font-mono text-slate-500 text-[11px] tabular-nums">{st.nisn}</td>
-                          <td className="p-3 font-bold text-slate-800">{st.name}</td>
                           {fridayDates.map((d) => {
                             const rec = dansosRecords.find((r) => r.studentId === st.id && r.date === d);
                             const amt = rec?.amount || 0;
@@ -599,10 +615,14 @@ export const DansosInfaqView: React.FC = () => {
                   )}
                 </tbody>
                 <tfoot>
-                  <tr className="bg-indigo-100/60 font-black text-indigo-950 border-t-2 border-indigo-300">
-                    <td colSpan={3} className="p-3 text-right uppercase tracking-wider text-[11px]">
+                  <tr className="bg-indigo-100 font-black text-indigo-950 border-t-2 border-indigo-300">
+                    <td
+                      colSpan={2}
+                      className="sticky left-0 z-10 bg-indigo-100 p-3 text-right uppercase tracking-wider text-[11px] border-r border-indigo-200 shadow-[4px_0_8px_-2px_rgba(15,23,42,0.1)]"
+                    >
                       Total Infaq Terkumpul:
                     </td>
+                    <td className="p-3 bg-indigo-100"></td>
                     {fridayDates.map((d) => (
                       <td key={d} className="p-3 text-center border-l border-indigo-200 font-black text-indigo-900 tabular-nums">
                         Rp {(metrics.fridayTotals[d] || 0).toLocaleString('id-ID')}

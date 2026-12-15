@@ -1069,23 +1069,33 @@ export const SyahriyahJQView: React.FC = () => {
             </div>
           </div>
 
-          <div className="overflow-x-auto">
+          <div className="overflow-auto max-h-[68vh] border border-slate-200 rounded-2xl bg-white relative">
             <table className="w-full text-left text-xs border-collapse">
-              <thead>
+              <thead className="sticky top-0 z-20">
                 <tr className="bg-slate-100 text-slate-700 font-bold border-b border-slate-200">
-                  <th className="p-2.5 w-10 text-center" rowSpan={2}>No</th>
-                  <th className="p-2.5 w-24" rowSpan={2}>NISN</th>
-                  <th className="p-2.5 min-w-[160px]" rowSpan={2}>Nama Lengkap Siswa</th>
-                  <th className="p-2.5 w-20 text-center" rowSpan={2}>Status</th>
                   <th
-                    className="p-2 text-center bg-indigo-100/70 text-indigo-950 font-extrabold border-b border-slate-200 uppercase tracking-wider"
+                    className="sticky left-0 z-30 bg-slate-100 p-2.5 w-[44px] min-w-[44px] max-w-[44px] text-center border-r border-slate-200"
+                    rowSpan={2}
+                  >
+                    No
+                  </th>
+                  <th
+                    className="sticky left-[44px] z-30 bg-slate-100 p-2.5 min-w-[175px] max-w-[210px] border-r border-slate-200 shadow-[4px_0_8px_-2px_rgba(15,23,42,0.12)]"
+                    rowSpan={2}
+                  >
+                    Nama Lengkap Siswa
+                  </th>
+                  <th className="p-2.5 w-24 bg-slate-100" rowSpan={2}>NISN</th>
+                  <th className="p-2.5 w-20 text-center bg-slate-100" rowSpan={2}>Status</th>
+                  <th
+                    className="p-2 text-center bg-indigo-100 text-indigo-950 font-extrabold border-b border-slate-200 uppercase tracking-wider"
                     colSpan={12}
                   >
                     11 BULAN AKTIF (JULI LIBUR / BEBAS SYAHRIYAH)
                   </th>
-                  <th className="p-2.5 text-right w-20" rowSpan={2}>Lunas</th>
-                  <th className="p-2.5 text-right w-28" rowSpan={2}>Total Setor</th>
-                  <th className="p-2.5 text-center w-14" rowSpan={2}>WA</th>
+                  <th className="p-2.5 text-right w-20 bg-slate-100" rowSpan={2}>Lunas</th>
+                  <th className="p-2.5 text-right w-28 bg-slate-100" rowSpan={2}>Total Setor</th>
+                  <th className="p-2.5 text-center w-14 bg-slate-100" rowSpan={2}>WA</th>
                 </tr>
                 <tr className="bg-slate-50 text-slate-700 font-semibold text-[11px]">
                   {monthsAcademicOrder.map((m) => (
@@ -1121,24 +1131,34 @@ export const SyahriyahJQView: React.FC = () => {
                   return (
                     <tr
                       key={st.id}
-                      className={`hover:bg-indigo-50/40 transition-colors ${
+                      className={`group hover:bg-indigo-50/40 transition-colors ${
                         !isMember ? 'bg-slate-50/50 opacity-60' : ''
                       }`}
                     >
-                      <td className="p-2.5 text-center text-slate-500 font-medium tabular-nums">{idx + 1}</td>
-                      <td className="p-2.5 font-mono text-slate-600 text-[11px] tabular-nums">{st.nisn}</td>
-                      <td className="p-2.5 font-bold text-slate-800">
+                      <td
+                        className={`sticky left-0 z-10 p-2.5 text-center text-slate-500 font-medium tabular-nums border-r border-slate-200 w-[44px] min-w-[44px] max-w-[44px] ${
+                          !isMember ? 'bg-slate-50' : 'bg-white group-hover:bg-indigo-50'
+                        }`}
+                      >
+                        {idx + 1}
+                      </td>
+                      <td
+                        className={`sticky left-[44px] z-10 p-2.5 font-bold text-slate-800 border-r border-slate-200 min-w-[175px] max-w-[210px] shadow-[4px_0_8px_-2px_rgba(15,23,42,0.08)] ${
+                          !isMember ? 'bg-slate-50' : 'bg-white group-hover:bg-indigo-50'
+                        }`}
+                      >
                         <button
                           onClick={() => {
                             setSelectedStudentId(st.id);
                             setActiveTab('loket');
                           }}
-                          className="hover:text-indigo-700 hover:underline text-left cursor-pointer"
+                          className="hover:text-indigo-700 hover:underline text-left cursor-pointer block truncate w-full"
                           title="Buka di Mode Loket Siswa"
                         >
                           {st.name}
                         </button>
                       </td>
+                      <td className="p-2.5 font-mono text-slate-600 text-[11px] tabular-nums">{st.nisn}</td>
 
                       {/* Status JQ Switch */}
                       <td className="p-1.5 text-center">

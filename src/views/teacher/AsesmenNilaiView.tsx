@@ -66,14 +66,21 @@ export const AsesmenNilaiView: React.FC = () => {
   const [showMysqlModal, setShowMysqlModal] = useState<boolean>(false);
   const [editingStudentId, setEditingStudentId] = useState<string | null>(null);
 
+  const showFormatif = selectedJenisPenilaian === 'semua' || selectedJenisPenilaian === 'formatif';
+  const showSumatif = selectedJenisPenilaian === 'semua' || selectedJenisPenilaian === 'sumatif';
+  const showSas = selectedJenisPenilaian === 'semua' || selectedJenisPenilaian === 'sas';
+  const visibleInputCols =
+    (showFormatif ? totalFormatifCols : 0) + (showSumatif ? lmCount : 0) + (showSas ? 1 : 0);
+
   // Helper for keyboard navigation inside table inputs (Tab / Enter moves focus downward)
   const handleTableKeyDown = (
     e: React.KeyboardEvent<HTMLInputElement>,
     studentIdx: number,
     colIdx: number
   ) => {
-    const totalCols = totalFormatifCols + lmCount + 1;
+    const totalCols = visibleInputCols;
     const totalStudents = myStudents.length;
+    if (totalCols <= 0 || totalStudents <= 0) return;
 
     if (e.key === 'Tab' || e.key === 'Enter' || e.key === 'ArrowDown' || e.key === 'ArrowUp') {
       let nextStudentIdx = studentIdx;
@@ -696,29 +703,29 @@ export const AsesmenNilaiView: React.FC = () => {
       )}
 
       {/* Main Grade Matrix Table */}
-      <div className="bg-white rounded-3xl border border-slate-200/80 p-6 shadow-xs space-y-4">
-        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 pb-3 border-b border-slate-100">
+      <div className="bg-white rounded-3xl border border-slate-200/80 p-5 sm:p-6 shadow-xs space-y-4">
+        <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-3 pb-3 border-b border-slate-100">
           <div>
             <h3 className="font-extrabold text-slate-800 text-sm flex items-center gap-2">
               <span>Preview Matriks Nilai [{currentSubject.name}]</span>
             </h3>
             <p className="text-[11px] text-slate-400">
-              Nilai &lt; {currentSubject.kktp} secara otomatis disorot dengan warna <span className="text-rose-600 font-bold">merah (remedial)</span>.
+              Nilai &lt; {currentSubject.kktp} secara otomatis disorot dengan warna <span className="text-rose-600 font-bold">merah (remedial)</span>. Kolom Nama Siswa dikunci agar tetap terlihat saat menggeser tabel.
             </p>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <span className="text-xs text-slate-500 font-medium">Tgl Cetak:</span>
             <input
               type="date"
               value={printDate}
               onChange={(e) => setPrintDate(e.target.value)}
-              className="px-2.5 py-1 border border-slate-200 rounded-lg text-xs font-bold text-slate-700 bg-slate-50"
+              className="px-2.5 py-1.5 border border-slate-200 rounded-lg text-xs font-bold text-slate-700 bg-slate-50"
             />
 
             <button
               onClick={handleSaveGrades}
-              className="flex items-center gap-2 px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-xs rounded-xl shadow-xs transition-all cursor-pointer ml-2"
+              className="flex items-center gap-2 px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-xs rounded-xl shadow-xs transition-all cursor-pointer"
             >
               <Save className="w-4 h-4 text-white" />
               Simpan Permanen
@@ -726,106 +733,203 @@ export const AsesmenNilaiView: React.FC = () => {
           </div>
         </div>
 
-        {/* Scrollable Responsive Table */}
-        <div className="overflow-x-auto border border-slate-200 rounded-2xl shadow-inner">
+        {/* Filter Fokus Kolom untuk Input Nilai Lebih Nyaman */}
+        <div className="flex flex-wrap items-center justify-between gap-2 bg-slate-50 border border-slate-200/80 rounded-2xl p-2">
+          <div className="flex items-center gap-1 overflow-x-auto">
+            {(
+              [
+                { id: 'semua', label: 'Semua Kolom' },
+                { id: 'formatif', label: `Formatif (TP: ${totalFormatifCols})` },
+                { id: 'sumatif', label: `Sumatif (AH: ${lmCount})` },
+                { id: 'sas', label: 'SAS' },
+              ] as const
+            ).map((tab) => {
+              const isActive = selectedJenisPenilaian === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  onClick={() => setSelectedJenisPenilaian(tab.id)}
+                  className={`px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap shrink-0 transition-all cursor-pointer ${
+                    isActive
+                      ? 'bg-indigo-600 text-white shadow-xs'
+                      : 'text-slate-600 hover:bg-white hover:text-slate-900'
+                  }`}
+                >
+                  {tab.label}
+                </button>
+              );
+            })}
+          </div>
+          <span className="text-[11px] font-medium text-slate-500 px-2 hidden sm:inline">
+            Gunakan <kbd className="px-1.5 py-0.5 bg-white border border-slate-200 rounded text-[10px] font-bold text-slate-700">Enter</kbd> / panah untuk pindah siswa cepat
+          </span>
+        </div>
+
+        {/* Scrollable Responsive Table with Sticky Header & Frozen Left Name Column */}
+        {(() => {
+          const hasRow2 = (showFormatif && totalFormatifCols > 0) || showSumatif;
+          const hasRow3 = showFormatif && totalFormatifCols > 0;
+          const fixedRowSpan = 1 + (hasRow2 ? 1 : 0) + (hasRow3 ? 1 : 0);
+
+          return (
+        <div className="overflow-auto max-h-[70vh] border border-slate-200 rounded-2xl shadow-inner bg-white relative">
           <table className="w-full text-center text-xs border-collapse">
-            <thead>
+            <thead className="sticky top-0 z-20">
               {/* Row 1 Header */}
               <tr className="bg-slate-900 text-white font-bold border-b border-slate-800">
-                <th rowSpan={3} className="p-3 border-r border-slate-800 w-12 text-center">
+                <th
+                  rowSpan={fixedRowSpan}
+                  className="sticky left-0 z-30 bg-slate-900 p-2.5 border-r border-slate-800 w-[44px] min-w-[44px] max-w-[44px] text-center"
+                >
                   No.
                 </th>
-                <th rowSpan={3} className="p-3 border-r border-slate-800 w-28 text-center">
-                  NISN
-                </th>
-                <th rowSpan={3} className="p-3 border-r border-slate-800 min-w-[160px] text-left pl-4">
+                <th
+                  rowSpan={fixedRowSpan}
+                  className="sticky left-[44px] z-30 bg-slate-900 p-2.5 border-r border-slate-700 min-w-[175px] max-w-[210px] text-left pl-3 shadow-[4px_0_8px_-2px_rgba(15,23,42,0.35)]"
+                >
                   Nama Siswa
                 </th>
-                {totalFormatifCols > 0 && (
+                <th rowSpan={fixedRowSpan} className="p-2.5 border-r border-slate-800 bg-slate-900 w-24 min-w-[96px] text-center">
+                  NISN
+                </th>
+                {showFormatif && totalFormatifCols > 0 && (
                   <th
                     colSpan={totalFormatifCols}
-                    className="p-3 border-r border-slate-800 bg-indigo-700 text-indigo-100 uppercase tracking-wider text-[11px]"
+                    className="p-2.5 border-r border-slate-800 bg-indigo-700 text-indigo-100 uppercase tracking-wider text-[11px]"
                   >
                     Asesmen Formatif (Proses)
                   </th>
                 )}
-                <th
-                  colSpan={lmCount}
-                  className="p-3 border-r border-slate-800 bg-sky-700 text-sky-100 uppercase tracking-wider text-[11px]"
-                >
-                  Asesmen Sumatif (AH)
-                </th>
-                <th rowSpan={3} className="p-3 border-r border-slate-800 w-20 bg-indigo-900 text-white">
-                  SAS
-                </th>
-                <th rowSpan={3} className="p-3 border-r border-slate-800 w-24 bg-slate-950 text-sky-300">
+                {showSumatif && (
+                  <th
+                    colSpan={lmCount}
+                    className="p-2.5 border-r border-slate-800 bg-sky-700 text-sky-100 uppercase tracking-wider text-[11px]"
+                  >
+                    Asesmen Sumatif (AH)
+                  </th>
+                )}
+                {showSas && (
+                  <th rowSpan={fixedRowSpan} className="p-2.5 border-r border-slate-800 w-20 bg-indigo-900 text-white">
+                    SAS
+                  </th>
+                )}
+                <th rowSpan={fixedRowSpan} className="p-2.5 border-r border-slate-800 w-24 bg-slate-950 text-sky-300">
                   Nilai Akhir
                 </th>
-                <th rowSpan={3} className="p-3 w-24 text-center">
+                <th rowSpan={fixedRowSpan} className="p-2.5 w-20 bg-slate-900 text-center">
                   Aksi
                 </th>
               </tr>
 
               {/* Row 2 Header: Lingkup Materi */}
-              <tr className="bg-slate-800 text-slate-200 font-bold border-b border-slate-700 text-[11px]">
-                {Array.from({ length: lmCount }).map((_, i) => {
-                  const lmIndex = i + 1;
-                  const count = getTpCount(lmIndex);
-                  if (count === 0) return null;
-                  return (
-                    <th
-                      key={`lm_head_${lmIndex}`}
-                      colSpan={count}
-                      className="p-2 border-r border-slate-700 bg-indigo-900/70 text-indigo-200"
-                    >
-                      LM {lmIndex}
-                    </th>
-                  );
-                })}
-                {Array.from({ length: lmCount }).map((_, i) => (
-                  <th
-                    key={`ah_head_${i + 1}`}
-                    rowSpan={2}
-                    className="p-2 border-r border-slate-700 bg-sky-900/70 text-sky-200"
-                  >
-                    AH {i + 1}
-                  </th>
-                ))}
-              </tr>
+              {hasRow2 && (
+                <tr className="bg-slate-800 text-slate-200 font-bold border-b border-slate-700 text-[11px]">
+                  {showFormatif &&
+                    Array.from({ length: lmCount }).map((_, i) => {
+                      const lmIndex = i + 1;
+                      const count = getTpCount(lmIndex);
+                      if (count === 0) return null;
+                      return (
+                        <th
+                          key={`lm_head_${lmIndex}`}
+                          colSpan={count}
+                          className="p-2 border-r border-slate-700 bg-indigo-900 text-indigo-100"
+                        >
+                          LM {lmIndex}
+                        </th>
+                      );
+                    })}
+                  {showSumatif &&
+                    Array.from({ length: lmCount }).map((_, i) => (
+                      <th
+                        key={`ah_head_${i + 1}`}
+                        rowSpan={hasRow3 ? 2 : 1}
+                        className="p-2 border-r border-slate-700 bg-sky-900 text-sky-100"
+                      >
+                        AH {i + 1}
+                      </th>
+                    ))}
+                </tr>
+              )}
 
               {/* Row 3 Header: Tujuan Pembelajaran (TP) */}
-              <tr className="bg-slate-100 text-slate-700 font-extrabold border-b border-slate-200 text-[10px]">
-                {Array.from({ length: lmCount }).map((_, i) => {
-                  const lmIndex = i + 1;
-                  const count = getTpCount(lmIndex);
-                  return Array.from({ length: count }).map((__, j) => (
-                    <th key={`tp_subhead_${lmIndex}_${j + 1}`} className="p-1.5 border-r border-slate-200">
-                      TP {j + 1}
-                    </th>
-                  ));
-                })}
-              </tr>
+              {hasRow3 && (
+                <tr className="bg-slate-100 text-slate-700 font-extrabold border-b border-slate-200 text-[10px]">
+                  {Array.from({ length: lmCount }).map((_, i) => {
+                    const lmIndex = i + 1;
+                    const count = getTpCount(lmIndex);
+                    return Array.from({ length: count }).map((__, j) => (
+                      <th key={`tp_subhead_${lmIndex}_${j + 1}`} className="p-1.5 bg-slate-100 border-r border-slate-200">
+                        TP {j + 1}
+                      </th>
+                    ));
+                  })}
+                </tr>
+              )}
 
               {/* Row 4 Header: Form Input Nilai Masal langsung di bawah TP, AH, dan SAS */}
-              <tr className="bg-indigo-50/70 border-b-2 border-indigo-200 text-[10px]">
-                <th colSpan={3} className="p-2 bg-indigo-50 border-r border-slate-300 text-indigo-950 font-black text-right pr-3 shadow-xs">
+              <tr className="bg-indigo-50 border-b-2 border-indigo-200 text-[10px]">
+                <th
+                  colSpan={2}
+                  className="sticky left-0 z-30 p-2 bg-indigo-50 border-r border-slate-300 text-indigo-950 font-black text-right pr-3 shadow-[4px_0_8px_-2px_rgba(15,23,42,0.12)]"
+                >
                   <div className="flex items-center justify-end gap-1">
                     <Sparkles className="w-3.5 h-3.5 text-indigo-600 shrink-0" />
                     <span>Input Masal:</span>
                   </div>
                 </th>
+                <th className="p-2 bg-indigo-50 border-r border-slate-300 text-slate-400 font-semibold text-[10px]">
+                  —
+                </th>
 
                 {/* Mass input for each TP */}
-                {Array.from({ length: lmCount }).map((_, i) => {
-                  const lmIndex = i + 1;
-                  const count = getTpCount(lmIndex);
-                  return Array.from({ length: count }).map((__, j) => {
-                    const tpIndex = j + 1;
-                    const key = `fmt_lm${lmIndex}_tp${tpIndex}`;
+                {showFormatif &&
+                  Array.from({ length: lmCount }).map((_, i) => {
+                    const lmIndex = i + 1;
+                    const count = getTpCount(lmIndex);
+                    return Array.from({ length: count }).map((__, j) => {
+                      const tpIndex = j + 1;
+                      const key = `fmt_lm${lmIndex}_tp${tpIndex}`;
+                      const val = colMassValues[key] ?? 85;
+
+                      return (
+                        <th key={`mass_${key}`} className="p-1 border-r border-slate-300 bg-indigo-50 text-center">
+                          <div className="flex items-center justify-center gap-0.5 mx-auto">
+                            <input
+                              type="number"
+                              min={0}
+                              max={100}
+                              value={val}
+                              onChange={(e) => setColMassValues(prev => ({ ...prev, [key]: parseInt(e.target.value, 10) || 0 }))}
+                              onKeyDown={(e) => {
+                                if (e.key === 'Enter') handleApplyMassColumn(key);
+                              }}
+                              title={`Nilai masal LM ${lmIndex} TP ${tpIndex}`}
+                              className="w-10 px-1 py-0.5 text-center font-black text-[11px] tabular-nums rounded bg-white border border-indigo-300 text-indigo-900 focus:outline-none focus:ring-1 focus:ring-indigo-500"
+                            />
+                            <button
+                              onClick={() => handleApplyMassColumn(key)}
+                              title={`Terapkan ${val} ke seluruh siswa di TP ${tpIndex}`}
+                              className="p-1 bg-indigo-600 hover:bg-indigo-700 text-white rounded cursor-pointer transition-colors shadow-2xs"
+                            >
+                              <Check className="w-3 h-3" />
+                            </button>
+                          </div>
+                        </th>
+                      );
+                    });
+                  })}
+
+                {/* Mass input for each AH */}
+                {showSumatif &&
+                  Array.from({ length: lmCount }).map((_, i) => {
+                    const ahIndex = i + 1;
+                    const key = `smt_ah${ahIndex}`;
                     const val = colMassValues[key] ?? 85;
 
                     return (
-                      <th key={`mass_${key}`} className="p-1 border-r border-slate-300 bg-indigo-50/90 text-center">
+                      <th key={`mass_${key}`} className="p-1 border-r border-slate-300 bg-sky-50 text-center">
                         <div className="flex items-center justify-center gap-0.5 mx-auto">
                           <input
                             type="number"
@@ -836,86 +940,53 @@ export const AsesmenNilaiView: React.FC = () => {
                             onKeyDown={(e) => {
                               if (e.key === 'Enter') handleApplyMassColumn(key);
                             }}
-                            title={`Nilai masal LM ${lmIndex} TP ${tpIndex}`}
-                            className="w-10 px-1 py-0.5 text-center font-black text-[11px] tabular-nums rounded bg-white border border-indigo-300 text-indigo-900 focus:outline-none focus:ring-1 focus:ring-indigo-500"
+                            title={`Nilai masal AH ${ahIndex}`}
+                            className="w-10 px-1 py-0.5 text-center font-black text-[11px] tabular-nums rounded bg-white border border-sky-300 text-sky-900 focus:outline-none focus:ring-1 focus:ring-sky-500"
                           />
                           <button
                             onClick={() => handleApplyMassColumn(key)}
-                            title={`Terapkan ${val} ke seluruh siswa di TP ${tpIndex}`}
-                            className="p-1 bg-indigo-600 hover:bg-indigo-700 text-white rounded cursor-pointer transition-colors shadow-2xs"
+                            title={`Terapkan ${val} ke seluruh siswa di AH ${ahIndex}`}
+                            className="p-1 bg-sky-600 hover:bg-sky-700 text-white rounded cursor-pointer transition-colors shadow-2xs"
                           >
                             <Check className="w-3 h-3" />
                           </button>
                         </div>
                       </th>
                     );
-                  });
-                })}
-
-                {/* Mass input for each AH */}
-                {Array.from({ length: lmCount }).map((_, i) => {
-                  const ahIndex = i + 1;
-                  const key = `smt_ah${ahIndex}`;
-                  const val = colMassValues[key] ?? 85;
-
-                  return (
-                    <th key={`mass_${key}`} className="p-1 border-r border-slate-300 bg-sky-50/90 text-center">
-                      <div className="flex items-center justify-center gap-0.5 mx-auto">
-                        <input
-                          type="number"
-                          min={0}
-                          max={100}
-                          value={val}
-                          onChange={(e) => setColMassValues(prev => ({ ...prev, [key]: parseInt(e.target.value, 10) || 0 }))}
-                          onKeyDown={(e) => {
-                            if (e.key === 'Enter') handleApplyMassColumn(key);
-                          }}
-                          title={`Nilai masal AH ${ahIndex}`}
-                          className="w-10 px-1 py-0.5 text-center font-black text-[11px] tabular-nums rounded bg-white border border-sky-300 text-sky-900 focus:outline-none focus:ring-1 focus:ring-sky-500"
-                        />
-                        <button
-                          onClick={() => handleApplyMassColumn(key)}
-                          title={`Terapkan ${val} ke seluruh siswa di AH ${ahIndex}`}
-                          className="p-1 bg-sky-600 hover:bg-sky-700 text-white rounded cursor-pointer transition-colors shadow-2xs"
-                        >
-                          <Check className="w-3 h-3" />
-                        </button>
-                      </div>
-                    </th>
-                  );
-                })}
+                  })}
 
                 {/* Mass input for SAS */}
-                {(() => {
-                  const key = 'sas';
-                  const val = colMassValues[key] ?? 80;
+                {showSas &&
+                  (() => {
+                    const key = 'sas';
+                    const val = colMassValues[key] ?? 80;
 
-                  return (
-                    <th className="p-1 border-r border-slate-300 bg-slate-100 text-center">
-                      <div className="flex items-center justify-center gap-0.5 mx-auto">
-                        <input
-                          type="number"
-                          min={0}
-                          max={100}
-                          value={val}
-                          onChange={(e) => setColMassValues(prev => ({ ...prev, [key]: parseInt(e.target.value, 10) || 0 }))}
-                          onKeyDown={(e) => {
-                            if (e.key === 'Enter') handleApplyMassColumn(key);
-                          }}
-                          title="Nilai masal SAS"
-                          className="w-10 px-1 py-0.5 text-center font-black text-[11px] tabular-nums rounded bg-white border border-slate-300 text-slate-900 focus:outline-none focus:ring-1 focus:ring-indigo-500"
-                        />
-                        <button
-                          onClick={() => handleApplyMassColumn(key)}
-                          title={`Terapkan ${val} ke seluruh siswa di SAS`}
-                          className="p-1 bg-slate-800 hover:bg-slate-900 text-white rounded cursor-pointer transition-colors shadow-2xs"
-                        >
-                          <Check className="w-3 h-3" />
-                        </button>
-                      </div>
-                    </th>
-                  );
-                })()}
+                    return (
+                      <th className="p-1 border-r border-slate-300 bg-slate-100 text-center">
+                        <div className="flex items-center justify-center gap-0.5 mx-auto">
+                          <input
+                            type="number"
+                            min={0}
+                            max={100}
+                            value={val}
+                            onChange={(e) => setColMassValues(prev => ({ ...prev, [key]: parseInt(e.target.value, 10) || 0 }))}
+                            onKeyDown={(e) => {
+                              if (e.key === 'Enter') handleApplyMassColumn(key);
+                            }}
+                            title="Nilai masal SAS"
+                            className="w-10 px-1 py-0.5 text-center font-black text-[11px] tabular-nums rounded bg-white border border-slate-300 text-slate-900 focus:outline-none focus:ring-1 focus:ring-indigo-500"
+                          />
+                          <button
+                            onClick={() => handleApplyMassColumn(key)}
+                            title={`Terapkan ${val} ke seluruh siswa di SAS`}
+                            className="p-1 bg-slate-800 hover:bg-slate-900 text-white rounded cursor-pointer transition-colors shadow-2xs"
+                          >
+                            <Check className="w-3 h-3" />
+                          </button>
+                        </div>
+                      </th>
+                    );
+                  })()}
 
                 {/* NA & Action column empty header cells */}
                 <th colSpan={2} className="p-1 bg-slate-100 border-slate-300"></th>
@@ -928,28 +999,64 @@ export const AsesmenNilaiView: React.FC = () => {
                 let colTracker = 0;
 
                 return (
-                  <tr key={st.id} className="hover:bg-slate-50/80 transition-colors">
-                    <td className="p-2.5 font-bold text-slate-500 border-r border-slate-200 tabular-nums">{idx + 1}</td>
+                  <tr key={st.id} className="group hover:bg-slate-50 transition-colors">
+                    <td className="sticky left-0 z-10 bg-white group-hover:bg-slate-50 p-2.5 font-bold text-slate-500 border-r border-slate-200 tabular-nums w-[44px] min-w-[44px] max-w-[44px]">
+                      {idx + 1}
+                    </td>
+                    <td className="sticky left-[44px] z-10 bg-white group-hover:bg-slate-50 p-2.5 text-left font-bold text-slate-800 border-r border-slate-200 pl-3 min-w-[175px] max-w-[210px] shadow-[4px_0_8px_-2px_rgba(15,23,42,0.08)]">
+                      <span className="block truncate" title={st.name}>
+                        {st.name}
+                      </span>
+                    </td>
                     <td className="p-2.5 font-mono tabular-nums text-slate-600 font-bold border-r border-slate-200 text-[11px]">
                       {st.nisn}
                     </td>
-                    <td className="p-2.5 text-left font-bold text-slate-800 border-r border-slate-200 pl-4">
-                      {st.name}
-                    </td>
 
                     {/* Formatif TP Score Cells */}
-                    {Array.from({ length: lmCount }).map((_, i) => {
-                      const lm = i + 1;
-                      const count = getTpCount(lm);
-                      return Array.from({ length: count }).map((__, j) => {
-                        const tp = j + 1;
-                        const cellKey = `fmt_${st.id}_lm${lm}_tp${tp}`;
-                        const val = scoreMatrix[cellKey] ?? 85;
+                    {showFormatif &&
+                      Array.from({ length: lmCount }).map((_, i) => {
+                        const lm = i + 1;
+                        const count = getTpCount(lm);
+                        return Array.from({ length: count }).map((__, j) => {
+                          const tp = j + 1;
+                          const cellKey = `fmt_${st.id}_lm${lm}_tp${tp}`;
+                          const val = scoreMatrix[cellKey] ?? 85;
+                          const isUnderKktp = val < currentSubject.kktp;
+                          const colIdx = colTracker++;
+
+                          return (
+                            <td key={cellKey} className="p-1 border-r border-slate-200">
+                              <input
+                                type="number"
+                                min={0}
+                                max={100}
+                                value={val}
+                                data-student-idx={idx}
+                                data-col-idx={colIdx}
+                                onKeyDown={(e) => handleTableKeyDown(e, idx, colIdx)}
+                                onChange={(e) => handleScoreChange(cellKey, parseInt(e.target.value, 10))}
+                                className={`w-14 px-1 py-1 text-center font-extrabold text-xs tabular-nums rounded-lg transition-all focus:outline-none focus:ring-2 ${
+                                  isUnderKktp
+                                    ? 'bg-rose-100 border-2 border-rose-400 text-rose-700 shadow-xs'
+                                    : 'bg-white border border-slate-200 text-slate-800 focus:border-indigo-500'
+                                }`}
+                              />
+                            </td>
+                          );
+                        });
+                      })}
+
+                    {/* Sumatif AH Score Cells */}
+                    {showSumatif &&
+                      Array.from({ length: lmCount }).map((_, i) => {
+                        const ah = i + 1;
+                        const cellKey = `smt_${st.id}_ah${ah}`;
+                        const val = scoreMatrix[cellKey] ?? 82;
                         const isUnderKktp = val < currentSubject.kktp;
-                        const colIdx = colTracker++;
+                        const colIdx = (showFormatif ? totalFormatifCols : 0) + i;
 
                         return (
-                          <td key={cellKey} className="p-1 border-r border-slate-200">
+                          <td key={cellKey} className="p-1 border-r border-slate-200 bg-sky-50/20">
                             <input
                               type="number"
                               min={0}
@@ -962,70 +1069,42 @@ export const AsesmenNilaiView: React.FC = () => {
                               className={`w-14 px-1 py-1 text-center font-extrabold text-xs tabular-nums rounded-lg transition-all focus:outline-none focus:ring-2 ${
                                 isUnderKktp
                                   ? 'bg-rose-100 border-2 border-rose-400 text-rose-700 shadow-xs'
-                                  : 'bg-white border border-slate-200 text-slate-800 focus:border-indigo-500'
+                                  : 'bg-white border border-slate-200 text-sky-950 focus:border-sky-500'
                               }`}
                             />
                           </td>
                         );
-                      });
-                    })}
-
-                    {/* Sumatif AH Score Cells */}
-                    {Array.from({ length: lmCount }).map((_, i) => {
-                      const ah = i + 1;
-                      const cellKey = `smt_${st.id}_ah${ah}`;
-                      const val = scoreMatrix[cellKey] ?? 82;
-                      const isUnderKktp = val < currentSubject.kktp;
-                      const colIdx = totalFormatifCols + i;
-
-                      return (
-                        <td key={cellKey} className="p-1 border-r border-slate-200 bg-sky-50/20">
-                          <input
-                            type="number"
-                            min={0}
-                            max={100}
-                            value={val}
-                            data-student-idx={idx}
-                            data-col-idx={colIdx}
-                            onKeyDown={(e) => handleTableKeyDown(e, idx, colIdx)}
-                            onChange={(e) => handleScoreChange(cellKey, parseInt(e.target.value, 10))}
-                            className={`w-14 px-1 py-1 text-center font-extrabold text-xs tabular-nums rounded-lg transition-all focus:outline-none focus:ring-2 ${
-                              isUnderKktp
-                                ? 'bg-rose-100 border-2 border-rose-400 text-rose-700 shadow-xs'
-                                : 'bg-white border border-slate-200 text-sky-950 focus:border-sky-500'
-                            }`}
-                          />
-                        </td>
-                      );
-                    })}
+                      })}
 
                     {/* SAS Score Cell */}
-                    <td className="p-1 border-r border-slate-200 bg-slate-50/60">
-                      {(() => {
-                        const cellKey = `sas_${st.id}`;
-                        const val = scoreMatrix[cellKey] ?? 80;
-                        const isUnderKktp = val < currentSubject.kktp;
-                        const colIdx = totalFormatifCols + lmCount;
+                    {showSas && (
+                      <td className="p-1 border-r border-slate-200 bg-slate-50/60">
+                        {(() => {
+                          const cellKey = `sas_${st.id}`;
+                          const val = scoreMatrix[cellKey] ?? 80;
+                          const isUnderKktp = val < currentSubject.kktp;
+                          const colIdx = (showFormatif ? totalFormatifCols : 0) + (showSumatif ? lmCount : 0);
 
-                        return (
-                          <input
-                            type="number"
-                            min={0}
-                            max={100}
-                            value={val}
-                            data-student-idx={idx}
-                            data-col-idx={colIdx}
-                            onKeyDown={(e) => handleTableKeyDown(e, idx, colIdx)}
-                            onChange={(e) => handleScoreChange(cellKey, parseInt(e.target.value, 10))}
-                            className={`w-14 px-1 py-1 text-center font-extrabold text-xs tabular-nums rounded-lg transition-all focus:outline-none focus:ring-2 ${
-                              isUnderKktp
-                                ? 'bg-rose-100 border-2 border-rose-400 text-rose-700 shadow-xs'
-                                : 'bg-white border border-slate-200 text-slate-900 focus:border-indigo-500'
-                            }`}
-                          />
-                        );
-                      })()}
-                    </td>
+                          return (
+                            <input
+                              type="number"
+                              min={0}
+                              max={100}
+                              value={val}
+                              data-student-idx={idx}
+                              data-col-idx={colIdx}
+                              onKeyDown={(e) => handleTableKeyDown(e, idx, colIdx)}
+                              onChange={(e) => handleScoreChange(cellKey, parseInt(e.target.value, 10))}
+                              className={`w-14 px-1 py-1 text-center font-extrabold text-xs tabular-nums rounded-lg transition-all focus:outline-none focus:ring-2 ${
+                                isUnderKktp
+                                  ? 'bg-rose-100 border-2 border-rose-400 text-rose-700 shadow-xs'
+                                  : 'bg-white border border-slate-200 text-slate-900 focus:border-indigo-500'
+                              }`}
+                            />
+                          );
+                        })()}
+                      </td>
+                    )}
 
                     {/* Calculated NA (Nilai Akhir) */}
                     <td className="p-2 border-r border-slate-200 bg-slate-50 font-black text-sm tabular-nums">
@@ -1058,6 +1137,8 @@ export const AsesmenNilaiView: React.FC = () => {
             </tbody>
           </table>
         </div>
+          );
+        })()}
       </div>
     </div>
   );
