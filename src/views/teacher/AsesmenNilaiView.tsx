@@ -20,6 +20,9 @@ import {
   Check,
   X,
   Copy,
+  Lock,
+  Plus,
+  Minus,
 } from 'lucide-react';
 import { exportToExcel, exportToPdf } from '../../utils/exportUtils';
 
@@ -34,20 +37,51 @@ export const AsesmenNilaiView: React.FC = () => {
     (subjects || []).find((s) => s && s.code === selectedSubjectCode) ||
     (subjects || [])[0] || { code: 'QH', name: "Al-Qur'an Hadis", kktp: 70, lingkupMateriCount: 3 };
 
-  // User-configurable LM count and TP count per LM (bisa berbeda per LM)
+  // User-configurable LM count and TP count per LM (disimpan per mata pelajaran)
   const [lmCount, setLmCount] = useState<number>(currentSubject.lingkupMateriCount || 3);
-  const [selectedLmIndex, setSelectedLmIndex] = useState<number>(1);
   const [selectedJenisPenilaian, setSelectedJenisPenilaian] = useState<'semua' | 'formatif' | 'sumatif' | 'sas'>('semua');
-  const [tpCountsPerLm, setTpCountsPerLm] = useState<Record<number, number>>({
-    1: 2,
-    2: 2,
-    3: 2,
-    4: 2,
-    5: 2,
-    6: 2,
+
+  const tpStorageKey = `kagum_tp_structure_${currentClass}`;
+  const [tpStructureBySubject, setTpStructureBySubject] = useState<Record<string, Record<number, number>>>(() => {
+    try {
+      const saved = localStorage.getItem(`kagum_tp_structure_${currentClass}`);
+      return saved ? JSON.parse(saved) : {};
+    } catch {
+      return {};
+    }
   });
 
-  const getTpCount = (lm: number) => tpCountsPerLm[lm] ?? 0;
+  // Sync storage when class changes
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem(tpStorageKey);
+      setTpStructureBySubject(saved ? JSON.parse(saved) : {});
+    } catch {
+      setTpStructureBySubject({});
+    }
+  }, [tpStorageKey]);
+
+  const defaultTpMapForSubject = React.useMemo(() => {
+    const map: Record<number, number> = {};
+    for (let lm = 1; lm <= Math.max(lmCount, 6); lm++) {
+      const recordedTps = (gradeRecords || [])
+        .filter(
+          (g) =>
+            g.subjectCode === selectedSubjectCode &&
+            g.type === 'formatif' &&
+            g.lmNumber === lm &&
+            typeof g.tpNumber === 'number'
+        )
+        .map((g) => g.tpNumber as number);
+      map[lm] = recordedTps.length > 0 ? Math.max(...recordedTps) : 2;
+    }
+    return map;
+  }, [selectedSubjectCode, lmCount, gradeRecords]);
+
+  const tpCountsPerLm: Record<number, number> =
+    tpStructureBySubject[selectedSubjectCode] || defaultTpMapForSubject;
+
+  const getTpCount = (lm: number) => tpCountsPerLm[lm] ?? defaultTpMapForSubject[lm] ?? 2;
 
   // Calculate total formatif columns across all LMs
   const totalFormatifCols: number = Array.from({ length: lmCount }).reduce<number>(
@@ -65,6 +99,36 @@ export const AsesmenNilaiView: React.FC = () => {
   // Modal states
   const [showMysqlModal, setShowMysqlModal] = useState<boolean>(false);
   const [editingStudentId, setEditingStudentId] = useState<string | null>(null);
+  const [showStructureModal, setShowStructureModal] = useState<boolean>(false);
+  const [draftTpCounts, setDraftTpCounts] = useState<Record<number, number>>({});
+
+  const handleOpenStructureModal = () => {
+    const initialDraft: Record<number, number> = {};
+    for (let lm = 1; lm <= lmCount; lm++) {
+      initialDraft[lm] = getTpCount(lm);
+    }
+    setDraftTpCounts(initialDraft);
+    setShowStructureModal(true);
+  };
+
+  const handleSaveStructureModal = () => {
+    const nextBySubject = {
+      ...tpStructureBySubject,
+      [selectedSubjectCode]: {
+        ...(tpStructureBySubject[selectedSubjectCode] || {}),
+        ...draftTpCounts,
+      },
+    };
+    setTpStructureBySubject(nextBySubject);
+    try {
+      localStorage.setItem(tpStorageKey, JSON.stringify(nextBySubject));
+    } catch {
+      // ignore storage quota errors
+    }
+    setShowStructureModal(false);
+    setMessage(`Struktur TP untuk ${currentSubject.name} berhasil diperbarui dan dikunci.`);
+    setTimeout(() => setMessage(''), 3000);
+  };
 
   const showFormatif = selectedJenisPenilaian === 'semua' || selectedJenisPenilaian === 'formatif';
   const showSumatif = selectedJenisPenilaian === 'semua' || selectedJenisPenilaian === 'sumatif';
@@ -599,94 +663,99 @@ export const AsesmenNilaiView: React.FC = () => {
       </div>
 
       {/* Control Panel Bento Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        {/* Card 1: Subject & Configuration */}
-        <div className="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-xs space-y-3">
-          <div className="flex items-center gap-2 text-slate-800 font-extrabold text-xs uppercase tracking-wider">
-            <Sliders className="w-4 h-4 text-indigo-600" />
-            Pengaturan Mapel & Struktur
-          </div>
-
-          <div>
-            <label className="block text-[11px] font-bold text-slate-700 mb-1">Mata Pelajaran</label>
-            <select
-              value={selectedSubjectCode}
-              onChange={(e) => setSelectedSubjectCode(e.target.value)}
-              className="w-full px-3 py-2 border border-slate-200 rounded-xl bg-slate-50 font-bold text-xs text-slate-800 focus:ring-2 focus:ring-indigo-600"
-            >
-              {subjects.map((s) => (
-                <option key={s.id} value={s.code}>
-                  [{s.code}] {s.name} (KKTP: {s.kktp})
-                </option>
-              ))}
-            </select>
-          </div>
-
-          <div>
-            <label className="block text-[10px] font-bold text-slate-500 uppercase mb-1">
-              Pilih Lingkup Materi (LM)
-            </label>
-            <select
-              value={selectedLmIndex}
-              onChange={(e) => setSelectedLmIndex(parseInt(e.target.value, 10) || 1)}
-              className="w-full px-3 py-1.5 border border-slate-200 rounded-lg text-xs font-bold bg-white focus:ring-2 focus:ring-indigo-600 cursor-pointer text-slate-800"
-            >
-              {Array.from({ length: Math.max(1, lmCount) }).map((_, idx) => (
-                <option key={idx + 1} value={idx + 1}>
-                  LM {idx + 1}
-                </option>
-              ))}
-            </select>
-          </div>
-
-          {/* Form isian TP tunggal yang muncul setelah memilih LM */}
-          {selectedLmIndex > 0 && (
-            <div className="pt-2 border-t border-slate-100 space-y-1.5">
-              <label className="block text-[10px] font-bold text-slate-500 uppercase">
-                Jumlah TP (LM {selectedLmIndex})
-              </label>
-              <div className="flex items-center gap-2">
-                <input
-                  type="number"
-                  min={0}
-                  max={10}
-                  value={getTpCount(selectedLmIndex)}
-                  onChange={(e) => {
-                    const val = Math.max(0, parseInt(e.target.value, 10) || 0);
-                    setTpCountsPerLm((prev) => ({ ...prev, [selectedLmIndex]: val }));
-                  }}
-                  className="w-full px-3 py-1.5 border border-slate-200 rounded-lg text-xs font-extrabold text-center bg-white text-indigo-700 tabular-nums focus:outline-none focus:ring-2 focus:ring-indigo-600"
-                />
-                <span className="text-xs font-bold text-slate-500">TP</span>
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-stretch">
+        {/* Card 1: Subject & Locked Structure Summary */}
+        <div className="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-xs space-y-4 flex flex-col justify-between">
+          <div className="space-y-3">
+            <div className="flex items-center justify-between gap-2">
+              <div className="flex items-center gap-2 text-slate-800 font-extrabold text-xs uppercase tracking-wider">
+                <Sliders className="w-4 h-4 text-indigo-600" />
+                Pengaturan Mapel & Struktur
               </div>
-              <p className="text-[10px] text-slate-400">
-                * Tentukan banyaknya TP untuk LM {selectedLmIndex}.
-              </p>
+              <span className="inline-flex items-center gap-1 text-[10px] font-bold text-slate-500 bg-slate-100 border border-slate-200 rounded-md px-2 py-0.5">
+                <Lock className="w-3 h-3 text-slate-500" />
+                Terkunci
+              </span>
             </div>
-          )}
+
+            <div>
+              <label className="block text-[11px] font-bold text-slate-700 mb-1">Mata Pelajaran</label>
+              <select
+                value={selectedSubjectCode}
+                onChange={(e) => setSelectedSubjectCode(e.target.value)}
+                className="w-full px-3 py-2 border border-slate-200 rounded-xl bg-slate-50 font-bold text-xs text-slate-800 focus:ring-2 focus:ring-indigo-600 cursor-pointer"
+              >
+                {subjects.map((s) => (
+                  <option key={s.id} value={s.code}>
+                    [{s.code}] {s.name} (KKTP: {s.kktp})
+                  </option>
+                ))}
+              </select>
+            </div>
+          </div>
+
+          <div className="p-3 bg-slate-50 border border-slate-200/80 rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="space-y-1.5">
+              <div className="text-[10px] font-bold text-slate-500 uppercase tracking-wide">
+                Struktur Aktif ({lmCount} LM · {totalFormatifCols} TP)
+              </div>
+              <div className="flex flex-wrap items-center gap-1.5">
+                {Array.from({ length: lmCount }).map((_, idx) => {
+                  const lm = idx + 1;
+                  return (
+                    <span
+                      key={lm}
+                      className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-white border border-slate-200 text-[11px] font-bold text-slate-700 tabular-nums"
+                    >
+                      LM {lm}: <span className="text-indigo-700">{getTpCount(lm)} TP</span>
+                    </span>
+                  );
+                })}
+              </div>
+            </div>
+
+            <button
+              type="button"
+              onClick={handleOpenStructureModal}
+              className="inline-flex items-center justify-center gap-1.5 px-3 py-2 bg-white hover:bg-indigo-50 text-indigo-700 border border-indigo-200 hover:border-indigo-300 font-bold text-xs rounded-xl transition-all cursor-pointer shrink-0 shadow-2xs"
+            >
+              <Sliders className="w-3.5 h-3.5" />
+              Atur Struktur TP
+            </button>
+          </div>
         </div>
 
         {/* Card 2: Quick Information & Formula Summary */}
-        <div className="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-xs space-y-3 flex flex-col justify-between">
-          <div className="flex items-center gap-2 text-slate-800 font-extrabold text-xs uppercase tracking-wider">
-            <Layers className="w-4 h-4 text-indigo-600" />
-            Bobot Nilai dan KKTP
+        <div className="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-xs space-y-4 flex flex-col justify-between">
+          <div className="space-y-3">
+            <div className="flex items-center gap-2 text-slate-800 font-extrabold text-xs uppercase tracking-wider">
+              <Layers className="w-4 h-4 text-indigo-600" />
+              Bobot Nilai dan KKTP
+            </div>
+
+            <div className="grid grid-cols-3 gap-3 text-xs">
+              <div className="p-3 bg-indigo-50/70 rounded-xl border border-indigo-100">
+                <span className="text-[10px] font-bold text-indigo-600 uppercase block">Bobot Sumatif (AH)</span>
+                <p className="font-extrabold text-indigo-950 text-base mt-0.5 tabular-nums">{(currentSubject as any).sumatifWeight ?? 60}%</p>
+              </div>
+              <div className="p-3 bg-sky-50/70 rounded-xl border border-sky-100">
+                <span className="text-[10px] font-bold text-sky-600 uppercase block">Bobot SAS</span>
+                <p className="font-extrabold text-sky-950 text-base mt-0.5 tabular-nums">{(currentSubject as any).sasWeight ?? 40}%</p>
+              </div>
+              <div className="p-3 bg-emerald-50/60 rounded-xl border border-emerald-100">
+                <span className="text-[10px] font-bold text-emerald-600 uppercase block">KKTP</span>
+                <p className="font-extrabold text-emerald-900 text-base mt-0.5 tabular-nums">{currentSubject.kktp}</p>
+              </div>
+            </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
-            <div className="p-3 bg-indigo-50/70 rounded-xl border border-indigo-100">
-              <span className="text-[10px] font-bold text-indigo-600 uppercase block">Bobot Sumatif (AH)</span>
-              <p className="font-extrabold text-indigo-950 text-sm mt-0.5 tabular-nums">{(currentSubject as any).sumatifWeight ?? 60}%</p>
-            </div>
-            <div className="p-3 bg-sky-50/70 rounded-xl border border-sky-100">
-              <span className="text-[10px] font-bold text-sky-600 uppercase block">Bobot SAS</span>
-              <p className="font-extrabold text-sky-950 text-sm mt-0.5 tabular-nums">{(currentSubject as any).sasWeight ?? 40}%</p>
-            </div>
-            <div className="p-3 bg-emerald-50/60 rounded-xl border border-emerald-100">
-              <span className="text-[10px] font-bold text-emerald-600 uppercase block">KKTP</span>
-              <p className="font-extrabold text-emerald-900 text-sm mt-0.5 tabular-nums">{currentSubject.kktp}</p>
-            </div>
-          </div>
+          <p className="text-[11px] text-slate-500 bg-slate-50 border border-slate-200/70 rounded-xl px-3 py-2">
+            Nilai Akhir (NA) dihitung otomatis dari{' '}
+            <span className="font-bold text-slate-700">
+              {(currentSubject as any).sumatifWeight ?? 60}% Rata-rata AH + {(currentSubject as any).sasWeight ?? 40}% SAS
+            </span>
+            . Formatif (TP) menjadi pemantau proses belajar.
+          </p>
         </div>
       </div>
 
@@ -1030,6 +1099,7 @@ export const AsesmenNilaiView: React.FC = () => {
                                 type="number"
                                 min={0}
                                 max={100}
+                                onWheel={(e) => e.currentTarget.blur()}
                                 value={val}
                                 data-student-idx={idx}
                                 data-col-idx={colIdx}
@@ -1061,6 +1131,7 @@ export const AsesmenNilaiView: React.FC = () => {
                               type="number"
                               min={0}
                               max={100}
+                              onWheel={(e) => e.currentTarget.blur()}
                               value={val}
                               data-student-idx={idx}
                               data-col-idx={colIdx}
@@ -1090,6 +1161,7 @@ export const AsesmenNilaiView: React.FC = () => {
                               type="number"
                               min={0}
                               max={100}
+                              onWheel={(e) => e.currentTarget.blur()}
                               value={val}
                               data-student-idx={idx}
                               data-col-idx={colIdx}
@@ -1140,6 +1212,123 @@ export const AsesmenNilaiView: React.FC = () => {
           );
         })()}
       </div>
+
+      {/* Modal Atur Struktur LM & TP */}
+      {showStructureModal && (
+        <div className="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+          <div className="bg-white rounded-3xl border border-slate-200 shadow-2xl w-full max-w-lg overflow-hidden">
+            <div className="p-5 border-b border-slate-100 flex items-center justify-between bg-slate-50">
+              <div>
+                <h4 className="font-extrabold text-slate-900 text-sm flex items-center gap-2">
+                  <Sliders className="w-4 h-4 text-indigo-600" />
+                  Atur Struktur TP — {currentSubject.name}
+                </h4>
+                <p className="text-[11px] text-slate-500 mt-0.5">
+                  Tentukan jumlah Tujuan Pembelajaran (TP) per Lingkup Materi ({lmCount} LM).
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setShowStructureModal(false)}
+                className="p-1.5 text-slate-400 hover:text-slate-700 hover:bg-slate-200/70 rounded-xl transition-colors cursor-pointer"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            <div className="p-5 space-y-3 max-h-[60vh] overflow-y-auto">
+              {Array.from({ length: lmCount }).map((_, idx) => {
+                const lm = idx + 1;
+                const val = draftTpCounts[lm] ?? 0;
+                const prevVal = getTpCount(lm);
+                const hasHiddenScores =
+                  val < prevVal &&
+                  myStudents.some((st) => {
+                    for (let tp = val + 1; tp <= prevVal; tp++) {
+                      if ((scoreMatrix[`fmt_${st.id}_lm${lm}_tp${tp}`] ?? 0) > 0) return true;
+                    }
+                    return false;
+                  });
+
+                return (
+                  <div
+                    key={lm}
+                    className="p-3.5 rounded-2xl border border-slate-200 bg-slate-50/70 flex flex-col gap-1.5"
+                  >
+                    <div className="flex items-center justify-between gap-3">
+                      <div>
+                        <span className="font-extrabold text-xs text-slate-800">Lingkup Materi {lm} (LM {lm})</span>
+                        <span className="block text-[11px] text-slate-500">
+                          Saat ini: {prevVal} TP
+                        </span>
+                      </div>
+
+                      <div className="flex items-center gap-2">
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setDraftTpCounts((prev) => ({
+                              ...prev,
+                              [lm]: Math.max(0, (prev[lm] ?? 0) - 1),
+                            }))
+                          }
+                          disabled={val <= 0}
+                          className="w-8 h-8 rounded-xl bg-white border border-slate-200 hover:bg-slate-100 disabled:opacity-40 disabled:cursor-not-allowed flex items-center justify-center text-slate-700 cursor-pointer transition-colors"
+                          title={`Kurangi TP LM ${lm}`}
+                        >
+                          <Minus className="w-3.5 h-3.5" />
+                        </button>
+                        <span className="w-14 text-center font-black text-sm text-indigo-700 tabular-nums bg-white border border-indigo-200 rounded-xl py-1">
+                          {val} TP
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setDraftTpCounts((prev) => ({
+                              ...prev,
+                              [lm]: Math.min(10, (prev[lm] ?? 0) + 1),
+                            }))
+                          }
+                          disabled={val >= 10}
+                          className="w-8 h-8 rounded-xl bg-indigo-600 hover:bg-indigo-700 disabled:opacity-40 disabled:cursor-not-allowed flex items-center justify-center text-white cursor-pointer transition-colors"
+                          title={`Tambah TP LM ${lm}`}
+                        >
+                          <Plus className="w-3.5 h-3.5" />
+                        </button>
+                      </div>
+                    </div>
+
+                    {hasHiddenScores && (
+                      <div className="flex items-center gap-1.5 text-[11px] font-semibold text-amber-700 bg-amber-50 border border-amber-200 rounded-lg px-2.5 py-1">
+                        <AlertTriangle className="w-3.5 h-3.5 shrink-0 text-amber-600" />
+                        <span>Nilai TP yang sudah terisi di atas TP {val} akan disembunyikan.</span>
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+
+            <div className="p-4 border-t border-slate-100 bg-slate-50 flex items-center justify-end gap-2">
+              <button
+                type="button"
+                onClick={() => setShowStructureModal(false)}
+                className="px-4 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-100 text-slate-700 font-bold text-xs transition-colors cursor-pointer"
+              >
+                Batal
+              </button>
+              <button
+                type="button"
+                onClick={handleSaveStructureModal}
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-xs shadow-xs transition-colors cursor-pointer"
+              >
+                <Lock className="w-3.5 h-3.5" />
+                Simpan & Kunci Struktur
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 };
